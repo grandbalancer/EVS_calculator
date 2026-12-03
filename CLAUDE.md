@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guidance for Claude (any model) continuing this project. State as of 2026-11-15: ЭВС data is complete and verified, no C++ yet.
+Guidance for Claude (any model) continuing this project. State as of 2026-12-03: ЭВС data complete and verified; Qt-free C++ core built and tested on the Mac (46 tests green): data loader, ЭВС textbook solver, general circuit solver, `Network` graph, scheme recognition, «что исправить» advice, `.evs` files, reverse-mode layout; tab 2 (structures) data prepared, its method passport waits for the user; tab 3 not started; no Qt app yet (Qt not installed).
 
 **Read order:** this file → `docs/data_digest.md` (all ЭВС data in one page, generated) → `docs/methods/evs.md` (method passport, approved) → `PLAN.md` (architecture, roadmap, proposals) only when needed. `README.md` describes the app for the user.
 
@@ -31,7 +31,7 @@ The domain is military demolition. Work at the software-engineering and referenc
 - `core/` is Qt-free C++17, testable on the Mac. Pure functions return `Result + CalcTrace` (formula, substitution, result, source).
 - ЭВС editor: free canvas, grid snapping, length and resistance above each wire. Reverse mode draws only with complete data. Charge layouts: 2D plan and section with dimensions.
 - v1 extras: save/open network files, PNG/PDF export, print, user-defined elements.
-- Order: ЭВС, then structures, then soils. Tabs 2-3 wait for the user's spec.
+- Order: ЭВС, then structures, then soils. Specs for tabs 2-3 received 2026-12-03: `docs/specs/konstruktsii.md`, `docs/specs/grunty.md` (originals in `docs/original/specs/`). Scope: RPR-69 printed pp. 120-155 and 156-197, Практикум sheets 18-43 and 61-83; buildings and bridges are out of scope.
 - Only Claude maintains the code: simple code, data in files, many tests. Light theme, Russian only.
 - Both source-machine sets are included (RPR-69 legacy and 2019 textbook): a default the user never explicitly confirmed; change only if the user says so.
 - Git: private GitHub repository `grandbalancer/EVS_calculator`, remote `origin` over SSH, branch `main` (2026-11-15). Commit and push only when the user asks. Never commit `tmp/`, `sources/` or the book PDFs (`.gitignore`).
@@ -50,20 +50,24 @@ UI (Qt Widgets) → application (projects, undo/redo, export, user elements) →
 ## Repository map
 
 ```
-data/builtin/   books, detonators, wires, sources, evs_method (.json): SOURCE OF TRUTH, loaded by the app
+data/builtin/   books, detonators, wires, sources, evs_method, konstruktsii, charges (.json): SOURCE OF TRUTH, loaded by the app
 data/schema/    catalog.schema.json
 data/draft/     manual/*.csv (hand transcriptions), tables/*.csv (extracted): cross-check input for the validator
-tests/golden/   evs_cases.json (8), source_sizing_cases.json (4), prakt2023_tasks_1_4.json (20 variants)
-docs/           data_digest.md (generated), methods/evs.md, errata.md, original/ (never edit)
+tests/golden/   evs_cases.json (8), source_sizing_cases.json (4), prakt2023_tasks_1_4.json (20 variants), konstruktsii_cases.json (25 cases, 52 steps)
+docs/           data_digest.md (generated), methods/{evs,konstruktsii}.md, specs/ (tab 2-3 specs), errata.md, original/ (never edit)
 tools/          extract.py, manifest.py, pdfq.py, validate_data.py, digest.py, fix_reference_xlsx.py
+CMakeLists.txt  top level: core + tests (PD_BUILD_APP=OFF until Qt is installed)
+core/           Qt-free C++17 library pd_core: include/pd/{json,catalog,trace,source_sizing,evs,network,circuit,recognize,advise,evs_document,io}.h, src/
+tests/core/     C++ tests (own tiny harness test.h, no third-party code): JSON, catalog, golden ЭВС and source sizing, Практикум 1.4 smoke, circuit vs textbook cross-check
 sources/        web/RPR-69_sappers_org.pdf (original scan), photos/ (user's photos p. 84-85)   [git-ignored]
 tmp/            page renders, review.html, cut PDFs, raw text, one-off scripts                 [git-ignored]
 *.pdf (root)    the three source books                                                         [git-ignored]
-planned: core/ app/ installer/
+planned: app/ installer/   (build/ is the git-ignored CMake tree)
 ```
 
 ## Commands
 
+- `cmake -S . -B build && cmake --build build -j 8 && ./build/tests/core/pd_core_tests [filter]` (or `ctest --test-dir build`): build and run the core tests. Must pass before any commit touching `core/`, `tests/` or data.
 - `python3 tools/validate_data.py`: schema, citations, raw-vs-number, cross-check with drafts, recompute golden cases, digest freshness. Must pass before any commit touching data.
 - `python3 tools/digest.py`: regenerate `docs/data_digest.md` after any JSON change.
 - `tools/.venv/bin/python tools/extract.py all|tables|sections`: CSVs to `data/draft/tables/`, everything else to `tmp/` (`tmp/review.html` is the user's side-by-side check page).
@@ -84,7 +88,7 @@ planned: core/ app/ installer/
 
 Cite PDF sheets, never printed pages (except `rpr69s`/`rpr69p` locators). The mines handbook is not provided.
 
-Locations for tabs 2-3 (not yet specified): textbook charge tables 1.2-1.17 on sheets 51-109 (КЗ-6 is 1.9), chapters 4.1-4.3 from sheet 247, soils 5.1 sheet 286; Практикум 2.1-2.3, 3.1; RPR charges text sheets 20-28. Drafts exist in `data/draft/tables/vzd2019_t1_*.csv`, not in `data/builtin`.
+Locations for tabs 2-3: see the source tables in `docs/specs/*.md`. RPR original scan: printed page p is on `rpr69s` sheet p/2 (even = left half, odd = right) in this range; sheets 72, 89, 96 have no page numbers (inserts or full-page figures). The retyped `rpr69` lacks printed pp. 159-163 and 174-175 (Tables 24, 25, 28). Textbook charge tables 1.5-1.17 (sheets 62-109, КЗ-6 is 1.9) give the standard charges; drafts in `data/draft/tables/vzd2019_t1_*.csv`, not in `data/builtin`. Spec formulas in `docs/original/specs/Grunty.md` are unverified until checked against the book page.
 
 Working economically: never read whole books; `pdfq.py find` to locate, read single page images; transcribe scans by hand into `data/draft/manual/*.csv`; do not trust RPR text-layer digits.
 
@@ -95,17 +99,23 @@ Full list in `docs/errata.md`. Wire resistance basis (per core vs per wire, sing
 ## Open items (waiting for the user)
 
 1. Proposals in PLAN.md section 7: cloud Windows build (needs a private GitHub repo), Qt via `aqtinstall` on the Mac.
-2. Specs for tabs 2 and 3.
+2. Answer the 7 questions in `docs/methods/konstruktsii.md` section 9 (holes ×2-3, Table 22 rows between/0,90, π, water-filled pipe ×4, standard factory charges, stumps). Confirm the default decisions at the end of `docs/specs/grunty.md`.
+4. Tab 2 follow-up: standard factory charges (textbook tables 1.5-1.17, RPR Table 2) into `charges.json`; then tab 3 data (RPR pp. 156-197, Практикум sheets 61-83).
 3. A Win7 SP1 machine or VM; the mines handbook if mines are needed.
 
 ## Next steps
 
-1. Stage 0: CMake skeleton, Qt-free `core` library with a JSON loader for `data/builtin` (SI conversion per `docs/data_digest.md` section 1), 3-tab window, tests, Windows build with `windeployqt`, Inno Setup installer.
-2. Stage 2: textbook solver in `core/` per `docs/methods/evs.md`; C++ tests read `tests/golden/*.json` and assert `expected` (not `book`), tolerance 0,01.
+Done (2026-12-03): CMake skeleton, `pd_core` (JSON reader, catalog loader with SI conversion, `CalcTrace`, ЭВС textbook solver `solveEvs`, source sizing), tests reading `tests/golden/*.json` (assert `expected`, not `book`). Golden ЭВС cases carry a `solver` block with the C++ input.
+
+Also done: `Network` (a drawn wire = ONE conductor), `buildStandardNetwork` (EvsInput → graph, reverse mode without layout), `solveCircuit` (dense nodal analysis, per-element current per 1 А, dead/short/open detection, no verdict), `recognizeScheme` (series-parallel reduction → EvsInput with resistances, or the reason it is outside the method). `adviseEvs` (other sources, schemes for the same detonator count, wires; each variant re-checked by `solveEvs`). `json::Value` builder + `dump()`; `EvsDocument` with `saveEvs`/`loadEvs` (format `evs-network/1`, grid coordinates) and `buildEvsDocument` (reverse mode with auto-layout). Interpretations are listed in `docs/methods/evs.md` section 9.
+
+1. Qt app (needs Qt 5.15: open item 1): 3-tab window, `app/` with `PD_BUILD_APP=ON`, ЭВС editor on `EvsDocument` (QGraphicsView, parallel elements between the same nodes drawn offset), result panel from `solveEvs`/`solveCircuit`/`adviseEvs`, Windows build with `windeployqt`, Inno Setup installer.
+2. Without Qt: tab 2 core once `docs/methods/konstruktsii.md` is approved; `Drawing` model (lines, dimensions, hatching) for charge layouts.
 
 ## Conventions
 
 - SI internally; display units as in the books; parse decimal comma and point.
+- C++: namespace `pd`, no exceptions across the solver API (errors go to `EvsResult::errors`; the loader throws `CatalogError`). Method constants come from `evs_method.json` via `Catalog::ruleValue`; every `CalcStep` with a `rule` cites that rule's sources. Locale-independent number parsing/formatting (Qt may set a decimal-comma locale). No `std::filesystem`, no floating `std::from_chars` (MinGW 8.1). The Qt app reads files with QFile and calls `Catalog::addFile`.
 - Record: `id`, `name`, quantities `{v|min,max|max|min|v,tol, unit, raw}` or `{text}`, `sources[{book, sheet|locator, table?, article?, formula?, kind, draft?}]`, `status`, `notes`, optional `corrections`. Built-in data read-only; user overlay uses the same schema.
 - New data: page image → `data/draft/manual/*.csv` (+ manifest entry) → `extract.py tables` → user check in `tmp/review.html` → `data/builtin/*.json` → `digest.py` → `validate_data.py`.
 - Temporary files only in `tmp/` (renders `tmp/pages/`, scripts `tmp/scripts/`, downloads `tmp/web/`).

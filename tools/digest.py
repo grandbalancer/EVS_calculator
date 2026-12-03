@@ -77,7 +77,7 @@ def build():
     tasks = load(G / "prakt2023_tasks_1_4.json")
     L = []
     a = L.append
-    a("# Сводка данных ЭВС")
+    a("# Сводка данных")
     a("")
     a("**Сгенерировано `tools/digest.py` из `data/builtin/*.json` и `tests/golden/*.json`. Не править руками:** исправления вносятся в JSON, затем `python3 tools/digest.py`. Источник истины и то, что загружает программа, это JSON; здесь краткий вид для разработки.")
     a("")
@@ -227,12 +227,50 @@ def build():
       "; ".join(f"{k}: {', '.join(v)}" for k, v in sorted(st.items())) + ".")
     a("")
 
-    a("## 8. Что не входит в данные")
+    st = load(B / "konstruktsii.json") if (B / "konstruktsii.json").exists() else None
+    if st:
+        a("## 8. Вкладка «Конструкции» (konstruktsii.json)")
+        a("")
+        a("Порядок расчёта и вопросы: `docs/methods/konstruktsii.md`. Все формулы для ВВ нормальной мощности; массы округляются вверх до шашек из `charges.json`.")
+        a("")
+        a(row("id", "вид", "формула / правило / значения", "ст.", "источник"))
+        a(row(*["---"] * 5))
+        for m in st["items"]:
+            if m["kind"] == "coef_table":
+                cols = [k for k in m.get("columns", {})]
+                vals = []
+                for r in m["rows"]:
+                    lab = r.get("label") or q(r.get("h") or r.get("H"))
+                    flag = " ⚠" if r.get("status") == "conflict" else ""
+                    vals.append(f"{lab}: " + "/".join(q(r[c]).replace(" 1", "") for c in cols if c in r) + flag)
+                body = "; ".join(vals)
+            else:
+                body = (f"`{m['formula']}` " if m.get("formula") else "") + (m.get("rule") or "")
+                if m.get("units"):
+                    body += " [" + ", ".join(f"{k}: {v}" for k, v in m["units"].items()) + "]"
+                if m.get("params"):
+                    body += " {" + ", ".join(f"{k}: {q(v)}" for k, v in m["params"].items()) + "}"
+            a(row(m["id"], m["kind"], body, STATUS[m["status"]], cite(m["sources"][:2])))
+        a("")
+        ch = load(B / "charges.json")
+        a("Шашки и упаковки: " + "; ".join(f"{c['name']} {q(c['params']['mass'])}" for c in ch["items"]) + ".")
+        a("")
+        kc = load(G / "konstruktsii_cases.json")
+        a(row("эталон", "шаги: calc → expected (книга)"))
+        a(row("---", "---"))
+        for c in kc["cases"]:
+            steps = "; ".join(f"{s['name']}={s['expected']:g} {s['unit']}" + (f" ({s['book']:g})" if s.get("book") is not None and abs(s["book"] - s["expected"]) > 0.01 * abs(s["expected"]) else "") for s in c["steps"])
+            a(row(c["id"], steps))
+        a("")
+
+    a("## 9. Что не входит в данные")
     a("")
-    a("- Вкладки «Конструкции» и «Грунты»: ждут ТЗ пользователя; черновые таблицы зарядов лежат в `data/draft/tables/vzd2019_t1_*.csv`, в `data/builtin` не переносились.")
+    a("- Табельные заряды заводского изготовления (Учебник, табл. 1.5–1.17; РПР-69, табл. 2): черновики в `data/draft/tables/vzd2019_t1_*.csv`, в `data/builtin` ещё не перенесены. Вкладка «Грунты»: данные не готовились.")
     a("- Мины: справочника нет.")
     a("- ЭДЗД, ЭДКЗ: электрических параметров в книгах нет.")
-    spor = [i["id"] for f in (det, wires, src, met) for i in f["items"] if i["status"] == "conflict"]
+    extra = [load(B / "konstruktsii.json")] if (B / "konstruktsii.json").exists() else []
+    spor = [i["id"] for f in (det, wires, src, met, *extra) for i in f["items"] if i["status"] == "conflict"]
+    spor += [f"{i['id']} (строка {r.get('label') or q(r.get('H'))})" for f in extra for i in f["items"] for r in i.get("rows", []) if r.get("status") == "conflict"]
     a(f"- Спорные записи (⚠): {', '.join(spor) or 'нет'}; подробности в заметках JSON и `docs/errata.md`.")
     return "\n".join(L) + "\n"
 

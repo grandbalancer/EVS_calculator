@@ -1,0 +1,42 @@
+{
+  "format": "evs-catalog/1",
+  "category": "charges",
+  "description": "Standard explosive blocks and packages used to compose a computed charge. Standard factory charges (textbook tables 1.5-1.17) will be added here.",
+  "items": [
+    {
+      "id": "tnt_400",
+      "name": "Тротиловая шашка большая",
+      "kind": "tnt_block",
+      "params": {"mass": {"v": 400, "unit": "г", "raw": "400"}, "size": {"text": "50×50×100 мм"}},
+      "sources": [{"book": "rpr69", "sheet": 13, "kind": "text"}, {"book": "vzd2019", "sheet": 37, "kind": "text"}],
+      "status": "checked"
+    },
+    {
+      "id": "tnt_200",
+      "name": "Тротиловая шашка малая",
+      "kind": "tnt_block",
+      "params": {"mass": {"v": 200, "unit": "г", "raw": "200"}, "size": {"text": "25×50×100 мм"}},
+      "sources": [{"book": "rpr69", "sheet": 13, "kind": "text"}, {"book": "vzd2019", "sheet": 37, "kind": "text"}],
+      "status": "checked"
+    },
+    {
+      "id": "tnt_75",
+      "name": "Тротиловая шашка буровая (цилиндрическая)",
+      "kind": "tnt_block",
+      "params": {"mass": {"v": 75, "unit": "г", "raw": "75"}},
+      "sources": [{"book": "rpr69", "sheet": 14, "kind": "text"}, {"book": "vzd2019", "sheet": 37, "kind": "text"}],
+      "status": "checked"
+    },
+    {
+      "id": "tnt_box",
+      "name": "Ящик тротиловых шашек",
+      "kind": "package",
+      "params": {"mass": {"v": 25, "unit": "кг", "raw": "25"}},
+      "sources": [{"book": "vzd2019", "sheet": 38, "kind": "text"}],
+      "status": "checked",
+      "notes": [
+        "Packing variants: 64×400 г + 1×200 г; 30×400 г + 65×200 г; 123×200 г + 1×400 г; all 25 кг of explosive."
+      ]
+    }
+  ]
+}

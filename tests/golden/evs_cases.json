@@ -1,6 +1,6 @@
 {
   "format": "evs-golden/1",
-  "description": "Worked ЭВС examples from the books. 'expected' is the arithmetically correct result of the book's own method and inputs; 'book' is what the book prints. The C++ tests assert 'expected' (tolerance 'tol', Ом/В/А) and the verdicts. tools/validate_data.py recomputes 'expected' from 'input'. Wire resistance per conductor: r = L * r_pr / 1000; lengths already include margins and doubling where the book applies them ('L_*_used').",
+  "description": "Worked ЭВС examples from the books. 'expected' is the arithmetically correct result of the book's own method and inputs; 'book' is what the book prints. The C++ tests assert 'expected' (tolerance 'tol', Ом/В/А) and the verdicts. tools/validate_data.py recomputes 'expected' from 'input'. Wire resistance per conductor: r = L * r_pr / 1000; lengths already include margins and doubling where the book applies them ('L_*_used'). 'solver' is the same input for the C++ solver (core/include/pd/evs.h): wire id, route length (both conductors counted, docs/data_digest.md section 1) or total conductor length, margin switch; tests/core/test_evs.cpp runs it.",
   "cases": [
     {
       "id": "rpr69_art110",
@@ -8,6 +8,7 @@
       "source": {"book": "rpr69", "sheet": 97, "article": "110", "kind": "example"},
       "scheme": "series",
       "current": "dc",
+      "solver": {"scheme": "series", "detonator": "edp", "detonators": 20, "main": {"resistance": 25}, "section": {"wire": "sp1", "length": 200, "basis": "conductor"}},
       "input": {"r_m": 25, "L_uch_used": 200, "r_pr_uch": 25, "m": 20, "r_d": 2.5, "wire": "sp1"},
       "input_notes": [
         "Main line 1000 m 'в оба конца', single-core wire: r_m = 25 Ом. 25 Ом/км is СП-1 (RPR Table 5, reprinted in konspekt2021 sheet 36; data/builtin/wires.json 'sp1')."
@@ -22,6 +23,7 @@
       "source": {"book": "rpr69", "sheet": 98, "article": "111", "kind": "example"},
       "scheme": "pairs",
       "current": "dc",
+      "solver": {"scheme": "pairs", "detonator": "edp", "pairs": 20, "main": {"resistance": 25}, "section": {"resistance": 5}},
       "input": {"r_m": 25, "r_uch": 5, "m_p": 20, "r_d": 2.5},
       "expected": {"R": 55, "I": 1.5, "U": 82.5},
       "book": {"R": 55, "I": 1.5, "U": 82.5},
@@ -33,6 +35,7 @@
       "source": {"book": "rpr69", "sheet": 102, "article": "126", "kind": "example"},
       "scheme": "series_gzu",
       "current": "dc",
+      "solver": {"scheme": "series_gzu", "detonator": "edp", "detonators": 25, "main": {"wire": "sp1", "length": 300, "basis": "route"}, "section": {"wire": "sp1", "length": 200, "basis": "conductor"}},
       "input": {
         "L_m_used": 600,
         "r_pr_m": 25,
@@ -57,6 +60,7 @@
       "source": {"book": "prakt2023", "sheet": [9, 10], "kind": "example"},
       "scheme": "series",
       "current": "dc",
+      "solver": {"scheme": "series", "detonator": "edp", "detonators": 100, "main": {"wire": "spp2", "length": 600, "basis": "route", "margin": true}, "section": {"wire": "spp2", "length": 300, "basis": "route"}},
       "input": {
         "distance_m": 600,
         "margin": 1.125,
@@ -81,6 +85,7 @@
       "source": {"book": "prakt2023", "sheet": [11, 12, 13], "kind": "example"},
       "scheme": "pairs",
       "current": "dc",
+      "solver": {"scheme": "pairs", "detonator": "edp", "pairs": 26, "main": {"wire": "spp2", "length": 450, "basis": "route", "margin": true}, "section": {"wire": "spp1", "length": 700, "basis": "route", "margin": true}},
       "input": {
         "distance_m": 450,
         "margin": 1.125,
@@ -118,6 +123,7 @@
       "source": {"book": "prakt2023", "sheet": [13, 14], "kind": "example"},
       "scheme": "parallel",
       "current": "dc",
+      "solver": {"scheme": "parallel", "detonator": "edp", "branches": 4, "main": {"wire": "spp2", "length": 400, "basis": "route"}, "section": {"wire": "spp2", "length": 40, "basis": "route"}},
       "input": {
         "L_m_used": 400,
         "wire_m": "spp2",
@@ -149,6 +155,7 @@
       },
       "scheme": "parallel",
       "current": "dc",
+      "solver": {"scheme": "parallel", "detonator": "edp", "branches": 10, "main": {"wire": "sp1", "length": 200, "basis": "route"}, "section": {"wire": "sp1", "length": 20, "basis": "conductor"}},
       "input": {
         "L_m_used": 400,
         "r_pr_m": 25,
@@ -176,6 +183,7 @@
       },
       "scheme": "mixed",
       "current": "dc",
+      "solver": {"scheme": "mixed", "detonator": "edp", "detonators": 10, "branches": 4, "main": {"wire": "sp1", "length": 250, "basis": "route"}, "section": {"wire": "sp1", "length": 60, "basis": "conductor"}},
       "input": {
         "L_m_used": 500,
         "r_pr_m": 25,

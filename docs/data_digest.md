@@ -1,4 +1,4 @@
-# Сводка данных ЭВС
+# Сводка данных
 
 **Сгенерировано `tools/digest.py` из `data/builtin/*.json` и `tests/golden/*.json`. Не править руками:** исправления вносятся в JSON, затем `python3 tools/digest.py`. Источник истины и то, что загружает программа, это JSON; здесь краткий вид для разработки.
 
@@ -146,7 +146,7 @@
 | i_pairs | dc: 1,5 А, ac: 2 А | ✔ | rpr69:л.98 ст.111; vzd2019:л.243; prakt2023:л.11 |
 | i_parallel | `I = n * i` | ✔ | rpr69:л.57-98 ст.67, 112 ф.(6); vzd2019:л.244; prakt2023:л.13-14 |
 | i_mixed | `I = n_branches * I_series` | ✔ | rpr69:л.57 ст.67 |
-| low_current_restriction | Sources that give up to 1-1,5 А: parallel and mixed schemes are not allowed. | ✔ | rpr69:л.57 ст.67 |
+| low_current_restriction | max_current: 1–1,5 А — Sources that give up to 1-1,5 А: parallel and mixed schemes are not allowed. | ✔ | rpr69:л.57 ст.67 |
 | same_type_in_series | Detonators of different types or batches must not be mixed in one series network. | ✔ | rpr69:л.96 ст.109; vzd2019:л.240 |
 | capacitor_machine_check | For capacitor machines only two parameters are checked: total resistance R and the number of detonators (pairs) for the chosen scheme, against the machine table. | ✔ | vzd2019:л.242-244; prakt2023:л.8 |
 | source_battery_sizing | `series: m >= U / U_src (10);  parallel: n >= I / I_src (11)` — If the source gives the current but not the voltage, connect k equal sources in series; if it does not give the current, connect n in parallel. | ✔ | rpr69s:л.52 ст.117 ф.(10) стр.105; rpr69s:л.53 ст.118 ф.(11) стр.106; prakt2023:л.8 |
@@ -186,9 +186,83 @@
 
 Задания Практикума 1.4 (`prakt2023_tasks_1_4.json`, ответов в книге нет): needs_choice: 1, 3, 4, 6, 7, 8, 11, 13, 14, 16, 19; ready: 2, 5, 9, 10, 12, 15, 17, 18, 20.
 
-## 8. Что не входит в данные
+## 8. Вкладка «Конструкции» (konstruktsii.json)
 
-- Вкладки «Конструкции» и «Грунты»: ждут ТЗ пользователя; черновые таблицы зарядов лежат в `data/draft/tables/vzd2019_t1_*.csv`, в `data/builtin` не переносились.
+Порядок расчёта и вопросы: `docs/methods/konstruktsii.md`. Все формулы для ВВ нормальной мощности; массы округляются вверх до шашек из `charges.json`.
+
+| id | вид | формула / правило / значения | ст. | источник |
+| --- | --- | --- | --- | --- |
+| explosive_power_factor | rule | All formulas of chapter IV are for explosives of normal power. Multiply the charge by 0,75 for high-power and by 1,20 for low-power explosives. Low-power explosives are not advisable for steel and reinforced concrete; for reinforced concrete only as internal charges. Пластит-4 counts as normal power. {normal: 1, high: 0,75, low: 1,2} | ✔ | rpr69s:л.60 ст.130 стр.120; rpr69:л.106 ст.130 |
+| rounding_up | rule | The computed mass is rounded UP to a composition of standard blocks (charges.json); the accepted charge is never lighter than the computed one. | ✔ | rpr69s:л.61 ст.132 стр.122; rpr69s:л.62 ст.133 стр.124 |
+| k_wood | coef_table | Слабые породы (осина): 0,8/1; Породы средней крепости (сосна, ель): 1/1,25; Крепкие породы (дуб, клен, бук, ясень, береза): 1,6/2 | ✔ | rpr69s:л.60 т.17 стр.121; rpr69:л.107 т.17 |
+| f19_wood_log | formula | `C = K * D^2;  if D > 30: C = C * D / 30`  [C: г, D: см] | ✔ | rpr69s:л.60 ст.132 ф.(19) стр.121; rpr69s:л.61 ст.132 стр.122 |
+| wood_ring_plastit | rule | Ring charge of пластит-4 in a shell around the whole log: the mass by (19) is reduced by 1/3. {factor: 0,6667} | ✔ | rpr69s:л.61 ст.132 стр.122; prakt2023:л.20 |
+| f20_wood_beam | formula | `C = K * F;  if h > 30: C = C * h / 30` Composite beams are treated as whole beams. [C: г, F: см², h: см (толщина в направлении действия взрыва)] | ✔ | rpr69s:л.61 ст.133 ф.(20) стр.122; rpr69s:л.62 ст.133 стр.124 |
+| wood_ibeam | rule | Figured charge: every part by (20); the thin web is usually covered over its full height by one row of small blocks. Parts not touching each other are joined by connecting blocks, not counted in the design mass. Alternative: two concentrated charges in the corners between flanges and web, each twice the charge for cutting the corresponding flange as a separate beam. | ✔ | rpr69s:л.62 ст.134 стр.124; rpr69s:л.62 ст.134 стр.125 |
+| wood_packs | rule | Concentrated pack or cluster of piles: formula (19) with the overall largest diameter. Flat pack of more than two logs: formula (20) with the circumscribed rectangle. Pack of two logs: one concentrated charge for the thicker log, placed in the groove. | ✔ | rpr69s:л.62 ст.135 стр.125; rpr69s:л.63 ст.135 стр.126 |
+| wood_underwater_contact | rule | Logs, beams, packs under water: the mass by (19) or (20) is halved if the charge depth is at least twice the thickness of the element; otherwise as in air. {factor: 0,5, min_depth: 2} | ✔ | rpr69s:л.63 ст.136 стр.126; rpr69s:л.63 ст.136 стр.127 |
+| f21_wood_noncontact | formula | `C = 30 * K * D * r^2` Valid for r > 2D. The charge is placed in the centre of the group if possible. [C: кг, D: м (наиболее удалённый элемент), r: м (от центра заряда до оси наиболее удалённого элемента)] | ✔ | rpr69s:л.63 ст.137 ф.(21) стр.127; rpr69s:л.64 ст.137 стр.128 |
+| wood_noncontact_geometry | formula | `r = sqrt((B/2)^2 + (H/2)^2)`  [r: м, B: м (длина опоры), H: м (от воды до верха опоры, заряд на H/2)] | ✔ | prakt2023:л.23; prakt2023:л.25 |
+| wood_underwater_noncontact | rule | Non-contact charge under water: K for wet wood, mass by (21) halved if the charge depth is at least r/2; otherwise as in air. {factor: 0,5, min_depth: 0,5} | ✔ | rpr69s:л.64 ст.137 стр.128; prakt2023:л.24 |
+| wood_stump | rule | Approximate: 10-15 г of explosive per cm of stump diameter at ground level, to be refined by test blasts. Charge under the middle of the stump at a depth of 1,0-1,5 stump diameters, hole filled to no more than 1/3, stemming mandatory. {g_per_cm: 10–15 г, depth_in_d: 1–1,5} | ✔ | rpr69s:л.64 ст.138 стр.129 |
+| steel_design_thickness | rule | Charges must fit tightly. If not, the air gap, rivet head height, weld thickness etc. are added to the design thickness. | ✔ | rpr69s:л.65 ст.139 стр.130; prakt2023:л.26 |
+| f22_steel_sheet_thin | formula | `C = 20 * F` The charge covers the full width of the sheet (for a hole: the design length of the hole). [C: г, F: см² (сечение по плоскости перебивания)] | ✔ | rpr69s:л.65 ст.140 ф.(22) стр.130; prakt2023:л.26 |
+| f23_steel_sheet_thick | formula | `C = 10 * h * F`  [C: г, h: см, F: см²] | ✔ | rpr69s:л.65 ст.140 ф.(23) стр.130; prakt2023:л.26 |
+| steel_rows_rule | rule | Per cm of thickness: up to 2 cm inclusive - one row of small TNT blocks; above 2 cm - (h/2)*h rows. Fractional thickness and row counts are rounded UP to whole numbers. Plastite charges use (22)/(23) unchanged; strands of a plastite charge in a soft shell: table 18. | ✔ | rpr69s:л.65 ст.140 стр.131 |
+| steel_strands | coef_table | ≤1 см: 1 шт; 1–1,5 см: 1 шт; 1,5–2,5 см: 2 шт; 2,5–3,5 см: 3 шт; 3,5–4 см: 4 шт; 4–4,5 см: 5 шт; 4,5–5 см: 6 шт | ✔ | rpr69s:л.65 т.18 стр.131; rpr69:л.117 т.18 |
+| steel_cumulative | rule | `C = 2.5 * h^3  (24)` Sheets thicker than 2 cm: cumulative charges are advisable. Elongated cumulative plastite charge: formula (23) halved. Concentrated cumulative plastite charge: formula (24). [C: г, h: см] {elongated_factor: 0,5} | ✔ | rpr69s:л.65 ст.140 стр.131; rpr69s:л.66 ст.140 ф.(24) стр.132 |
+| steel_armour | rule | Armour plates: cumulative and non-cumulative charges as for ordinary steel sheets, doubled. {factor: 2} | ✔ | rpr69s:л.66 ст.140 стр.132; prakt2023:л.27 |
+| steel_beam | rule | Figured charges: each part calculated separately as a sheet (art. 140); parts acting in opposite directions are offset along the beam. When counting in rows of blocks, add 2-3 large blocks per pair of flange angles in built-up beams. Connecting blocks are not counted. Concentrated charges in the inner corners: twice the figured charge for the same cross-section. {angles_extra_blocks: 2–3 шт, concentrated_factor: 2} | ✔ | rpr69s:л.66 ст.141 стр.132; rpr69s:л.66 ст.141 стр.133 |
+| steel_pipe | rule | `F = pi * D * a` Charges along at least 3/4 of the outer circumference; calculated by the wall cross-section F = pi*D*a (or by wall thickness) per art. 140. A ring charge of пластит-4 has the same mass as the TNT charge. [F: см², D: см, a: см (толщина стенки)] {min_cover: 0,75} | ✔ | rpr69s:л.68 ст.142 стр.136; rpr69s:л.70 ст.142 стр.140 |
+| f25_steel_rod | formula | `D <= 2: C = 200 (TNT) or 100 (plastite);  D > 2: C = 10 * D^3` The charge covers the full width of the rod, height at least 2,5 rod thicknesses. Plastite charges: the TNT mass halved. [C: г, D: см] {small_tnt: 200 г, small_plastite: 100 г, min_height: 2,5, plastite_factor: 0,5} | ✔ | rpr69s:л.70 ст.143 ф.(25) стр.140; rpr69s:л.70 ст.143 стр.141 |
+| steel_cable | rule | Two concentrated TNT charges on opposite sides with an offset, fired simultaneously by detonating cord; each charge by art. 143. A ring charge of plastite: one charge, formula (25) reduced by 1/4. {pair: 2 шт, ring_factor: 0,75} | ✔ | rpr69s:л.70 ст.144 стр.141; rpr69s:л.71 ст.144 стр.142 |
+| steel_underwater | rule | Charges count as underwater at any depth. Water on both sides (contact charges of art. 140, 141, 143, 144): ×2. Pipes and hollow columns NOT filled with water, ship plating and hydraulic structures washed by water only on the charge side: art. 142 reduced 1,5 times. Ship plating from the inside (water on the side opposite to the charge): art. 140 ×4. Sheets with a wooden bar or a hollow watertight box fixed on the opposite side: art. 140 unchanged. Beams under water: concentrated or one-sided figured charges, calculated as concentrated (art. 141). {water_both_sides: 2, water_charge_side: 0,6667, water_opposite_side: 4, with_wooden_bar: 1} | ✔ | rpr69s:л.71 ст.145 стр.142; rpr69s:л.71 ст.145 стр.143 |
+| a_material | coef_table | Кирпичная кладка на известковом растворе: слабая: 0,75 кг/м³; Кирпичная кладка на известковом растворе: прочная: 1 кг/м³; Кирпичная кладка на цементном растворе: 1,2 кг/м³; Кладка из естественного камня на цементном растворе: 1,4 кг/м³; Бетон строительный: 1,5 кг/м³; Бетон фортификационный: 1,8 кг/м³; Железобетон: для выбивания бетона: 5 кг/м³; Железобетон: для выбивания бетона с частичным перебиванием арматуры: 20 кг/м³ | ✔ | rpr69s:л.73 т.19 стр.147; rpr69:л.133 т.19 |
+| b_tamping | coef_table | Наружный заряд: 9/5/1; Заряд в нише (заподлицо с поверхностью): 5/3,5/1; Заряд в рукаве глубиной 1/3 толщины: 1,7/1,5/0,6667; Заряд в середине конструкции (в рукаве, скважине, камере): 1,3/1,15/0,5; Заряд у стенки (опоры) на грунте (на воде): 5/2,5/1; Заряд в колодце за стенкой (в грунте): 3,5/2/1 | ✔ | rpr69s:л.74 т.20 стр.148; rpr69s:л.74 т.20 стр.149 |
+| f26_concentrated | formula | `C = A * B * R^3` Columns, pillars, beams whose width does not exceed twice their thickness. [C: кг, R: м] | ✔ | rpr69s:л.73 ст.147 ф.(26) стр.146; rpr69s:л.73 ст.147 стр.147 |
+| holes_contact | rule | Holes in slabs and walls: formula (26) increased 2-3 times (hole diameter ≈ twice the thickness). With anti-spall lining (I-beams, rails, channels) the concentrated charge by (26) is increased six times. {factor: 2–3, lining_factor: 6} | ✔ | rpr69s:л.73 ст.147 стр.147; rpr69s:л.74 ст.147 стр.149 |
+| f27_elongated | formula | `C = 0.5 * A * B * R^2 * l;  per metre: C_y = 0.5 * A * B * R^2` Structures whose width is more than twice their thickness. [C: кг, C_y: кг/м, R: м, l: м] | ✔ | rpr69s:л.75 ст.148 ф.(27) стр.150; prakt2023:л.37 |
+| rc_strands | coef_table | 15 см: 1 шт/1 шт; 20 см: 1 шт/2 шт; 25 см: 1 шт/3 шт; 30 см: 2 шт/4 шт; 40 см: 2 шт/8 шт; 50 см: 3 шт/12 шт; 60 см: 4 шт/16 шт | ✔ | rpr69s:л.75 т.21 стр.151; rpr69:л.137 т.21 |
+| k_shpur | coef_table | 0,5 м: 1,5/1,65/1,8/1,95; 0,6 м: 1,25/1,38/1,5/1,63; 0,75 м: 1/1,1/1,2/1,3; 0,9 м: 0,75/0,83/1,1/1,17 ⚠; 1–1,2 м: 0,67/0,74/0,81/0,87; 1,3–1,5 м: 0,58/0,64/0,7/0,76; 1,6–1,7 м: 0,54/0,59/0,64/0,69; 1,8–2 м: 0,42/0,46/0,5/0,54 | ✔ | rpr69s:л.76 т.22 стр.152; rpr69:л.138 т.22 |
+| f28_shpur | formula | `C = K * h^3` Shpur diameter such that the charge fills about half of its depth. Практикум: h ≈ 2/3 H, stemming ≈ 1/2 h (also RPR fig. 91). [C: кг, h: м (глубина шпура)] | ✔ | rpr69s:л.75 ст.149 ф.(28) стр.151; rpr69s:л.76 ст.149 стр.152 |
+| rc_full_rebar | rule | Charges by (26) and (27) do not cut all reinforcement. To cut it fully, split the charge into two parts on both sides near the main bars; with very heavy or rigid reinforcement treat the element as solid steel (art. 140). Sequential blasting: first charge by (26) or (27) breaks the concrete, second charge by art. 140 cuts the bars, using only the cross-section area with the main reinforcement. | ✔ | rpr69s:л.76 ст.150 стр.152; rpr69s:л.76 ст.150 стр.153 |
+| f29_noncontact | formula | `C = 10 * A * h * r^2` Columns, pillars, beams. Holes in slabs and walls of brick, stone and unreinforced concrete: increased three times. [C: кг, h: м (толщина элемента), r: м (от центра заряда до оси элемента)] {holes_factor: 3} | ✔ | rpr69s:л.77 ст.151 ф.(29) стр.154; prakt2023:л.38 |
+| masonry_underwater | rule | Contact charges for brick, stone, concrete: art. 147, 148 unchanged. Contact charges for reinforced concrete: increased 1,5 times, at any depth. Non-contact charges: formula (29) reduced 1,5 times if the depth is at least half the design distance r. {rc_contact: 1,5, noncontact: 0,6667, noncontact_min_depth: 0,5} | ✔ | rpr69s:л.77 ст.152 стр.154; rpr69s:л.77 ст.152 стр.155 |
+| group_charges | rule | `N = ceil(L / a_n);  C_total = C * N  (shpurs: C * N * N_r)` Concentrated charges along a wall of length L: spacing a_n ≈ 2R ≈ 2H, end distance a_t ≈ R ≈ H, number N = L / a_n rounded up, total C_total = C * N. Shpur charges: a_n ≈ a_r ≈ h, N = L / a_n, rows N_r = B / a_r (B = height of the zone to break), C_total = C * N * N_r. | ✔ | prakt2023:л.39; prakt2023:л.40 |
+
+Шашки и упаковки: Тротиловая шашка большая 400 г; Тротиловая шашка малая 200 г; Тротиловая шашка буровая (цилиндрическая) 75 г; Ящик тротиловых шашек 25 кг.
+
+| эталон | шаги: calc → expected (книга) |
+| --- | --- |
+| rpr69_art132 | C=1786.46 г |
+| rpr69_art133 | C=1365.33 г |
+| rpr69_art135 | C=7200 г |
+| rpr69_art136 | C=980 г; C_underwater=490 г |
+| rpr69_art137a | C=20.25 кг (20) |
+| rpr69_art137b | C=32.1563 кг; C_underwater=16.0781 кг |
+| rpr69_art140a | C=2880 г |
+| rpr69_art140b | C=8214 г |
+| rpr69_art141 | C1_top_flange=3920 г; C2_top_angles=760 г; C3_web=2560 г; C4_bottom_angles=760 г; C5_bottom_flange=6480 г |
+| rpr69_art142 | F=201.062 см² (192); C=4021.24 г (3840) |
+| rpr69_art143 | C=911.25 г |
+| rpr69_art144 | C_each=156.25 г |
+| rpr69_art147a | C=23.04 кг |
+| rpr69_art147b | C=135 кг |
+| rpr69_art149a | C=10.8 кг |
+| rpr69_art149b | C=0.125 кг |
+| rpr69_art151 | C=86.4 кг (85) |
+| prakt2023_k1 | C=1365.33 г; C_underwater=682.667 г (700); C_total=13653.3 г; C_ring_each=455.111 г (500); C_ring_total=9102.22 г (10666) |
+| prakt2023_k2 | r=2.3259 м (2.3); C=48.69 кг (47.6); C_total=194.76 кг |
+| prakt2023_k3 | C=14440 г |
+| prakt2023_k4 | F=452.389 см²; C=9047.79 г; C_total=36191.1 г; C_total_water=144765 г |
+| prakt2023_k5 | C_each=1250 г; C_cable=2500 г (2400); C_total=15000 г (14400); C_ring_cable=937.5 г; C_ring_total=5625 г (5000) |
+| prakt2023_k6 | C=23.04 кг; C_total=92.16 кг |
+| prakt2023_k7 | r_p=1.5215 м |
+| prakt2023_k8 | C=5.5296 кг; N=38 шт; C_total=210.125 кг; C_y=3.456 кг/м (3.4); C_y_total=207.36 кг (204); C_shpur=0.125 кг; C_shpur_total=30 кг |
+
+## 9. Что не входит в данные
+
+- Табельные заряды заводского изготовления (Учебник, табл. 1.5–1.17; РПР-69, табл. 2): черновики в `data/draft/tables/vzd2019_t1_*.csv`, в `data/builtin` ещё не перенесены. Вкладка «Грунты»: данные не готовились.
 - Мины: справочника нет.
 - ЭДЗД, ЭДКЗ: электрических параметров в книгах нет.
-- Спорные записи (⚠): ed8; подробности в заметках JSON и `docs/errata.md`.
+- Спорные записи (⚠): ed8, k_shpur (строка 0,9 м); подробности в заметках JSON и `docs/errata.md`.

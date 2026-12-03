@@ -1,0 +1,1175 @@
+{
+  "format": "evs-catalog/1",
+  "category": "structures",
+  "description": "Tab 2 «Подрывание конструкций»: coefficient tables, formulas (19)-(29) and rules of RPR-69 chapter IV (printed pp. 120-155) and Практикум chapter 2. Units of each formula are in 'units'. All charges are for normal-power explosives (TNT); see explosive_power_factor.",
+  "items": [
+    {
+      "id": "explosive_power_factor",
+      "kind": "rule",
+      "name": "Поправка на мощность ВВ",
+      "rule": "All formulas of chapter IV are for explosives of normal power. Multiply the charge by 0,75 for high-power and by 1,20 for low-power explosives. Low-power explosives are not advisable for steel and reinforced concrete; for reinforced concrete only as internal charges. Пластит-4 counts as normal power.",
+      "params": {
+        "normal": {"v": 1.0, "unit": "1", "raw": "1"},
+        "high": {"v": 0.75, "unit": "1", "raw": "0,75"},
+        "low": {"v": 1.2, "unit": "1", "raw": "1,20"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 60,
+          "locator": "левая половина, печатная стр. 120",
+          "article": "130",
+          "kind": "text"
+        },
+        {"book": "rpr69", "sheet": 106, "article": "130", "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "rounding_up",
+      "kind": "rule",
+      "name": "Округление расчётной массы",
+      "rule": "The computed mass is rounded UP to a composition of standard blocks (charges.json); the accepted charge is never lighter than the computed one.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 61,
+          "locator": "левая половина, печатная стр. 122",
+          "article": "132",
+          "kind": "example"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 62,
+          "locator": "левая половина, печатная стр. 124",
+          "article": "133",
+          "kind": "example"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 66,
+          "locator": "левая половина, печатная стр. 132",
+          "article": "140",
+          "kind": "example"
+        }
+      ],
+      "status": "checked",
+      "notes": [
+        "Rule as applied in every RPR-69 example ('Округляем до ...'). The Практикум rounds down in several problems; those are recorded as book errors in tests/golden/konstruktsii_cases.json."
+      ]
+    },
+    {
+      "id": "k_wood",
+      "kind": "coef_table",
+      "name": "Коэффициент K для древесины (табл. 17)",
+      "columns": {"dry": "сухая", "wet": "свежесрубленная, влажная и на корню"},
+      "rows": [
+        {
+          "key": "weak",
+          "label": "Слабые породы (осина)",
+          "dry": {"v": 0.8, "unit": "1", "raw": "0,80"},
+          "wet": {"v": 1.0, "unit": "1", "raw": "1,00"}
+        },
+        {
+          "key": "medium",
+          "label": "Породы средней крепости (сосна, ель)",
+          "dry": {"v": 1.0, "unit": "1", "raw": "1,00"},
+          "wet": {"v": 1.25, "unit": "1", "raw": "1,25"}
+        },
+        {
+          "key": "hard",
+          "label": "Крепкие породы (дуб, клен, бук, ясень, береза)",
+          "dry": {"v": 1.6, "unit": "1", "raw": "1,60"},
+          "wet": {"v": 2.0, "unit": "1", "raw": "2,00"}
+        }
+      ],
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 60,
+          "locator": "правая половина, печатная стр. 121",
+          "table": "17",
+          "kind": "table",
+          "draft": "rpr69_t17_k_drevesina"
+        },
+        {"book": "rpr69", "sheet": 107, "table": "17", "kind": "table"},
+        {"book": "prakt2023", "sheet": 20, "table": "2.1", "kind": "table"}
+      ],
+      "status": "checked",
+      "notes": ["Original scan, retyped edition and Практикум table 2.1 agree (the Практикум omits ясень, береза)."]
+    },
+    {
+      "id": "f19_wood_log",
+      "kind": "formula",
+      "name": "Контактный заряд для перебивания бревна",
+      "formula": "C = K * D^2;  if D > 30: C = C * D / 30",
+      "units": {"C": "г", "D": "см"},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 60,
+          "locator": "правая половина, печатная стр. 121",
+          "article": "132",
+          "formula": "(19)",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 61,
+          "locator": "левая половина, печатная стр. 122",
+          "article": "132",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 19, "kind": "text"},
+        {"book": "prakt2023", "sheet": 20, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "wood_ring_plastit",
+      "kind": "rule",
+      "name": "Кольцевой заряд из пластита на бревне",
+      "rule": "Ring charge of пластит-4 in a shell around the whole log: the mass by (19) is reduced by 1/3.",
+      "params": {"factor": {"v": 0.6667, "unit": "1", "raw": "уменьшается на 1/3 (×2/3 = 0,6667)"}},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 61,
+          "locator": "левая половина, печатная стр. 122",
+          "article": "132",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 20, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f20_wood_beam",
+      "kind": "formula",
+      "name": "Контактный заряд для перебивания бруса",
+      "formula": "C = K * F;  if h > 30: C = C * h / 30",
+      "units": {"C": "г", "F": "см²", "h": "см (толщина в направлении действия взрыва)"},
+      "rule": "Composite beams are treated as whole beams.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 61,
+          "locator": "левая половина, печатная стр. 122",
+          "article": "133",
+          "formula": "(20)",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 62,
+          "locator": "левая половина, печатная стр. 124",
+          "article": "133",
+          "kind": "example"
+        },
+        {"book": "prakt2023", "sheet": 21, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "wood_ibeam",
+      "kind": "rule",
+      "name": "Деревянные двутавровые балки",
+      "rule": "Figured charge: every part by (20); the thin web is usually covered over its full height by one row of small blocks. Parts not touching each other are joined by connecting blocks, not counted in the design mass. Alternative: two concentrated charges in the corners between flanges and web, each twice the charge for cutting the corresponding flange as a separate beam.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 62,
+          "locator": "левая половина, печатная стр. 124",
+          "article": "134",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 62,
+          "locator": "правая половина, печатная стр. 125",
+          "article": "134",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "wood_packs",
+      "kind": "rule",
+      "name": "Пакеты бревен и кусты свай",
+      "rule": "Concentrated pack or cluster of piles: formula (19) with the overall largest diameter. Flat pack of more than two logs: formula (20) with the circumscribed rectangle. Pack of two logs: one concentrated charge for the thicker log, placed in the groove.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 62,
+          "locator": "правая половина, печатная стр. 125",
+          "article": "135",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 63,
+          "locator": "левая половина, печатная стр. 126",
+          "article": "135",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 21, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "wood_underwater_contact",
+      "kind": "rule",
+      "name": "Контактные заряды под водой (дерево)",
+      "rule": "Logs, beams, packs under water: the mass by (19) or (20) is halved if the charge depth is at least twice the thickness of the element; otherwise as in air.",
+      "params": {
+        "factor": {"v": 0.5, "unit": "1", "raw": "уменьшаются в два раза (0,5)"},
+        "min_depth": {"v": 2, "unit": "1", "raw": "≥ 2 толщины элемента"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 63,
+          "locator": "левая половина, печатная стр. 126",
+          "article": "136",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 63,
+          "locator": "правая половина, печатная стр. 127",
+          "article": "136",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 22, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f21_wood_noncontact",
+      "kind": "formula",
+      "name": "Неконтактный заряд для перебивания деревянных элементов",
+      "formula": "C = 30 * K * D * r^2",
+      "units": {
+        "C": "кг",
+        "D": "м (наиболее удалённый элемент)",
+        "r": "м (от центра заряда до оси наиболее удалённого элемента)"
+      },
+      "rule": "Valid for r > 2D. The charge is placed in the centre of the group if possible.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 63,
+          "locator": "правая половина, печатная стр. 127",
+          "article": "137",
+          "formula": "(21)",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 64,
+          "locator": "левая половина, печатная стр. 128",
+          "article": "137",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 22, "kind": "text"},
+        {"book": "prakt2023", "sheet": 23, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "wood_noncontact_geometry",
+      "kind": "formula",
+      "name": "Расчётный радиус для однорядной свайной опоры",
+      "formula": "r = sqrt((B/2)^2 + (H/2)^2)",
+      "units": {"r": "м", "B": "м (длина опоры)", "H": "м (от воды до верха опоры, заряд на H/2)"},
+      "sources": [
+        {"book": "prakt2023", "sheet": 23, "kind": "text"},
+        {"book": "prakt2023", "sheet": 25, "kind": "example"}
+      ],
+      "status": "checked",
+      "notes": ["Практикум only; geometry of the RPR-69 rule 'charge in the centre of the group'."]
+    },
+    {
+      "id": "wood_underwater_noncontact",
+      "kind": "rule",
+      "name": "Неконтактные заряды под водой (дерево)",
+      "rule": "Non-contact charge under water: K for wet wood, mass by (21) halved if the charge depth is at least r/2; otherwise as in air.",
+      "params": {
+        "factor": {"v": 0.5, "unit": "1", "raw": "уменьшается в два раза (0,5)"},
+        "min_depth": {"v": 0.5, "unit": "1", "raw": "≥ r/2 (0,5 r)"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 64,
+          "locator": "левая половина, печатная стр. 128",
+          "article": "137",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 24, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "wood_stump",
+      "kind": "rule",
+      "name": "Корчевка пней",
+      "rule": "Approximate: 10-15 г of explosive per cm of stump diameter at ground level, to be refined by test blasts. Charge under the middle of the stump at a depth of 1,0-1,5 stump diameters, hole filled to no more than 1/3, stemming mandatory.",
+      "params": {
+        "g_per_cm": {"min": 10, "max": 15, "unit": "г", "raw": "10—15 г на 1 см диаметра"},
+        "depth_in_d": {"min": 1.0, "max": 1.5, "unit": "1", "raw": "1,0—1,5 диаметра"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 64,
+          "locator": "правая половина, печатная стр. 129",
+          "article": "138",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "steel_design_thickness",
+      "kind": "rule",
+      "name": "Расчётная толщина стальных элементов",
+      "rule": "Charges must fit tightly. If not, the air gap, rivet head height, weld thickness etc. are added to the design thickness.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 65,
+          "locator": "левая половина, печатная стр. 130",
+          "article": "139",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 26, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f22_steel_sheet_thin",
+      "kind": "formula",
+      "name": "Удлинённый заряд для листа толщиной до 2 см включительно",
+      "formula": "C = 20 * F",
+      "units": {"C": "г", "F": "см² (сечение по плоскости перебивания)"},
+      "rule": "The charge covers the full width of the sheet (for a hole: the design length of the hole).",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 65,
+          "locator": "левая половина, печатная стр. 130",
+          "article": "140",
+          "formula": "(22)",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 26, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f23_steel_sheet_thick",
+      "kind": "formula",
+      "name": "Удлинённый заряд для листа толщиной более 2 см",
+      "formula": "C = 10 * h * F",
+      "units": {"C": "г", "h": "см", "F": "см²"},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 65,
+          "locator": "левая половина, печатная стр. 130",
+          "article": "140",
+          "formula": "(23)",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 26, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "steel_rows_rule",
+      "kind": "rule",
+      "name": "Расчёт по толщине листа в рядах малых шашек",
+      "rule": "Per cm of thickness: up to 2 cm inclusive - one row of small TNT blocks; above 2 cm - (h/2)*h rows. Fractional thickness and row counts are rounded UP to whole numbers. Plastite charges use (22)/(23) unchanged; strands of a plastite charge in a soft shell: table 18.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 65,
+          "locator": "правая половина, печатная стр. 131",
+          "article": "140",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "steel_strands",
+      "kind": "coef_table",
+      "name": "Количество нитей пластитового заряда для стали (табл. 18)",
+      "columns": {"strands": "количество нитей, шт."},
+      "rows": [
+        {
+          "key": "h_le_1",
+          "h": {"max": 1.0, "unit": "см", "raw": "До 1,0"},
+          "strands": {"v": 1, "unit": "шт", "raw": "1"}
+        },
+        {
+          "key": "h_1_1_5",
+          "h": {"min": 1.0, "max": 1.5, "unit": "см", "raw": "1—1,5"},
+          "strands": {"v": 1, "unit": "шт", "raw": "1"}
+        },
+        {
+          "key": "h_1_5_2_5",
+          "h": {"min": 1.5, "max": 2.5, "unit": "см", "raw": "1,5—2,5"},
+          "strands": {"v": 2, "unit": "шт", "raw": "2"}
+        },
+        {
+          "key": "h_2_5_3_5",
+          "h": {"min": 2.5, "max": 3.5, "unit": "см", "raw": "2,5—3,5"},
+          "strands": {"v": 3, "unit": "шт", "raw": "3"}
+        },
+        {
+          "key": "h_3_5_4",
+          "h": {"min": 3.5, "max": 4.0, "unit": "см", "raw": "3,5—4"},
+          "strands": {"v": 4, "unit": "шт", "raw": "4"}
+        },
+        {
+          "key": "h_4_4_5",
+          "h": {"min": 4.0, "max": 4.5, "unit": "см", "raw": "4—4,5"},
+          "strands": {"v": 5, "unit": "шт", "raw": "5"}
+        },
+        {
+          "key": "h_4_5_5",
+          "h": {"min": 4.5, "max": 5.0, "unit": "см", "raw": "4,5—5"},
+          "strands": {"v": 6, "unit": "шт", "raw": "6"}
+        }
+      ],
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 65,
+          "locator": "правая половина, печатная стр. 131",
+          "table": "18",
+          "kind": "table",
+          "draft": "rpr69_t18_niti_stal"
+        },
+        {"book": "rpr69", "sheet": 117, "table": "18", "kind": "table"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "steel_cumulative",
+      "kind": "rule",
+      "name": "Кумулятивные заряды из пластита для стали",
+      "rule": "Sheets thicker than 2 cm: cumulative charges are advisable. Elongated cumulative plastite charge: formula (23) halved. Concentrated cumulative plastite charge: formula (24).",
+      "formula": "C = 2.5 * h^3  (24)",
+      "units": {"C": "г", "h": "см"},
+      "params": {"elongated_factor": {"v": 0.5, "unit": "1", "raw": "с уменьшением в два раза (0,5)"}},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 65,
+          "locator": "правая половина, печатная стр. 131",
+          "article": "140",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 66,
+          "locator": "левая половина, печатная стр. 132",
+          "article": "140",
+          "formula": "(24)",
+          "kind": "text"
+        }
+      ],
+      "status": "checked",
+      "notes": ["Penetration of standard cumulative charges (КЗ-2, КЗУ) is in RPR-69 Table 2; not transcribed yet."]
+    },
+    {
+      "id": "steel_armour",
+      "kind": "rule",
+      "name": "Броневые листы",
+      "rule": "Armour plates: cumulative and non-cumulative charges as for ordinary steel sheets, doubled.",
+      "params": {"factor": {"v": 2, "unit": "1", "raw": "с увеличением в два раза (2)"}},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 66,
+          "locator": "левая половина, печатная стр. 132",
+          "article": "140",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 27, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "steel_beam",
+      "kind": "rule",
+      "name": "Стальные балки",
+      "rule": "Figured charges: each part calculated separately as a sheet (art. 140); parts acting in opposite directions are offset along the beam. When counting in rows of blocks, add 2-3 large blocks per pair of flange angles in built-up beams. Connecting blocks are not counted. Concentrated charges in the inner corners: twice the figured charge for the same cross-section.",
+      "params": {
+        "angles_extra_blocks": {"min": 2, "max": 3, "unit": "шт", "raw": "по 2—3 больших шашки на пару поясных уголков"},
+        "concentrated_factor": {"v": 2, "unit": "1", "raw": "в два раза больше (2)"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 66,
+          "locator": "левая половина, печатная стр. 132",
+          "article": "141",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 66,
+          "locator": "правая половина, печатная стр. 133",
+          "article": "141",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 27, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "steel_pipe",
+      "kind": "rule",
+      "name": "Стальные трубы и пустотелые колонны",
+      "rule": "Charges along at least 3/4 of the outer circumference; calculated by the wall cross-section F = pi*D*a (or by wall thickness) per art. 140. A ring charge of пластит-4 has the same mass as the TNT charge.",
+      "formula": "F = pi * D * a",
+      "units": {"F": "см²", "D": "см", "a": "см (толщина стенки)"},
+      "params": {"min_cover": {"v": 0.75, "unit": "1", "raw": "не менее 3/4 окружности (0,75)"}},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 68,
+          "locator": "левая половина, печатная стр. 136",
+          "article": "142",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 70,
+          "locator": "левая половина, печатная стр. 140",
+          "article": "142",
+          "kind": "example"
+        },
+        {"book": "prakt2023", "sheet": 27, "kind": "text"}
+      ],
+      "status": "checked",
+      "corrections": [
+        {
+          "field": "pi in the art. 142 example",
+          "printed": "F = πD·a = 3·32·2 = 192 см²",
+          "corrected": "π = 3,1416: F = 201 см², C = 4021 г",
+          "evidence": "The book approximates π by 3 (4,5 % too light a charge); the Практикум (problem 4) uses 3,14."
+        }
+      ]
+    },
+    {
+      "id": "f25_steel_rod",
+      "kind": "formula",
+      "name": "Сосредоточенный заряд для стержня (прута)",
+      "formula": "D <= 2: C = 200 (TNT) or 100 (plastite);  D > 2: C = 10 * D^3",
+      "units": {"C": "г", "D": "см"},
+      "rule": "The charge covers the full width of the rod, height at least 2,5 rod thicknesses. Plastite charges: the TNT mass halved.",
+      "params": {
+        "small_tnt": {"v": 200, "unit": "г", "raw": "200"},
+        "small_plastite": {"v": 100, "unit": "г", "raw": "100"},
+        "min_height": {"v": 2.5, "unit": "1", "raw": "не менее 2,5 толщины"},
+        "plastite_factor": {"v": 0.5, "unit": "1", "raw": "с уменьшением в два раза (0,5)"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 70,
+          "locator": "левая половина, печатная стр. 140",
+          "article": "143",
+          "formula": "(25)",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 70,
+          "locator": "правая половина, печатная стр. 141",
+          "article": "143",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 28, "kind": "text"},
+        {"book": "prakt2023", "sheet": 29, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "steel_cable",
+      "kind": "rule",
+      "name": "Стальные тросы",
+      "rule": "Two concentrated TNT charges on opposite sides with an offset, fired simultaneously by detonating cord; each charge by art. 143. A ring charge of plastite: one charge, formula (25) reduced by 1/4.",
+      "params": {
+        "pair": {"v": 2, "unit": "шт", "raw": "парные заряды (2)"},
+        "ring_factor": {"v": 0.75, "unit": "1", "raw": "с уменьшением на 1/4 (0,75)"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 70,
+          "locator": "правая половина, печатная стр. 141",
+          "article": "144",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 71,
+          "locator": "левая половина, печатная стр. 142",
+          "article": "144",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 29, "kind": "text"},
+        {"book": "prakt2023", "sheet": 30, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "steel_underwater",
+      "kind": "rule",
+      "name": "Стальные элементы в воде",
+      "rule": "Charges count as underwater at any depth. Water on both sides (contact charges of art. 140, 141, 143, 144): ×2. Pipes and hollow columns NOT filled with water, ship plating and hydraulic structures washed by water only on the charge side: art. 142 reduced 1,5 times. Ship plating from the inside (water on the side opposite to the charge): art. 140 ×4. Sheets with a wooden bar or a hollow watertight box fixed on the opposite side: art. 140 unchanged. Beams under water: concentrated or one-sided figured charges, calculated as concentrated (art. 141).",
+      "params": {
+        "water_both_sides": {"v": 2, "unit": "1", "raw": "с увеличением в два раза (2)"},
+        "water_charge_side": {"v": 0.6667, "unit": "1", "raw": "с уменьшением в полтора раза (÷1,5) (0,6667)"},
+        "water_opposite_side": {"v": 4, "unit": "1", "raw": "с увеличением в четыре раза (4)"},
+        "with_wooden_bar": {"v": 1, "unit": "1", "raw": "без увеличения (1)"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 71,
+          "locator": "левая половина, печатная стр. 142",
+          "article": "145",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 71,
+          "locator": "правая половина, печатная стр. 143",
+          "article": "145",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 72,
+          "locator": "левая половина, печатная стр. 144",
+          "article": "145",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 30, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "a_material",
+      "kind": "coef_table",
+      "name": "Коэффициент прочности материала A (табл. 19, ВВ нормальной мощности)",
+      "columns": {"A": "A, кг/м³"},
+      "rows": [
+        {
+          "key": "brick_lime_weak",
+          "label": "Кирпичная кладка на известковом растворе: слабая",
+          "A": {"v": 0.75, "unit": "кг/м³", "raw": "0,75"}
+        },
+        {
+          "key": "brick_lime_strong",
+          "label": "Кирпичная кладка на известковом растворе: прочная",
+          "A": {"v": 1.0, "unit": "кг/м³", "raw": "1,00"}
+        },
+        {
+          "key": "brick_cement",
+          "label": "Кирпичная кладка на цементном растворе",
+          "A": {"v": 1.2, "unit": "кг/м³", "raw": "1,20"}
+        },
+        {
+          "key": "stone_cement",
+          "label": "Кладка из естественного камня на цементном растворе",
+          "A": {"v": 1.4, "unit": "кг/м³", "raw": "1,40"}
+        },
+        {
+          "key": "concrete_building",
+          "label": "Бетон строительный",
+          "A": {"v": 1.5, "unit": "кг/м³", "raw": "1,50"}
+        },
+        {
+          "key": "concrete_fort",
+          "label": "Бетон фортификационный",
+          "A": {"v": 1.8, "unit": "кг/м³", "raw": "1,80"}
+        },
+        {
+          "key": "rc_concrete",
+          "label": "Железобетон: для выбивания бетона",
+          "A": {"v": 5.0, "unit": "кг/м³", "raw": "5,00"},
+          "note": "Арматура не перебивается"
+        },
+        {
+          "key": "rc_concrete_rebar",
+          "label": "Железобетон: для выбивания бетона с частичным перебиванием арматуры",
+          "A": {"v": 20.0, "unit": "кг/м³", "raw": "20,0"},
+          "note": "Перебиваются ближайшие к зарядам прутья арматуры"
+        }
+      ],
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 73,
+          "locator": "правая половина, печатная стр. 147",
+          "table": "19",
+          "kind": "table",
+          "draft": "rpr69_t19_a_material"
+        },
+        {"book": "rpr69", "sheet": 133, "table": "19", "kind": "table"},
+        {"book": "prakt2023", "sheet": 35, "table": "2.2", "kind": "table"}
+      ],
+      "status": "checked",
+      "notes": ["RPR calls A a coefficient; the Практикум gives its unit as кг/м³ (explosive per 1 м³ of material)."]
+    },
+    {
+      "id": "b_tamping",
+      "kind": "coef_table",
+      "name": "Коэффициент забивки B и расчётный радиус (табл. 20)",
+      "columns": {"B_open": "без забивки", "B_tamped": "с забивкой", "R_factor": "R / H"},
+      "rows": [
+        {
+          "key": "external",
+          "label": "Наружный заряд",
+          "B_open": {"v": 9.0, "unit": "1", "raw": "9,0"},
+          "B_tamped": {"v": 5.0, "unit": "1", "raw": "5,0"},
+          "B_tamped_rc": {"v": 6.5, "unit": "1", "raw": "6,5 (для железобетона)"},
+          "R_factor": {"v": 1.0, "unit": "1", "raw": "R = H (1)"}
+        },
+        {
+          "key": "niche",
+          "label": "Заряд в нише (заподлицо с поверхностью)",
+          "B_open": {"v": 5.0, "unit": "1", "raw": "5,0"},
+          "B_tamped": {"v": 3.5, "unit": "1", "raw": "3,5"},
+          "R_factor": {"v": 1.0, "unit": "1", "raw": "R = H (1)"}
+        },
+        {
+          "key": "sleeve_third",
+          "label": "Заряд в рукаве глубиной 1/3 толщины",
+          "B_open": {"v": 1.7, "unit": "1", "raw": "1,7"},
+          "B_tamped": {"v": 1.5, "unit": "1", "raw": "1,5"},
+          "R_factor": {"v": 0.6667, "unit": "1", "raw": "R = 2/3 H (0,6667)"}
+        },
+        {
+          "key": "middle",
+          "label": "Заряд в середине конструкции (в рукаве, скважине, камере)",
+          "B_open": {"v": 1.3, "unit": "1", "raw": "1,3"},
+          "B_tamped": {"v": 1.15, "unit": "1", "raw": "1,15"},
+          "R_factor": {"v": 0.5, "unit": "1", "raw": "R = 1/2 H (0,5)"}
+        },
+        {
+          "key": "wall_ground",
+          "label": "Заряд у стенки (опоры) на грунте (на воде)",
+          "B_open": {"v": 5.0, "unit": "1", "raw": "5"},
+          "B_tamped": {"v": 2.5, "unit": "1", "raw": "2,5"},
+          "R_factor": {"v": 1.0, "unit": "1", "raw": "R = H (1)"}
+        },
+        {
+          "key": "well_behind_wall",
+          "label": "Заряд в колодце за стенкой (в грунте)",
+          "B_open": {"v": 3.5, "unit": "1", "raw": "3,5"},
+          "B_tamped": {"v": 2.0, "unit": "1", "raw": "2,0"},
+          "R_factor": {"v": 1.0, "unit": "1", "raw": "R = H (1)"}
+        }
+      ],
+      "rule": "For external charges the tamping layer (soil, sandbags) must be at least R thick.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 74,
+          "locator": "левая половина, печатная стр. 148",
+          "table": "20",
+          "kind": "table",
+          "draft": "rpr69_t20_b_zabivka"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 74,
+          "locator": "правая половина, печатная стр. 149",
+          "table": "20",
+          "kind": "table"
+        },
+        {"book": "rpr69", "sheet": 134, "table": "20", "kind": "table"},
+        {"book": "prakt2023", "sheet": 35, "table": "2.3", "kind": "table"},
+        {"book": "prakt2023", "sheet": 36, "table": "2.3", "kind": "table"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f26_concentrated",
+      "kind": "formula",
+      "name": "Сосредоточенный контактный заряд (кладка, бетон, железобетон)",
+      "formula": "C = A * B * R^3",
+      "units": {"C": "кг", "R": "м"},
+      "rule": "Columns, pillars, beams whose width does not exceed twice their thickness.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 73,
+          "locator": "левая половина, печатная стр. 146",
+          "article": "147",
+          "formula": "(26)",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 73,
+          "locator": "правая половина, печатная стр. 147",
+          "article": "147",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 34, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "holes_contact",
+      "kind": "rule",
+      "name": "Пробивание отверстий контактными зарядами",
+      "rule": "Holes in slabs and walls: formula (26) increased 2-3 times (hole diameter ≈ twice the thickness). With anti-spall lining (I-beams, rails, channels) the concentrated charge by (26) is increased six times.",
+      "params": {
+        "factor": {"min": 2, "max": 3, "unit": "1", "raw": "в два — три раза (2—3)"},
+        "lining_factor": {"v": 6, "unit": "1", "raw": "в шесть раз (6)"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 73,
+          "locator": "правая половина, печатная стр. 147",
+          "article": "147",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 74,
+          "locator": "правая половина, печатная стр. 149",
+          "article": "147",
+          "kind": "text"
+        }
+      ],
+      "status": "checked",
+      "notes": [
+        "The Практикум (sheet 39) gives ×3 for contact and non-contact charges making holes in brick, stone and concrete walls; RPR-69 gives 2-3 for contact and 3 for non-contact (art. 151). The program offers 2-3 with 3 as default for contact charges: user decision pending."
+      ]
+    },
+    {
+      "id": "f27_elongated",
+      "kind": "formula",
+      "name": "Удлинённый заряд (кладка, бетон, железобетон)",
+      "formula": "C = 0.5 * A * B * R^2 * l;  per metre: C_y = 0.5 * A * B * R^2",
+      "units": {"C": "кг", "C_y": "кг/м", "R": "м", "l": "м"},
+      "rule": "Structures whose width is more than twice their thickness.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 75,
+          "locator": "левая половина, печатная стр. 150",
+          "article": "148",
+          "formula": "(27)",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 37, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "rc_strands",
+      "kind": "coef_table",
+      "name": "Количество нитей пластитового заряда для железобетона (табл. 21)",
+      "columns": {"concrete": "для выбивания бетона", "concrete_rebar": "с частичным перебиванием арматуры"},
+      "rows": [
+        {
+          "key": "h_15",
+          "h": {"v": 15, "unit": "см", "raw": "15"},
+          "concrete": {"v": 1, "unit": "шт", "raw": "1"},
+          "concrete_rebar": {"v": 1, "unit": "шт", "raw": "1"}
+        },
+        {
+          "key": "h_20",
+          "h": {"v": 20, "unit": "см", "raw": "20"},
+          "concrete": {"v": 1, "unit": "шт", "raw": "1"},
+          "concrete_rebar": {"v": 2, "unit": "шт", "raw": "2"}
+        },
+        {
+          "key": "h_25",
+          "h": {"v": 25, "unit": "см", "raw": "25"},
+          "concrete": {"v": 1, "unit": "шт", "raw": "1"},
+          "concrete_rebar": {"v": 3, "unit": "шт", "raw": "3"}
+        },
+        {
+          "key": "h_30",
+          "h": {"v": 30, "unit": "см", "raw": "30"},
+          "concrete": {"v": 2, "unit": "шт", "raw": "2"},
+          "concrete_rebar": {"v": 4, "unit": "шт", "raw": "4"}
+        },
+        {
+          "key": "h_40",
+          "h": {"v": 40, "unit": "см", "raw": "40"},
+          "concrete": {"v": 2, "unit": "шт", "raw": "2"},
+          "concrete_rebar": {"v": 8, "unit": "шт", "raw": "8"}
+        },
+        {
+          "key": "h_50",
+          "h": {"v": 50, "unit": "см", "raw": "50"},
+          "concrete": {"v": 3, "unit": "шт", "raw": "3"},
+          "concrete_rebar": {"v": 12, "unit": "шт", "raw": "12"}
+        },
+        {
+          "key": "h_60",
+          "h": {"v": 60, "unit": "см", "raw": "60"},
+          "concrete": {"v": 4, "unit": "шт", "raw": "4"},
+          "concrete_rebar": {"v": 16, "unit": "шт", "raw": "16"}
+        }
+      ],
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 75,
+          "locator": "правая половина, печатная стр. 151",
+          "table": "21",
+          "kind": "table",
+          "draft": "rpr69_t21_niti_zhb"
+        },
+        {"book": "rpr69", "sheet": 137, "table": "21", "kind": "table"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "k_shpur",
+      "kind": "coef_table",
+      "name": "Коэффициент K и нормальная глубина шпуров (табл. 22, ВВ нормальной мощности)",
+      "columns": {
+        "brick": "кирпичная кладка",
+        "stone": "каменная кладка",
+        "concrete": "бетон",
+        "rc": "железобетон (без перебивания арматуры)"
+      },
+      "rows": [
+        {
+          "key": "H_0_5",
+          "H": {"v": 0.5, "unit": "м", "raw": "0,5"},
+          "h_norm": {"v": 0.35, "unit": "м", "raw": "0,35"},
+          "brick": {"v": 1.5, "unit": "1", "raw": "1,50"},
+          "stone": {"v": 1.65, "unit": "1", "raw": "1,65"},
+          "concrete": {"v": 1.8, "unit": "1", "raw": "1,80"},
+          "rc": {"v": 1.95, "unit": "1", "raw": "1,95"}
+        },
+        {
+          "key": "H_0_6",
+          "H": {"v": 0.6, "unit": "м", "raw": "0,6"},
+          "h_norm": {"v": 0.4, "unit": "м", "raw": "0,40"},
+          "brick": {"v": 1.25, "unit": "1", "raw": "1,25"},
+          "stone": {"v": 1.38, "unit": "1", "raw": "1,38"},
+          "concrete": {"v": 1.5, "unit": "1", "raw": "1,50"},
+          "rc": {"v": 1.63, "unit": "1", "raw": "1,63"}
+        },
+        {
+          "key": "H_0_75",
+          "H": {"v": 0.75, "unit": "м", "raw": "0,75"},
+          "h_norm": {"v": 0.5, "unit": "м", "raw": "0,50"},
+          "brick": {"v": 1.0, "unit": "1", "raw": "1,00"},
+          "stone": {"v": 1.1, "unit": "1", "raw": "1,10"},
+          "concrete": {"v": 1.2, "unit": "1", "raw": "1,20"},
+          "rc": {"v": 1.3, "unit": "1", "raw": "1,30"}
+        },
+        {
+          "key": "H_0_90",
+          "H": {"v": 0.9, "unit": "м", "raw": "0,90"},
+          "h_norm": {"v": 0.6, "unit": "м", "raw": "0,60"},
+          "brick": {"v": 0.75, "unit": "1", "raw": "0,75"},
+          "stone": {"v": 0.83, "unit": "1", "raw": "0,83"},
+          "concrete": {"v": 1.1, "unit": "1", "raw": "1,10"},
+          "rc": {"v": 1.17, "unit": "1", "raw": "1,17"},
+          "status": "conflict",
+          "note": "In every other row stone = 1,1, concrete = 1,2, reinforced concrete = 1,3 times brick; here 0,90 and 0,98 would be expected instead of 1,10 and 1,17. Printed so in the original (sheet 76) and in the Практикум table 2.4. Values used as printed."
+        },
+        {
+          "key": "H_1_0_1_2",
+          "H": {"min": 1.0, "max": 1.2, "unit": "м", "raw": "1,0—1,2"},
+          "h_norm": {"min": 0.65, "max": 0.8, "unit": "м", "raw": "0,65—0,80"},
+          "brick": {"v": 0.67, "unit": "1", "raw": "0,67"},
+          "stone": {"v": 0.74, "unit": "1", "raw": "0,74"},
+          "concrete": {"v": 0.81, "unit": "1", "raw": "0,81"},
+          "rc": {"v": 0.87, "unit": "1", "raw": "0,87"}
+        },
+        {
+          "key": "H_1_3_1_5",
+          "H": {"min": 1.3, "max": 1.5, "unit": "м", "raw": "1,3—1,5"},
+          "h_norm": {"min": 0.85, "max": 1.0, "unit": "м", "raw": "0,85—1,00"},
+          "brick": {"v": 0.58, "unit": "1", "raw": "0,58"},
+          "stone": {"v": 0.64, "unit": "1", "raw": "0,64"},
+          "concrete": {"v": 0.7, "unit": "1", "raw": "0,70"},
+          "rc": {"v": 0.76, "unit": "1", "raw": "0,76"}
+        },
+        {
+          "key": "H_1_6_1_7",
+          "H": {"min": 1.6, "max": 1.7, "unit": "м", "raw": "1,6—1,7"},
+          "h_norm": {"min": 1.05, "max": 1.15, "unit": "м", "raw": "1,05—1,15"},
+          "brick": {"v": 0.54, "unit": "1", "raw": "0,54"},
+          "stone": {"v": 0.59, "unit": "1", "raw": "0,59"},
+          "concrete": {"v": 0.64, "unit": "1", "raw": "0,64"},
+          "rc": {"v": 0.69, "unit": "1", "raw": "0,69"}
+        },
+        {
+          "key": "H_1_8_2_0",
+          "H": {"min": 1.8, "max": 2.0, "unit": "м", "raw": "1,8—2,0"},
+          "h_norm": {"min": 1.2, "max": 1.4, "unit": "м", "raw": "1,20—1,40"},
+          "brick": {"v": 0.42, "unit": "1", "raw": "0,42"},
+          "stone": {"v": 0.46, "unit": "1", "raw": "0,46"},
+          "concrete": {"v": 0.5, "unit": "1", "raw": "0,50"},
+          "rc": {"v": 0.54, "unit": "1", "raw": "0,54"}
+        }
+      ],
+      "rule": "For ammonites K is increased 1,2 times.",
+      "params": {"ammonite_factor": {"v": 1.2, "unit": "1", "raw": "увеличиваются в 1,2 раза"}},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 76,
+          "locator": "левая половина, печатная стр. 152",
+          "table": "22",
+          "kind": "table",
+          "draft": "rpr69_t22_k_shpur"
+        },
+        {"book": "rpr69", "sheet": 138, "table": "22", "kind": "table"},
+        {"book": "prakt2023", "sheet": 38, "table": "2.4", "kind": "table"}
+      ],
+      "status": "checked",
+      "notes": [
+        "Row 0,90 is a suspected book error, see the row note. The Практикум table 2.4 lost the leading '1,' in the reinforced-concrete column (195, 163, 30, 17 ...) in its text layer."
+      ]
+    },
+    {
+      "id": "f28_shpur",
+      "kind": "formula",
+      "name": "Шпуровой заряд",
+      "formula": "C = K * h^3",
+      "units": {"C": "кг", "h": "м (глубина шпура)"},
+      "rule": "Shpur diameter such that the charge fills about half of its depth. Практикум: h ≈ 2/3 H, stemming ≈ 1/2 h (also RPR fig. 91).",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 75,
+          "locator": "правая половина, печатная стр. 151",
+          "article": "149",
+          "formula": "(28)",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 76,
+          "locator": "левая половина, печатная стр. 152",
+          "article": "149",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 37, "kind": "text"}
+      ],
+      "status": "checked",
+      "notes": [
+        "For a thickness between table rows the Практикум (problem 8, H = 0,8 м) takes the row of the nearest smaller thickness (0,75 м). Same rule used here until the user decides otherwise."
+      ]
+    },
+    {
+      "id": "rc_full_rebar",
+      "kind": "rule",
+      "name": "Полное перебивание арматуры",
+      "rule": "Charges by (26) and (27) do not cut all reinforcement. To cut it fully, split the charge into two parts on both sides near the main bars; with very heavy or rigid reinforcement treat the element as solid steel (art. 140). Sequential blasting: first charge by (26) or (27) breaks the concrete, second charge by art. 140 cuts the bars, using only the cross-section area with the main reinforcement.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 76,
+          "locator": "левая половина, печатная стр. 152",
+          "article": "150",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 76,
+          "locator": "правая половина, печатная стр. 153",
+          "article": "150",
+          "kind": "text"
+        }
+      ],
+      "status": "checked",
+      "corrections": [
+        {
+          "field": "formula reference in art. 150",
+          "printed": "по формулам (26) и (30)",
+          "corrected": "по формулам (26) и (27)",
+          "evidence": "Formula (30) belongs to chapter V (soils); art. 150 is about concentrated and elongated charges, i.e. (26) and (27), as in the next paragraph. Original scan sheet 76."
+        }
+      ]
+    },
+    {
+      "id": "f29_noncontact",
+      "kind": "formula",
+      "name": "Неконтактный заряд (кладка, бетон, железобетон)",
+      "formula": "C = 10 * A * h * r^2",
+      "units": {"C": "кг", "h": "м (толщина элемента)", "r": "м (от центра заряда до оси элемента)"},
+      "rule": "Columns, pillars, beams. Holes in slabs and walls of brick, stone and unreinforced concrete: increased three times.",
+      "params": {"holes_factor": {"v": 3, "unit": "1", "raw": "с увеличением в три раза (3)"}},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 77,
+          "locator": "левая половина, печатная стр. 154",
+          "article": "151",
+          "formula": "(29)",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 38, "kind": "text"},
+        {"book": "prakt2023", "sheet": 39, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "masonry_underwater",
+      "kind": "rule",
+      "name": "Кладка, бетон, железобетон под водой",
+      "rule": "Contact charges for brick, stone, concrete: art. 147, 148 unchanged. Contact charges for reinforced concrete: increased 1,5 times, at any depth. Non-contact charges: formula (29) reduced 1,5 times if the depth is at least half the design distance r.",
+      "params": {
+        "rc_contact": {"v": 1.5, "unit": "1", "raw": "с увеличением в полтора раза (1,5)"},
+        "noncontact": {"v": 0.6667, "unit": "1", "raw": "с уменьшением в полтора раза (÷1,5) (0,6667)"},
+        "noncontact_min_depth": {"v": 0.5, "unit": "1", "raw": "≥ r/2 (0,5)"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 77,
+          "locator": "левая половина, печатная стр. 154",
+          "article": "152",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 77,
+          "locator": "правая половина, печатная стр. 155",
+          "article": "152",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "group_charges",
+      "kind": "rule",
+      "name": "Несколько зарядов по длине элемента (Практикум)",
+      "rule": "Concentrated charges along a wall of length L: spacing a_n ≈ 2R ≈ 2H, end distance a_t ≈ R ≈ H, number N = L / a_n rounded up, total C_total = C * N. Shpur charges: a_n ≈ a_r ≈ h, N = L / a_n, rows N_r = B / a_r (B = height of the zone to break), C_total = C * N * N_r.",
+      "formula": "N = ceil(L / a_n);  C_total = C * N  (shpurs: C * N * N_r)",
+      "sources": [{"book": "prakt2023", "sheet": 39, "kind": "text"}, {"book": "prakt2023", "sheet": 40, "kind": "text"}],
+      "status": "checked",
+      "notes": [
+        "Практикум only; RPR-69 chapter IV gives single-charge formulas. The Практикум writes N = L / a_r for the count in a row; a_n = a_r there, so the result is the same."
+      ]
+    }
+  ]
+}

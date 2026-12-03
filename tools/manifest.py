@@ -46,6 +46,13 @@ TABLES = [
     # Номер таблицы аккумуляторов не виден: печатные стр. 82-83 в PDF отсутствуют, лист задан вручную
     dict(id="rpr69_t_akkumulyatory", book="rpr69", num="??", kw="", page=84, sheet=81),
     dict(id="rpr69_t15_elstancii", book="rpr69", num="15", kw="станц", page=84),
+    # --- РПР-69, глава IV (вкладка «Конструкции»): скан оригинала, печатная стр. p на листе p/2 ---
+    dict(id="rpr69_t17_k_drevesina", book="rpr69s", num="17", kw="", page=121, sheet=60),
+    dict(id="rpr69_t18_niti_stal", book="rpr69s", num="18", kw="", page=131, sheet=65),
+    dict(id="rpr69_t19_a_material", book="rpr69s", num="19", kw="", page=147, sheet=73),
+    dict(id="rpr69_t20_b_zabivka", book="rpr69s", num="20", kw="", page=148, sheet=74),
+    dict(id="rpr69_t21_niti_zhb", book="rpr69s", num="21", kw="", page=151, sheet=75),
+    dict(id="rpr69_t22_k_shpur", book="rpr69s", num="22", kw="", page=152, sheet=76),
     # --- Учебник по ВЗД (2019): электродетонаторы ---
     dict(id="vzd2019_t1_2_ed", book="vzd2019", num="1.2", kw="", page=49, pages=2),
     # --- Учебник по ВЗД (2019): заряды ---

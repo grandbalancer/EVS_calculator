@@ -167,8 +167,13 @@
       "id": "low_current_restriction",
       "name": "Ограничение для слаботочных источников",
       "rule": "Sources that give up to 1-1,5 А: parallel and mixed schemes are not allowed.",
+      "params": {"max_current": {"min": 1.0, "max": 1.5, "unit": "А", "raw": "до 1—1,5"}},
       "sources": [{"book": "rpr69", "sheet": 57, "article": "67", "kind": "text"}],
-      "status": "checked"
+      "status": "checked",
+      "notes": [
+        "Text: «При источниках, обеспечивающих ток до 1—1,5 а, параллельное и смешанное соединение электродетонаторов не допускается».",
+        "The solver compares the upper bound 1,5 А with the current of the whole battery as connected (n * Iист or formula (16)): RPR art. 118-119 build parallel groups of 1 А batteries for 4 А networks."
+      ]
     },
     {
       "id": "same_type_in_series",

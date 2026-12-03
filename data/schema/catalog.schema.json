@@ -20,7 +20,9 @@
         "detonators",
         "wires",
         "sources",
-        "method"
+        "method",
+        "structures",
+        "charges"
       ]
     },
     "description": {
@@ -142,7 +144,12 @@
             "шт",
             "пар",
             "раз",
-            "1"
+            "1",
+            "см",
+            "см²",
+            "г",
+            "кг/м",
+            "кг/м³"
           ]
         },
         "raw": {

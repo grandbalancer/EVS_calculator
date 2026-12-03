@@ -10,3 +10,6 @@
 tools/.venv/
 __pycache__/
 .DS_Store
+
+# CMake build trees
+/build/

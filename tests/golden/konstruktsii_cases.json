@@ -1,0 +1,754 @@
+{
+  "format": "evs-golden/1",
+  "description": "Tab 2 worked examples: RPR-69 chapter IV (original scan) and Практикум chapter 2 problems 1-8. Each step: calc (function id, see tools/validate_data.py), inputs, optional multipliers with the rule that gives them, exact 'expected', printed 'book', book's rounded 'accepted'. Tests assert 'expected' (relative tolerance 1e-3).",
+  "cases": [
+    {
+      "id": "rpr69_art132",
+      "title": "РПР-69 ст. 132: свежесрубленное сосновое бревно D = 35 см",
+      "source": {
+        "book": "rpr69s",
+        "sheet": 60,
+        "locator": "правая половина, печатная стр. 121",
+        "article": "132",
+        "kind": "example"
+      },
+      "steps": [
+        {
+          "name": "C",
+          "calc": "f19",
+          "in": {"K": 1.25, "D": 35},
+          "expected": 1786.4583,
+          "unit": "г",
+          "book": 1785,
+          "accepted": 1800
+        }
+      ],
+      "discrepancies": [
+        "Book rounds the intermediate 1531,25 to 1530 before multiplying by D/30 (1785 instead of 1786,5). Rounding only."
+      ]
+    },
+    {
+      "id": "rpr69_art133",
+      "title": "РПР-69 ст. 133: сухой сосновый брус 40×32 см",
+      "source": {
+        "book": "rpr69s",
+        "sheet": 62,
+        "locator": "левая половина, печатная стр. 124",
+        "article": "133",
+        "kind": "example"
+      },
+      "steps": [
+        {
+          "name": "C",
+          "calc": "f20",
+          "in": {"K": 1.0, "F": 1280, "h": 32},
+          "expected": 1365.3333,
+          "unit": "г",
+          "book": 1365,
+          "accepted": 1400
+        }
+      ]
+    },
+    {
+      "id": "rpr69_art135",
+      "title": "РПР-69 ст. 135: куст сухих сосновых свай, общий диаметр 60 см",
+      "source": {
+        "book": "rpr69s",
+        "sheet": 63,
+        "locator": "левая половина, печатная стр. 126",
+        "article": "135",
+        "kind": "example"
+      },
+      "steps": [
+        {
+          "name": "C",
+          "calc": "f19",
+          "in": {"K": 1.0, "D": 60},
+          "expected": 7200,
+          "unit": "г",
+          "book": 7200,
+          "accepted": 7200
+        }
+      ]
+    },
+    {
+      "id": "rpr69_art136",
+      "title": "РПР-69 ст. 136: сосновая свая D = 28 см под водой на глубине 60 см",
+      "source": {
+        "book": "rpr69s",
+        "sheet": 63,
+        "locator": "правая половина, печатная стр. 127",
+        "article": "136",
+        "kind": "example"
+      },
+      "steps": [
+        {"name": "C", "calc": "f19", "in": {"K": 1.25, "D": 28}, "expected": 980, "unit": "г", "book": 980},
+        {
+          "name": "C_underwater",
+          "calc": "f19",
+          "in": {"K": 1.25, "D": 28},
+          "mult": [{"rule": "wood_underwater_contact", "param": "factor", "v": 0.5}],
+          "expected": 490,
+          "unit": "г",
+          "book": 490,
+          "accepted": 600
+        }
+      ]
+    },
+    {
+      "id": "rpr69_art137a",
+      "title": "РПР-69 ст. 137: неконтактный заряд, двухрядная свайная опора",
+      "source": {
+        "book": "rpr69s",
+        "sheet": 64,
+        "locator": "левая половина, печатная стр. 128",
+        "article": "137",
+        "kind": "example"
+      },
+      "steps": [
+        {
+          "name": "C",
+          "calc": "f21",
+          "in": {"K": 1.0, "D": 0.3, "r": 1.5},
+          "expected": 20.25,
+          "unit": "кг",
+          "book": 20
+        }
+      ]
+    },
+    {
+      "id": "rpr69_art137b",
+      "title": "РПР-69 ст. 137: неконтактный подводный заряд, глубина 1,0 м",
+      "source": {
+        "book": "rpr69s",
+        "sheet": 64,
+        "locator": "правая половина, печатная стр. 129",
+        "article": "137",
+        "kind": "example"
+      },
+      "steps": [
+        {
+          "name": "C",
+          "calc": "f21",
+          "in": {"K": 1.25, "D": 0.28, "r": 1.75},
+          "expected": 32.1563,
+          "unit": "кг",
+          "book": 32
+        },
+        {
+          "name": "C_underwater",
+          "calc": "f21",
+          "in": {"K": 1.25, "D": 0.28, "r": 1.75},
+          "mult": [{"rule": "wood_underwater_noncontact", "param": "factor", "v": 0.5}],
+          "expected": 16.0781,
+          "unit": "кг",
+          "book": 16
+        }
+      ]
+    },
+    {
+      "id": "rpr69_art140a",
+      "title": "РПР-69 ст. 140, пример 1: стальной лист 80 × 1,8 см",
+      "source": {
+        "book": "rpr69s",
+        "sheet": 66,
+        "locator": "левая половина, печатная стр. 132",
+        "article": "140",
+        "kind": "example"
+      },
+      "steps": [
+        {
+          "name": "C",
+          "calc": "f22",
+          "in": {"F": 144.0},
+          "expected": 2880,
+          "unit": "г",
+          "book": 2900,
+          "accepted": 3200
+        }
+      ]
+    },
+    {
+      "id": "rpr69_art140b",
+      "title": "РПР-69 ст. 140, пример 2: полоса 60 см из двух полос 1,3 см, прокладка 0,6 см, заклёпки 0,5 см",
+      "source": {
+        "book": "rpr69s",
+        "sheet": 66,
+        "locator": "левая половина, печатная стр. 132",
+        "article": "140",
+        "kind": "example"
+      },
+      "steps": [
+        {
+          "name": "C",
+          "calc": "f23",
+          "in": {"h": 3.7, "F": 222.0},
+          "expected": 8214.0,
+          "unit": "г",
+          "book": 8200,
+          "accepted": 8400
+        }
+      ]
+    },
+    {
+      "id": "rpr69_art141",
+      "title": "РПР-69 ст. 141, пример 1: фигурный заряд для двутавровой балки (по площади)",
+      "source": {
+        "book": "rpr69s",
+        "sheet": 68,
+        "locator": "правая половина, печатная стр. 137",
+        "article": "141",
+        "kind": "example"
+      },
+      "steps": [
+        {
+          "name": "C1_top_flange",
+          "calc": "f23",
+          "in": {"h": 2.8, "F": 140},
+          "expected": 3920,
+          "unit": "г",
+          "book": 3920,
+          "accepted": 4000
+        },
+        {
+          "name": "C2_top_angles",
+          "calc": "f22",
+          "in": {"F": 38},
+          "expected": 760,
+          "unit": "г",
+          "book": 760,
+          "accepted": 800
+        },
+        {
+          "name": "C3_web",
+          "calc": "f22",
+          "in": {"F": 128},
+          "expected": 2560,
+          "unit": "г",
+          "book": 2560,
+          "accepted": 3200
+        },
+        {
+          "name": "C4_bottom_angles",
+          "calc": "f22",
+          "in": {"F": 38},
+          "expected": 760,
+          "unit": "г",
+          "book": 760,
+          "accepted": 800
+        },
+        {
+          "name": "C5_bottom_flange",
+          "calc": "f23",
+          "in": {"h": 3.6, "F": 180},
+          "expected": 6480,
+          "unit": "г",
+          "book": 6480,
+          "accepted": 7000
+        }
+      ],
+      "discrepancies": ["Accepted total 16 600 г includes 800 г of connecting blocks (not counted in the design mass)."]
+    },
+    {
+      "id": "rpr69_art142",
+      "title": "РПР-69 ст. 142: пустотелая колонна D = 32 см, стенка 2 см",
+      "source": {
+        "book": "rpr69s",
+        "sheet": 70,
+        "locator": "левая половина, печатная стр. 140",
+        "article": "142",
+        "kind": "example"
+      },
+      "steps": [
+        {
+          "name": "F",
+          "calc": "pipe_F",
+          "in": {"D": 32, "a": 2},
+          "expected": 201.0619,
+          "unit": "см²",
+          "book": 192
+        },
+        {
+          "name": "C",
+          "calc": "f22",
+          "in": {"F": 201.06192982974676},
+          "expected": 4021.2386,
+          "unit": "г",
+          "book": 3840,
+          "accepted": 4000
+        }
+      ],
+      "discrepancies": [
+        "Book uses π = 3 (F = 192 см², C = 3840 г); with π the charge is 4021 г. The book's accepted 4000 г is 0,5 % lighter than required."
+      ]
+    },
+    {
+      "id": "rpr69_art143",
+      "title": "РПР-69 ст. 143: круглый стержень D = 4,5 см",
+      "source": {
+        "book": "rpr69s",
+        "sheet": 70,
+        "locator": "левая половина, печатная стр. 140",
+        "article": "143",
+        "kind": "example"
+      },
+      "steps": [
+        {
+          "name": "C",
+          "calc": "f25",
+          "in": {"D": 4.5},
+          "expected": 911.25,
+          "unit": "г",
+          "book": 910,
+          "accepted": 1000
+        }
+      ]
+    },
+    {
+      "id": "rpr69_art144",
+      "title": "РПР-69 ст. 144: трос D = 2,5 см, парные заряды",
+      "source": {
+        "book": "rpr69s",
+        "sheet": 71,
+        "locator": "левая половина, печатная стр. 142",
+        "article": "144",
+        "kind": "example"
+      },
+      "steps": [
+        {
+          "name": "C_each",
+          "calc": "f25",
+          "in": {"D": 2.5},
+          "expected": 156.25,
+          "unit": "г",
+          "book": 156,
+          "accepted": 200
+        }
+      ],
+      "discrepancies": ["Total for the pair: 2 × 200 = 400 г accepted."]
+    },
+    {
+      "id": "rpr69_art147a",
+      "title": "РПР-69 ст. 147, пример 1: выбить бетон из ЖБ колонны 0,8×0,8 м",
+      "source": {
+        "book": "rpr69s",
+        "sheet": 75,
+        "locator": "левая половина, печатная стр. 150",
+        "article": "147",
+        "kind": "example"
+      },
+      "steps": [
+        {
+          "name": "C",
+          "calc": "f26",
+          "in": {"A": 5.0, "B": 9.0, "R": 0.8},
+          "expected": 23.04,
+          "unit": "кг",
+          "book": 23
+        }
+      ]
+    },
+    {
+      "id": "rpr69_art147b",
+      "title": "РПР-69 ст. 147, пример 2: сквозная брешь в ЖБ покрытии 1,0 м",
+      "source": {
+        "book": "rpr69s",
+        "sheet": 75,
+        "locator": "левая половина, печатная стр. 150",
+        "article": "147",
+        "kind": "example"
+      },
+      "steps": [
+        {
+          "name": "C",
+          "calc": "f26",
+          "in": {"A": 5.0, "B": 9.0, "R": 1.0},
+          "mult": [{"rule": "holes_contact", "param": "factor", "v": 3}],
+          "expected": 135,
+          "unit": "кг",
+          "book": 135
+        }
+      ]
+    },
+    {
+      "id": "rpr69_art149a",
+      "title": "РПР-69 ст. 148-149, пример 1: ЖБ плита 20 см × 3,0 м, удлинённый заряд",
+      "source": {
+        "book": "rpr69s",
+        "sheet": 76,
+        "locator": "левая половина, печатная стр. 152",
+        "article": "148",
+        "kind": "example"
+      },
+      "steps": [
+        {
+          "name": "C",
+          "calc": "f27",
+          "in": {"A": 20.0, "B": 9.0, "R": 0.2, "l": 3.0},
+          "expected": 10.8,
+          "unit": "кг",
+          "book": 10.8,
+          "accepted": 12.0
+        }
+      ]
+    },
+    {
+      "id": "rpr69_art149b",
+      "title": "РПР-69 ст. 149, пример 2: кирпичная стена 0,75 м, шпуровой заряд",
+      "source": {
+        "book": "rpr69s",
+        "sheet": 76,
+        "locator": "левая половина, печатная стр. 152",
+        "article": "149",
+        "kind": "example"
+      },
+      "steps": [
+        {
+          "name": "C",
+          "calc": "f28",
+          "in": {"K": 1.0, "h": 0.5},
+          "expected": 0.125,
+          "unit": "кг",
+          "book": 0.125,
+          "accepted": 0.15
+        }
+      ]
+    },
+    {
+      "id": "rpr69_art151",
+      "title": "РПР-69 ст. 151: отверстие в кирпичной стене 0,6 м с расстояния 2,0 м",
+      "source": {
+        "book": "rpr69s",
+        "sheet": 77,
+        "locator": "левая половина, печатная стр. 154",
+        "article": "151",
+        "kind": "example"
+      },
+      "steps": [
+        {
+          "name": "C",
+          "calc": "f29",
+          "in": {"A": 1.2, "h": 0.6, "r": 2.0},
+          "mult": [{"rule": "f29_noncontact", "param": "holes_factor", "v": 3}],
+          "expected": 86.4,
+          "unit": "кг",
+          "book": 85
+        }
+      ],
+      "discrepancies": [
+        "Arithmetic: 3·10·1,2·0,6·2² = 86,4 кг, printed '≈ 85 кг' (rounded down, charge 1,6 % too light). Original scan sheet 77."
+      ]
+    },
+    {
+      "id": "prakt2023_k1",
+      "title": "Практикум, задача №1: 20 сосновых свай D = 32 см под водой на глубине 1 м",
+      "source": {"book": "prakt2023", "sheet": 24, "kind": "example"},
+      "steps": [
+        {
+          "name": "C",
+          "calc": "f19",
+          "in": {"K": 1.25, "D": 32},
+          "expected": 1365.3333,
+          "unit": "г",
+          "book": 1365,
+          "accepted": 1400
+        },
+        {
+          "name": "C_underwater",
+          "calc": "f19",
+          "in": {"K": 1.25, "D": 32},
+          "mult": [{"rule": "wood_underwater_contact", "param": "factor", "v": 0.5}],
+          "expected": 682.6667,
+          "unit": "г",
+          "book": 700,
+          "accepted": 800
+        },
+        {
+          "name": "C_total",
+          "calc": "total",
+          "in": {"C": 682.6666666666666, "N": 20},
+          "expected": 13653.3333,
+          "unit": "г",
+          "accepted": 16000
+        },
+        {
+          "name": "C_ring_each",
+          "calc": "f19",
+          "in": {"K": 1.25, "D": 32},
+          "mult": [
+            {"rule": "wood_underwater_contact", "param": "factor", "v": 0.5},
+            {"rule": "wood_ring_plastit", "param": "factor", "v": 0.6666666666666666}
+          ],
+          "expected": 455.1111,
+          "unit": "г",
+          "book": 500
+        },
+        {
+          "name": "C_ring_total",
+          "calc": "total",
+          "in": {"C": 455.1111111111111, "N": 20},
+          "expected": 9102.2222,
+          "unit": "г",
+          "book": 10666
+        }
+      ],
+      "discrepancies": [
+        "Book halves the already rounded 1400 г (700 г) instead of 1365 г.",
+        "Ring charges: book takes 2/3 of the rounded TNT total (10 666 г) and then rounds the per-pile mass DOWN to 500 г (required 533 г by its own numbers, 455 г exactly)."
+      ]
+    },
+    {
+      "id": "prakt2023_k2",
+      "title": "Практикум, задача №2: 4 свайные опоры, D = 30 см, B = 4,2 м, H = 2 м",
+      "source": {"book": "prakt2023", "sheet": 25, "kind": "example"},
+      "steps": [
+        {
+          "name": "r",
+          "calc": "r_geom",
+          "in": {"B": 4.2, "H": 2.0},
+          "expected": 2.3259,
+          "unit": "м",
+          "book": 2.3
+        },
+        {
+          "name": "C",
+          "calc": "f21",
+          "in": {"K": 1.0, "D": 0.3, "r": 2.3259406699226015},
+          "expected": 48.69,
+          "unit": "кг",
+          "book": 47.6,
+          "accepted": 50
+        },
+        {
+          "name": "C_total",
+          "calc": "total",
+          "in": {"C": 48.69, "N": 4},
+          "expected": 194.76,
+          "unit": "кг",
+          "accepted": 200
+        }
+      ],
+      "discrepancies": [
+        "Book rounds r to 2,3 м before squaring (47,6 кг instead of 48,7 кг). Rounding; accepted 50 кг still covers it."
+      ]
+    },
+    {
+      "id": "prakt2023_k3",
+      "title": "Практикум, задача №3: два листа 100 × 1,4 см с зазором 1 см",
+      "source": {"book": "prakt2023", "sheet": 32, "kind": "example"},
+      "steps": [
+        {
+          "name": "C",
+          "calc": "f23",
+          "in": {"h": 3.8, "F": 380},
+          "expected": 14440,
+          "unit": "г",
+          "book": 14440,
+          "accepted": 16000
+        }
+      ]
+    },
+    {
+      "id": "prakt2023_k4",
+      "title": "Практикум, задача №4: 4 трубы D = 80 см, стенка 1,8 см; то же с водой внутри",
+      "source": {"book": "prakt2023", "sheet": 33, "kind": "example"},
+      "steps": [
+        {
+          "name": "F",
+          "calc": "pipe_F",
+          "in": {"D": 80, "a": 1.8},
+          "expected": 452.3893,
+          "unit": "см²",
+          "book": 452
+        },
+        {
+          "name": "C",
+          "calc": "f22",
+          "in": {"F": 452.3893421169302},
+          "expected": 9047.7868,
+          "unit": "г",
+          "book": 9000,
+          "accepted": 8000
+        },
+        {
+          "name": "C_total",
+          "calc": "total",
+          "in": {"C": 9047.786842338604, "N": 4},
+          "expected": 36191.1474,
+          "unit": "г",
+          "book": 36000
+        },
+        {
+          "name": "C_total_water",
+          "calc": "total",
+          "in": {"C": 9047.786842338604, "N": 4},
+          "mult": [{"rule": "steel_underwater", "param": "water_opposite_side", "v": 4}],
+          "expected": 144764.5895,
+          "unit": "г",
+          "book": 144000
+        }
+      ],
+      "discrepancies": [
+        "Book accepts 8000 г per pipe (20 large blocks), less than the required 9048 г: the charge is rounded DOWN.",
+        "Arithmetic: 8000 · 4 = 32 000 г, printed 36 000 г.",
+        "Water inside the pipe with the charge outside = water on the side opposite to the charge: ×4 (art. 145, as for ship plating charged from inside). The book applies ×4; kept."
+      ]
+    },
+    {
+      "id": "prakt2023_k5",
+      "title": "Практикум, задача №5: 6 тросов D = 50 мм, тротил и ПВВ",
+      "source": {"book": "prakt2023", "sheet": 33, "kind": "example"},
+      "steps": [
+        {
+          "name": "C_each",
+          "calc": "f25",
+          "in": {"D": 5.0},
+          "expected": 1250,
+          "unit": "г",
+          "book": 1250,
+          "accepted": 1200
+        },
+        {
+          "name": "C_cable",
+          "calc": "total",
+          "in": {"C": 1250, "N": 2},
+          "expected": 2500,
+          "unit": "г",
+          "book": 2400
+        },
+        {
+          "name": "C_total",
+          "calc": "total",
+          "in": {"C": 2500, "N": 6},
+          "expected": 15000,
+          "unit": "г",
+          "book": 14400
+        },
+        {
+          "name": "C_ring_cable",
+          "calc": "f25",
+          "in": {"D": 5.0},
+          "mult": [{"rule": "steel_cable", "param": "ring_factor", "v": 0.75}],
+          "expected": 937.5,
+          "unit": "г",
+          "book": 937.5,
+          "accepted": 1000
+        },
+        {
+          "name": "C_ring_total",
+          "calc": "total",
+          "in": {"C": 937.5, "N": 6},
+          "expected": 5625,
+          "unit": "г",
+          "book": 5000
+        }
+      ],
+      "discrepancies": [
+        "Book accepts 3 × 400 = 1200 г per charge, less than the required 1250 г (rounded DOWN); totals 2400 / 14 400 г follow from it.",
+        "Arithmetic: ring charges 1000 г × 6 cables = 6000 г, printed 1000 · 5 = 5000 г."
+      ]
+    },
+    {
+      "id": "prakt2023_k6",
+      "title": "Практикум, задача №6: 4 ЖБ стойки 0,8×0,8 м, наружные заряды",
+      "source": {"book": "prakt2023", "sheet": 41, "kind": "example"},
+      "steps": [
+        {
+          "name": "C",
+          "calc": "f26",
+          "in": {"A": 5.0, "B": 9.0, "R": 0.8},
+          "expected": 23.04,
+          "unit": "кг",
+          "book": 23,
+          "accepted": 25
+        },
+        {
+          "name": "C_total",
+          "calc": "total",
+          "in": {"C": 23.04, "N": 4},
+          "expected": 92.16,
+          "unit": "кг",
+          "accepted": 100
+        }
+      ]
+    },
+    {
+      "id": "prakt2023_k7",
+      "title": "Практикум, задача №7: брешь в кирпичной стене 0,6 м зарядом 50 кг с 2,5 м",
+      "source": {"book": "prakt2023", "sheet": 41, "kind": "example"},
+      "steps": [
+        {
+          "name": "r_p",
+          "calc": "f29_r",
+          "in": {"C": 50, "A": 1.2, "h": 0.6, "factor": 3},
+          "expected": 1.5215,
+          "unit": "м",
+          "book": 1.52
+        }
+      ],
+      "discrepancies": ["Verdict: r_p = 1,52 м < r = 2,5 м, no breach (same as the book)."]
+    },
+    {
+      "id": "prakt2023_k8",
+      "title": "Практикум, задача №8: кирпичная стена 0,8 × 60 м",
+      "source": {"book": "prakt2023", "sheet": 42, "kind": "example"},
+      "steps": [
+        {
+          "name": "C",
+          "calc": "f26",
+          "in": {"A": 1.2, "B": 9.0, "R": 0.8},
+          "expected": 5.5296,
+          "unit": "кг",
+          "book": 5.5,
+          "accepted": 5.6
+        },
+        {"name": "N", "calc": "count", "in": {"L": 60, "a": 1.6}, "expected": 38, "unit": "шт", "book": 38},
+        {
+          "name": "C_total",
+          "calc": "total",
+          "in": {"C": 5.529599999999999, "N": 38},
+          "expected": 210.1248,
+          "unit": "кг",
+          "accepted": 212.8
+        },
+        {
+          "name": "C_y",
+          "calc": "f27",
+          "in": {"A": 1.2, "B": 9.0, "R": 0.8, "l": 1.0},
+          "expected": 3.456,
+          "unit": "кг/м",
+          "book": 3.4
+        },
+        {
+          "name": "C_y_total",
+          "calc": "f27",
+          "in": {"A": 1.2, "B": 9.0, "R": 0.8, "l": 60},
+          "expected": 207.36,
+          "unit": "кг",
+          "book": 204
+        },
+        {
+          "name": "C_shpur",
+          "calc": "f28",
+          "in": {"K": 1.0, "h": 0.5},
+          "expected": 0.125,
+          "unit": "кг",
+          "book": 0.125,
+          "accepted": 0.15
+        },
+        {
+          "name": "C_shpur_total",
+          "calc": "total",
+          "in": {"C": 0.125, "N": 120, "N_r": 2},
+          "expected": 30.0,
+          "unit": "кг",
+          "accepted": 36
+        }
+      ],
+      "discrepancies": [
+        "Elongated charge: 0,5·1,2·9·0,8² = 3,456 кг/м, the book rounds DOWN to 3,4 кг/м (204 кг instead of 207,4 кг).",
+        "Shpurs: H = 0,8 м lies between table rows; the book takes the row 0,75 м (K = 1,00, normal depth 0,50 м). Book total 36 кг is for the accepted 0,150 кг per shpur."
+      ]
+    }
+  ]
+}
