@@ -23,7 +23,8 @@
         },
         {"book": "rpr69", "sheet": 106, "article": "130", "kind": "text"}
       ],
-      "status": "checked"
+      "status": "checked",
+      "notes": ["User decision 2026-12-10: charges are calculated in TNT only; these factors are not applied by the program."]
     },
     {
       "id": "rounding_up",
@@ -141,7 +142,8 @@
         },
         {"book": "prakt2023", "sheet": 20, "kind": "text"}
       ],
-      "status": "checked"
+      "status": "checked",
+      "notes": ["User decision 2026-12-10: calculation in TNT only; this plastite rule is not applied by the program (reference only)."]
     },
     {
       "id": "f20_wood_beam",
@@ -329,7 +331,8 @@
           "kind": "text"
         }
       ],
-      "status": "checked"
+      "status": "checked",
+      "notes": ["User decision 2026-12-10: stump removal is not part of the tab; record kept for reference only."]
     },
     {
       "id": "steel_design_thickness",
@@ -456,7 +459,8 @@
         },
         {"book": "rpr69", "sheet": 117, "table": "18", "kind": "table"}
       ],
-      "status": "checked"
+      "status": "checked",
+      "notes": ["User decision 2026-12-10: calculation in TNT only; plastite strand counts are reference only."]
     },
     {
       "id": "steel_cumulative",
@@ -484,7 +488,7 @@
         }
       ],
       "status": "checked",
-      "notes": ["Penetration of standard cumulative charges (КЗ-2, КЗУ) is in RPR-69 Table 2; not transcribed yet."]
+      "notes": ["Penetration of standard cumulative charges (КЗ-2, КЗУ) is in RPR-69 Table 2; not transcribed yet.", "User decision 2026-12-10: calculation in TNT only; plastite cumulative charges are not offered by the program (reference only)."]
     },
     {
       "id": "steel_armour",
@@ -599,7 +603,8 @@
         {"book": "prakt2023", "sheet": 28, "kind": "text"},
         {"book": "prakt2023", "sheet": 29, "kind": "text"}
       ],
-      "status": "checked"
+      "status": "checked",
+      "notes": ["User decision 2026-12-10: calculation in TNT only; the plastite values (100 г, ×0,5) are not applied by the program."]
     },
     {
       "id": "steel_cable",
@@ -628,7 +633,8 @@
         {"book": "prakt2023", "sheet": 29, "kind": "text"},
         {"book": "prakt2023", "sheet": 30, "kind": "text"}
       ],
-      "status": "checked"
+      "status": "checked",
+      "notes": ["User decision 2026-12-10: calculation in TNT only; the plastite ring charge (×0,75) is not applied by the program."]
     },
     {
       "id": "steel_underwater",
@@ -858,7 +864,8 @@
       ],
       "status": "checked",
       "notes": [
-        "The Практикум (sheet 39) gives ×3 for contact and non-contact charges making holes in brick, stone and concrete walls; RPR-69 gives 2-3 for contact and 3 for non-contact (art. 151). The program offers 2-3 with 3 as default for contact charges: user decision pending."
+        "The Практикум (sheet 39) gives ×3 for contact and non-contact charges making holes in brick, stone and concrete walls; RPR-69 gives 2-3 for contact and 3 for non-contact (art. 151). The program offers 2-3 with 3 as default for contact charges: user decision pending.",
+        "User decision 2026-12-10: the program always uses ×3 (no 2-3 choice)."
       ]
     },
     {
@@ -941,7 +948,8 @@
         },
         {"book": "rpr69", "sheet": 137, "table": "21", "kind": "table"}
       ],
-      "status": "checked"
+      "status": "checked",
+      "notes": ["User decision 2026-12-10: calculation in TNT only; plastite strand counts are reference only."]
     },
     {
       "id": "k_shpur",
@@ -1045,7 +1053,8 @@
       ],
       "status": "checked",
       "notes": [
-        "Row 0,90 is a suspected book error, see the row note. The Практикум table 2.4 lost the leading '1,' in the reinforced-concrete column (195, 163, 30, 17 ...) in its text layer."
+        "Row 0,90 is a suspected book error, see the row note. The Практикум table 2.4 lost the leading '1,' in the reinforced-concrete column (195, 163, 30, 17 ...) in its text layer.",
+        "User decision 2026-12-10: row 0,90 is used as printed and flagged as disputed in the UI; thickness between rows takes the nearest smaller row (Практикум, problem 8)."
       ]
     },
     {

@@ -472,7 +472,7 @@
           "accepted": 16000
         },
         {
-          "name": "C_ring_each",
+          "not_in_program": "plastite rule; the program calculates in TNT only (user decision 2026-12-10)", "name": "C_ring_each",
           "calc": "f19",
           "in": {"K": 1.25, "D": 32},
           "mult": [
@@ -625,7 +625,7 @@
           "book": 14400
         },
         {
-          "name": "C_ring_cable",
+          "not_in_program": "plastite rule; the program calculates in TNT only (user decision 2026-12-10)", "name": "C_ring_cable",
           "calc": "f25",
           "in": {"D": 5.0},
           "mult": [{"rule": "steel_cable", "param": "ring_factor", "v": 0.75}],

@@ -232,6 +232,28 @@
 
 Шашки и упаковки: Тротиловая шашка большая 400 г; Тротиловая шашка малая 200 г; Тротиловая шашка буровая (цилиндрическая) 75 г; Ящик тротиловых шашек 25 кг.
 
+Табельные заряды (`charges.json`, kind `standard_charge`): размеры для схемы и действие по материалам.
+
+| id | заряд | группа, форма | масса / ВВ | размеры | действие (rows) | ст. | источник |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| sz1 | СЗ-1 | concentrated, box | 1,4 кг / 1 кг, Тротил | 126×116×65 мм | — | … | rpr69s:л.13 т.1 стр.24 |
+| sz3 | СЗ-3 | concentrated, box | 3,7 кг / 3 кг, Тротил | 337×171×65 мм | — | … | rpr69s:л.13 т.1 стр.24 |
+| sz3a | СЗ-3А | concentrated, box | 3,7 кг / 2,8 кг, Литой тротил или ТГ-50 | 200×142×98 мм | — | ✔ | vzd2019:л.62 т.1.5; rpr69s:л.13 т.1 стр.24 |
+| sz6 | СЗ-6 | concentrated, box | 7,3 кг / 5,9 кг, Тротил или ТГ-50 | 395×142×98 мм | — | ✔ | vzd2019:л.62 т.1.5; rpr69s:л.13 т.1 стр.24 |
+| sz6m | СЗ-6м | elongated, cylinder | 6,9 кг / 6 кг, Пластит-4 | 1200×82 мм | — | … | rpr69s:л.13 т.1 стр.24; vzd2019:л.66 |
+| sz4p | СЗ-4П | elongated, flexible | — / —, ПВВ-5А (пластичное ВВ нормальной мощности) | — | Стальные конструкции thickness ≤1,5 см strands 1 шт; Стальные конструкции thickness 1,5–2,5 см strands 2 шт; Стальные конструкции thickness 2,5–2,5 см strands 3 шт ⚠; Стальные конструкции thickness 3,5–4 см strands 4 шт; Стальные конструкции thickness 4–4,5 см strands 5 шт; Стальные конструкции thickness 4,5–5 см strands 6 шт; Железобетон thickness ≤15 см strands_concrete 1 шт strands_partial_rebar 1 шт; Железобетон thickness ≤20 см strands_concrete 1 шт strands_partial_rebar 2 шт; Железобетон thickness ≤25 см strands_concrete 1 шт strands_partial_rebar 3 шт; Железобетон thickness ≤30 см strands_concrete 2 шт strands_partial_rebar 4 шт; Железобетон thickness ≤40 см strands_concrete 2 шт strands_partial_rebar 8 шт; Железобетон thickness ≤50 см strands_concrete 3 шт strands_partial_rebar 12 шт | ✔ | vzd2019:л.64 т.1.6; vzd2019:л.63 |
+| sz1e | СЗ-1Э | elongated, tape | — / 1 кг, ЭВВ-11 (эластичное ВВ) | 2000×50×7 мм | Дерево (диаметр) max_diameter ≤250 мм; Железобетон thickness ≤100 мм; Стальной лист thickness ≤10 мм | ✔ | vzd2019:л.67 |
+| kz2 | КЗ-2 | cumulative_concentrated, cylinder | 14,7 кг / 9 кг | 570×350 мм | Сталь (броня) thickness ≤300 мм hole 10–15 мм; Железобетон thickness ≤1300 мм hole 40–70 мм; Грунт thickness ≤2000 мм hole 240 мм | … | rpr69s:л.13 т.2 стр.24 |
+| kz4 | КЗ-4 | cumulative_concentrated, cylinder | — / —, ТГ-50 | — | Железобетон distance 0,5 м thickness ≤50 см hole 350 мм; Броня distance 0,5 м thickness ≤30 см hole 110 мм; Железобетон distance 1–2,5 м thickness ≤200 см hole 300 мм; Броня distance 1–2,5 м thickness ≤50 см hole 80 мм; Железобетон distance 3–5 м thickness ≤150 см hole 300 мм; Броня distance 3–5 м thickness ≤35 см hole 60 мм; Железобетон distance 7 м thickness ≤130 см hole 200 мм; Броня distance 7 м thickness ≤30 см hole 60 мм; Железобетон distance 10 м thickness ≤100 см hole 300 мм; Броня distance 10 м thickness ≤20 см hole 80 мм | ✔ | vzd2019:л.74 т.1.7; vzd2019:л.72 |
+| kz5 | КЗ-5 | cumulative_concentrated, cylinder | 12,5 кг / 8,5 кг, ТГ-50 | 280×215×618 мм | Броня thickness ≤45 см hole 25 мм; Железобетон thickness ≤140 см hole 45 мм; Мерзлый грунт thickness ≤200 см hole 180 мм | ✔ | vzd2019:л.76 т.1.8 |
+| kz6 | КЗ-6 | cumulative_concentrated, cylinder | 3 кг / 1,8 кг, ТГ-40 | 292×112 мм | Броня thickness ≤21,5 см hole 20 мм; Железобетон thickness ≤55 см; Мерзлый грунт thickness ≤80 см hole 50 мм | ✔ | vzd2019:л.79 т.1.9 |
+| kz7 | КЗ-7 | cumulative_concentrated, cylinder | 6,5 кг / 4 кг, ТГ-40 | 272×162×670 мм | Броня thickness ≤28 см hole 35 мм; Железобетон thickness ≤70 см hole 40 мм; Мерзлый грунт thickness ≤110 см hole 140 мм | ✔ | vzd2019:л.81 т.1.10 |
+| kzu | КЗУ | cumulative_elongated, box | 18 кг / 12 кг, ТГ-50 | 500×225×195 мм | Сталь thickness ≤120 мм; Железобетон thickness ≤1000 мм; Каменная кладка, бетон thickness ≤1500 мм | ✔ | vzd2019:л.83 т.1.11; rpr69s:л.13 т.2 стр.24 |
+| kzu2 | КЗУ-2 | cumulative_elongated, box | 0,9 кг / 0,32 кг | 150×105×85 мм | Стальной лист thickness ≤36 мм; Пакет из стальных листов thickness ≤30 мм; Железобетон (выбивание бетона) thickness ≤30 см | ✔ | vzd2019:л.86 т.1.12 |
+| umkz | УМКЗ | cumulative_elongated, box | 0,33 кг / 0,185 кг, А-IX-1 | 150×46×74 мм | Стальной лист (сквозная пробоина) thickness ≤30 мм; Пакет стальных листов thickness ≤36 мм; Броня thickness ≤20 мм; Стальной канат (диаметр) max_diameter ≤35 мм; Деревянные столбы, сваи (диаметр) max_diameter ≤250 мм | ✔ | vzd2019:л.91 т.1.13; vzd2019:л.92 |
+| lkz80 | ЛКЗ-80 | cumulative_elongated, box | 2,5 кг / 1,5 кг | 200×120×115 мм | Стальной лист thickness ≤80 мм; Железобетон (выбивание бетона) thickness ≤50 см | ✔ | vzd2019:л.98 т.1.14 |
+| kzk | КЗК | cumulative_ring, ring | 1 кг / 0,4 кг, ТГ-50 | 200×160 мм | Стальной стержень (диаметр) кольцевой max_diameter ≤70 мм; Стальной стержень (диаметр) полукольцевой max_diameter ≤30 мм; Стальной трос (диаметр) кольцевой max_diameter ≤65 мм; Стальной трос (диаметр) полукольцевой max_diameter ≤30 мм | ✔ | vzd2019:л.101 т.1.15 |
+
 | эталон | шаги: calc → expected (книга) |
 | --- | --- |
 | rpr69_art132 | C=1786.46 г |
@@ -262,7 +284,8 @@
 
 ## 9. Что не входит в данные
 
-- Табельные заряды заводского изготовления (Учебник, табл. 1.5–1.17; РПР-69, табл. 2): черновики в `data/draft/tables/vzd2019_t1_*.csv`, в `data/builtin` ещё не перенесены. Вкладка «Грунты»: данные не готовились.
-- Мины: справочника нет.
+- Вкладка «Грунты»: данные не готовились.
+- Зажигательные заряды ЗЗ-1 и ВЗЗ-2 (Учебник, табл. 1.16–1.17): не подрывные, не переносились.
+- Мины: в программу не входят (решение пользователя 2026-12-10).
 - ЭДЗД, ЭДКЗ: электрических параметров в книгах нет.
-- Спорные записи (⚠): ed8, k_shpur (строка 0,9 м); подробности в заметках JSON и `docs/errata.md`.
+- Спорные записи (⚠): ed8, k_shpur (строка 0,9 м), sz4p (строка Стальные конструкции); подробности в заметках JSON и `docs/errata.md`.

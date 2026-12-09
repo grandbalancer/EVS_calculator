@@ -253,8 +253,31 @@ def build():
             a(row(m["id"], m["kind"], body, STATUS[m["status"]], cite(m["sources"][:2])))
         a("")
         ch = load(B / "charges.json")
-        a("Шашки и упаковки: " + "; ".join(f"{c['name']} {q(c['params']['mass'])}" for c in ch["items"]) + ".")
+        a("Шашки и упаковки: " + "; ".join(f"{c['name']} {q(c['params']['mass'])}" for c in ch["items"] if c["kind"] != "standard_charge") + ".")
         a("")
+        std = [c for c in ch["items"] if c["kind"] == "standard_charge"]
+        if std:
+            a("Табельные заряды (`charges.json`, kind `standard_charge`): размеры для схемы и действие по материалам.")
+            a("")
+            a(row("id", "заряд", "группа, форма", "масса / ВВ", "размеры", "действие (rows)", "ст.", "источник"))
+            a(row(*["---"] * 8))
+            dims = ("length", "width", "height", "diameter", "height_legs_open")
+            for c in std:
+                p = c["params"]
+                mass = " / ".join(x for x in (q(p["mass"]) if "mass" in p else "—", q(p["explosive_mass"]) if "explosive_mass" in p else "—"))
+                mass += f", {p['explosive']['text']}" if "explosive" in p else ""
+                size = "×".join(q(p[d]).replace(" мм", "") for d in dims if d in p) + (" мм" if any(d in p for d in dims) else "—")
+                eff = []
+                for r in c.get("rows", []):
+                    parts = [r["label"]]
+                    if r.get("variant"):
+                        parts.append(r["variant"])
+                    for k in ("distance", "thickness", "max_diameter", "hole", "strands", "strands_concrete", "strands_partial_rebar"):
+                        if k in r:
+                            parts.append(f"{k} {q(r[k])}")
+                    eff.append(" ".join(parts) + (" ⚠" if r.get("status") == "conflict" else ""))
+                a(row(c["id"], c["name"], f"{c['group']}, {c['shape']}", mass, size, "; ".join(eff) or "—", STATUS[c["status"]], cite(c["sources"][:2])))
+            a("")
         kc = load(G / "konstruktsii_cases.json")
         a(row("эталон", "шаги: calc → expected (книга)"))
         a(row("---", "---"))
@@ -265,10 +288,13 @@ def build():
 
     a("## 9. Что не входит в данные")
     a("")
-    a("- Табельные заряды заводского изготовления (Учебник, табл. 1.5–1.17; РПР-69, табл. 2): черновики в `data/draft/tables/vzd2019_t1_*.csv`, в `data/builtin` ещё не перенесены. Вкладка «Грунты»: данные не готовились.")
-    a("- Мины: справочника нет.")
+    a("- Вкладка «Грунты»: данные не готовились.")
+    a("- Зажигательные заряды ЗЗ-1 и ВЗЗ-2 (Учебник, табл. 1.16–1.17): не подрывные, не переносились.")
+    a("- Мины: в программу не входят (решение пользователя 2026-12-10).")
     a("- ЭДЗД, ЭДКЗ: электрических параметров в книгах нет.")
     extra = [load(B / "konstruktsii.json")] if (B / "konstruktsii.json").exists() else []
+    if (B / "charges.json").exists():
+        extra.append(load(B / "charges.json"))
     spor = [i["id"] for f in (det, wires, src, met, *extra) for i in f["items"] if i["status"] == "conflict"]
     spor += [f"{i['id']} (строка {r.get('label') or q(r.get('H'))})" for f in extra for i in f["items"] for r in i.get("rows", []) if r.get("status") == "conflict"]
     a(f"- Спорные записи (⚠): {', '.join(spor) or 'нет'}; подробности в заметках JSON и `docs/errata.md`.")

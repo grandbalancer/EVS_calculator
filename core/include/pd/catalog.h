@@ -56,6 +56,9 @@ struct Quantity {
 
 double siFactorOf(const std::string& unit);  // throws CatalogError for an unknown unit
 
+// A quantity object from JSON ({v|min|max|tol, unit, raw} or {text}). Throws CatalogError.
+Quantity quantityFromJson(const json::Value& j, const std::string& where);
+
 struct Record {
     std::string id;
     std::string name;

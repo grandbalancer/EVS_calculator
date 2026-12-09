@@ -7,6 +7,8 @@ add_executable(pd_core_tests
     test_circuit.cpp
     test_advise.cpp
     test_document.cpp
+    test_charges.cpp
+    test_structures.cpp
 )
 
 target_link_libraries(pd_core_tests PRIVATE pd_core)

@@ -1,14 +1,17 @@
 {
   "format": "evs-catalog/1",
   "category": "charges",
-  "description": "Standard explosive blocks and packages used to compose a computed charge. Standard factory charges (textbook tables 1.5-1.17) will be added here.",
+  "description": "TNT blocks and packages used to compose a computed charge, and standard factory charges with their dimensions (for the 2D layout) and their effect ('rows': penetration or cut by material, for КЗ-4 also by the distance to the target). Sources: Учебник 2019 tables 1.5-1.15, RPR-69 tables 1-2. Incendiary charges ЗЗ-1 and ВЗЗ-2 (tables 1.16-1.17) are not demolition charges and are left out.",
   "items": [
     {
       "id": "tnt_400",
       "name": "Тротиловая шашка большая",
       "kind": "tnt_block",
       "params": {"mass": {"v": 400, "unit": "г", "raw": "400"}, "size": {"text": "50×50×100 мм"}},
-      "sources": [{"book": "rpr69", "sheet": 13, "kind": "text"}, {"book": "vzd2019", "sheet": 37, "kind": "text"}],
+      "sources": [
+        {"book": "rpr69", "sheet": 13, "kind": "text"},
+        {"book": "vzd2019", "sheet": 37, "kind": "text"}
+      ],
       "status": "checked"
     },
     {
@@ -16,7 +19,10 @@
       "name": "Тротиловая шашка малая",
       "kind": "tnt_block",
       "params": {"mass": {"v": 200, "unit": "г", "raw": "200"}, "size": {"text": "25×50×100 мм"}},
-      "sources": [{"book": "rpr69", "sheet": 13, "kind": "text"}, {"book": "vzd2019", "sheet": 37, "kind": "text"}],
+      "sources": [
+        {"book": "rpr69", "sheet": 13, "kind": "text"},
+        {"book": "vzd2019", "sheet": 37, "kind": "text"}
+      ],
       "status": "checked"
     },
     {
@@ -24,7 +30,10 @@
       "name": "Тротиловая шашка буровая (цилиндрическая)",
       "kind": "tnt_block",
       "params": {"mass": {"v": 75, "unit": "г", "raw": "75"}},
-      "sources": [{"book": "rpr69", "sheet": 14, "kind": "text"}, {"book": "vzd2019", "sheet": 37, "kind": "text"}],
+      "sources": [
+        {"book": "rpr69", "sheet": 14, "kind": "text"},
+        {"book": "vzd2019", "sheet": 37, "kind": "text"}
+      ],
       "status": "checked"
     },
     {
@@ -32,11 +41,641 @@
       "name": "Ящик тротиловых шашек",
       "kind": "package",
       "params": {"mass": {"v": 25, "unit": "кг", "raw": "25"}},
-      "sources": [{"book": "vzd2019", "sheet": 38, "kind": "text"}],
+      "sources": [
+        {"book": "vzd2019", "sheet": 38, "kind": "text"}
+      ],
+      "status": "checked",
+      "notes": ["Packing variants: 64×400 г + 1×200 г; 30×400 г + 65×200 г; 123×200 г + 1×400 г; all 25 кг of explosive."]
+    },
+    {
+      "id": "sz1",
+      "name": "СЗ-1",
+      "kind": "standard_charge",
+      "group": "concentrated",
+      "shape": "box",
+      "params": {
+        "explosive_mass": {"v": 1.0, "unit": "кг", "raw": "1,0"},
+        "mass": {"v": 1.4, "unit": "кг", "raw": "1,4"},
+        "explosive": {"text": "Тротил"},
+        "length": {"v": 126, "unit": "мм", "raw": "65×116×126"},
+        "width": {"v": 116, "unit": "мм", "raw": "65×116×126"},
+        "height": {"v": 65, "unit": "мм", "raw": "65×116×126"},
+        "shell": {"text": "Сталь"},
+        "per_box": {"v": 16, "unit": "шт", "raw": "16"}
+      },
+      "sources": [
+        {"book": "rpr69s", "sheet": 13, "locator": "левая половина, печатная стр. 24", "table": "1", "kind": "table", "draft": "rpr69_t01_standartnye_zaryady"}
+      ],
+      "status": "transcribed",
+      "notes": [
+        "Overall dimensions are printed as one triple without naming the axes; stored as length = largest, width = middle, height = smallest.",
+        "Only in RPR-69 Table 1."
+      ]
+    },
+    {
+      "id": "sz3",
+      "name": "СЗ-3",
+      "kind": "standard_charge",
+      "group": "concentrated",
+      "shape": "box",
+      "params": {
+        "explosive_mass": {"v": 3.0, "unit": "кг", "raw": "3,0"},
+        "mass": {"v": 3.7, "unit": "кг", "raw": "3,7"},
+        "explosive": {"text": "Тротил"},
+        "length": {"v": 337, "unit": "мм", "raw": "65×171×337"},
+        "width": {"v": 171, "unit": "мм", "raw": "65×171×337"},
+        "height": {"v": 65, "unit": "мм", "raw": "65×171×337"},
+        "shell": {"text": "Сталь"},
+        "per_box": {"v": 6, "unit": "шт", "raw": "6"}
+      },
+      "sources": [
+        {"book": "rpr69s", "sheet": 13, "locator": "левая половина, печатная стр. 24", "table": "1", "kind": "table", "draft": "rpr69_t01_standartnye_zaryady"}
+      ],
+      "status": "transcribed",
+      "notes": [
+        "Overall dimensions are printed as one triple without naming the axes; stored as length = largest, width = middle, height = smallest.",
+        "Only in RPR-69 Table 1."
+      ]
+    },
+    {
+      "id": "sz3a",
+      "name": "СЗ-3А",
+      "aliases": ["СЗ-3а"],
+      "kind": "standard_charge",
+      "group": "concentrated",
+      "shape": "box",
+      "params": {
+        "explosive_mass": {"v": 2.8, "unit": "кг", "raw": "2,8"},
+        "mass": {"v": 3.7, "unit": "кг", "raw": "3,7"},
+        "explosive": {"text": "Литой тротил или ТГ-50"},
+        "length": {"v": 200, "unit": "мм", "raw": "98х142х200"},
+        "width": {"v": 142, "unit": "мм", "raw": "98х142х200"},
+        "height": {"v": 98, "unit": "мм", "raw": "98х142х200"},
+        "shell": {"text": "Сталь"},
+        "per_box": {"v": 10, "unit": "шт", "raw": "10"}
+      },
+      "sources": [
+        {"book": "vzd2019", "sheet": 62, "table": "1.5", "kind": "table", "draft": "vzd2019_t1_5_sz3a_sz6"},
+        {"book": "rpr69s", "sheet": 13, "locator": "левая половина, печатная стр. 24", "table": "1", "kind": "table", "draft": "rpr69_t01_standartnye_zaryady"}
+      ],
       "status": "checked",
       "notes": [
-        "Packing variants: 64×400 г + 1×200 г; 30×400 г + 65×200 г; 123×200 г + 1×400 г; all 25 кг of explosive."
+        "Overall dimensions are printed as one triple without naming the axes; stored as length = largest, width = middle, height = smallest.",
+        "Учебник Table 1.5 and RPR-69 Table 1 agree."
       ]
+    },
+    {
+      "id": "sz6",
+      "name": "СЗ-6",
+      "kind": "standard_charge",
+      "group": "concentrated",
+      "shape": "box",
+      "params": {
+        "explosive_mass": {"v": 5.9, "unit": "кг", "raw": "5,9"},
+        "mass": {"v": 7.3, "unit": "кг", "raw": "7,3"},
+        "explosive": {"text": "Тротил или ТГ-50"},
+        "length": {"v": 395, "unit": "мм", "raw": "98х142х395"},
+        "width": {"v": 142, "unit": "мм", "raw": "98х142х395"},
+        "height": {"v": 98, "unit": "мм", "raw": "98х142х395"},
+        "shell": {"text": "Сталь"},
+        "per_box": {"v": 5, "unit": "шт", "raw": "5"}
+      },
+      "sources": [
+        {"book": "vzd2019", "sheet": 62, "table": "1.5", "kind": "table", "draft": "vzd2019_t1_5_sz3a_sz6"},
+        {"book": "rpr69s", "sheet": 13, "locator": "левая половина, печатная стр. 24", "table": "1", "kind": "table", "draft": "rpr69_t01_standartnye_zaryady"}
+      ],
+      "status": "checked",
+      "notes": [
+        "Overall dimensions are printed as one triple without naming the axes; stored as length = largest, width = middle, height = smallest.",
+        "Учебник Table 1.5 and RPR-69 Table 1 agree."
+      ]
+    },
+    {
+      "id": "sz6m",
+      "name": "СЗ-6м",
+      "kind": "standard_charge",
+      "group": "elongated",
+      "shape": "cylinder",
+      "params": {
+        "explosive_mass": {"v": 6.0, "unit": "кг", "raw": "6,0"},
+        "mass": {"v": 6.9, "unit": "кг", "raw": "6,9"},
+        "explosive": {"text": "Пластит-4"},
+        "diameter": {"v": 82, "unit": "мм", "raw": "Диаметр — 82"},
+        "length": {"v": 1200, "unit": "мм", "raw": "длина — 1200"},
+        "shell": {"text": "Капрон, полиэтилен"},
+        "per_box": {"v": 5, "unit": "шт", "raw": "5"}
+      },
+      "sources": [
+        {"book": "rpr69s", "sheet": 13, "locator": "левая половина, печатная стр. 24", "table": "1", "kind": "table", "draft": "rpr69_t01_standartnye_zaryady"},
+        {"book": "vzd2019", "sheet": 66, "kind": "figure"}
+      ],
+      "status": "transcribed",
+      "notes": [
+        "Numbers only in RPR-69 Table 1; the textbook (sheets 65-66) describes the design without numbers. Flexible charge."
+      ]
+    },
+    {
+      "id": "sz4p",
+      "name": "СЗ-4П",
+      "kind": "standard_charge",
+      "group": "elongated",
+      "shape": "flexible",
+      "params": {
+        "explosive": {"text": "ПВВ-5А (пластичное ВВ нормальной мощности)"},
+        "linear_mass": {"v": 2, "unit": "кг/м", "raw": "каждые 10 см длины заряда содержат 0,2 кг ВВ (2)"}
+      },
+      "rows": [
+        {
+          "material": "steel",
+          "label": "Стальные конструкции",
+          "thickness": {"max": 1.5, "unit": "см", "raw": "До 1,5"},
+          "strands": {"v": 1, "unit": "шт", "raw": "1"}
+        },
+        {
+          "material": "steel",
+          "label": "Стальные конструкции",
+          "thickness": {"min": 1.5, "max": 2.5, "unit": "см", "raw": "1,5…2,5"},
+          "strands": {"v": 2, "unit": "шт", "raw": "2"}
+        },
+        {
+          "material": "steel",
+          "label": "Стальные конструкции",
+          "thickness": {"min": 2.5, "max": 2.5, "unit": "см", "raw": "2,5…2,5"},
+          "strands": {"v": 3, "unit": "шт", "raw": "3"},
+          "status": "conflict"
+        },
+        {
+          "material": "steel",
+          "label": "Стальные конструкции",
+          "thickness": {"min": 3.5, "max": 4.0, "unit": "см", "raw": "3,5…4,0"},
+          "strands": {"v": 4, "unit": "шт", "raw": "4"}
+        },
+        {
+          "material": "steel",
+          "label": "Стальные конструкции",
+          "thickness": {"min": 4.0, "max": 4.5, "unit": "см", "raw": "4,0…4,5"},
+          "strands": {"v": 5, "unit": "шт", "raw": "5"}
+        },
+        {
+          "material": "steel",
+          "label": "Стальные конструкции",
+          "thickness": {"min": 4.5, "max": 5.0, "unit": "см", "raw": "4,5…5,0"},
+          "strands": {"v": 6, "unit": "шт", "raw": "6"}
+        },
+        {
+          "material": "rc",
+          "label": "Железобетон",
+          "thickness": {"max": 15, "unit": "см", "raw": "До 15"},
+          "strands_concrete": {"v": 1, "unit": "шт", "raw": "1"},
+          "strands_partial_rebar": {"v": 1, "unit": "шт", "raw": "1"}
+        },
+        {
+          "material": "rc",
+          "label": "Железобетон",
+          "thickness": {"max": 20, "unit": "см", "raw": "20"},
+          "strands_concrete": {"v": 1, "unit": "шт", "raw": "1"},
+          "strands_partial_rebar": {"v": 2, "unit": "шт", "raw": "2"}
+        },
+        {
+          "material": "rc",
+          "label": "Железобетон",
+          "thickness": {"max": 25, "unit": "см", "raw": "25"},
+          "strands_concrete": {"v": 1, "unit": "шт", "raw": "1"},
+          "strands_partial_rebar": {"v": 3, "unit": "шт", "raw": "3"}
+        },
+        {
+          "material": "rc",
+          "label": "Железобетон",
+          "thickness": {"max": 30, "unit": "см", "raw": "30"},
+          "strands_concrete": {"v": 2, "unit": "шт", "raw": "2"},
+          "strands_partial_rebar": {"v": 4, "unit": "шт", "raw": "4"}
+        },
+        {
+          "material": "rc",
+          "label": "Железобетон",
+          "thickness": {"max": 40, "unit": "см", "raw": "40"},
+          "strands_concrete": {"v": 2, "unit": "шт", "raw": "2"},
+          "strands_partial_rebar": {"v": 8, "unit": "шт", "raw": "8"}
+        },
+        {
+          "material": "rc",
+          "label": "Железобетон",
+          "thickness": {"max": 50, "unit": "см", "raw": "50"},
+          "strands_concrete": {"v": 3, "unit": "шт", "raw": "3"},
+          "strands_partial_rebar": {"v": 12, "unit": "шт", "raw": "12"}
+        }
+      ],
+      "sources": [
+        {"book": "vzd2019", "sheet": 64, "table": "1.6", "kind": "table", "draft": "vzd2019_t1_6_sz4p"},
+        {"book": "vzd2019", "sheet": 63, "kind": "text", "draft": "vzd2019_t1_6_sz4p"}
+      ],
+      "status": "checked",
+      "notes": [
+        "Rows: number of strands of the charge by element thickness (Table 1.6).",
+        "Row '2,5…2,5' is printed so (checked on the page image); the neighbouring rows suggest 2,5…3,5. Kept as printed, status conflict.",
+        "Length of one charge is not printed; the text says charges longer than 2 м are joined with a 10-15 см overlap.",
+        "Product data. Computed charges are in TNT only (user decision 2026-12-10); this record is used to pick a standard charge and to draw it."
+      ]
+    },
+    {
+      "id": "sz1e",
+      "name": "СЗ-1Э",
+      "kind": "standard_charge",
+      "group": "elongated",
+      "shape": "tape",
+      "params": {
+        "explosive": {"text": "ЭВВ-11 (эластичное ВВ)"},
+        "explosive_mass": {"v": 1, "unit": "кг", "raw": "массой 1 кг"},
+        "length": {"v": 2000, "unit": "мм", "raw": "длиной 2000 мм"},
+        "width": {"v": 50, "unit": "мм", "raw": "шириной 50 мм"},
+        "height": {"v": 7, "unit": "мм", "raw": "толщиной 7 мм"},
+        "roll_diameter": {"v": 140, "unit": "мм", "raw": "диаметром 140 мм"},
+        "roll_height": {"v": 50, "unit": "мм", "raw": "высотой 50 мм"}
+      },
+      "rows": [
+        {"material": "wood", "label": "Дерево (диаметр)", "max_diameter": {"max": 250, "unit": "мм", "raw": "перебивает дерево диаметром 250 мм"}},
+        {"material": "rc", "label": "Железобетон", "thickness": {"max": 100, "unit": "мм", "raw": "разрушает железобетон 100 мм"}},
+        {"material": "steel", "label": "Стальной лист", "thickness": {"max": 10, "unit": "мм", "raw": "перебивает стальной лист 10 мм"}}
+      ],
+      "sources": [
+        {"book": "vzd2019", "sheet": 67, "kind": "text", "draft": "vzd2019_sz1e_tekst"}
+      ],
+      "status": "checked",
+      "notes": [
+        "Rows: effect of one layer of the tape. Used as a tape (elongated) or as a roll (concentrated).",
+        "Product data. Computed charges are in TNT only (user decision 2026-12-10); this record is used to pick a standard charge and to draw it."
+      ]
+    },
+    {
+      "id": "kz2",
+      "name": "КЗ-2",
+      "kind": "standard_charge",
+      "group": "cumulative_concentrated",
+      "shape": "cylinder",
+      "params": {
+        "explosive_mass": {"v": 9.0, "unit": "кг", "raw": "9,0"},
+        "mass": {"v": 14.7, "unit": "кг", "raw": "14,7"},
+        "diameter": {"v": 350, "unit": "мм", "raw": "350"},
+        "height": {"v": 570, "unit": "мм", "raw": "570"}
+      },
+      "rows": [
+        {
+          "material": "armour",
+          "label": "Сталь (броня)",
+          "thickness": {"max": 300, "unit": "мм", "raw": "300"},
+          "hole": {"min": 10, "max": 15, "unit": "мм", "raw": "10—15"}
+        },
+        {
+          "material": "rc",
+          "label": "Железобетон",
+          "thickness": {"max": 1300, "unit": "мм", "raw": "1300"},
+          "hole": {"min": 40, "max": 70, "unit": "мм", "raw": "40—70"}
+        },
+        {"material": "soil", "label": "Грунт", "thickness": {"max": 2000, "unit": "мм", "raw": "2000"}, "hole": {"v": 240, "unit": "мм", "raw": "240"}}
+      ],
+      "sources": [
+        {"book": "rpr69s", "sheet": 13, "locator": "левая половина, печатная стр. 24", "table": "2", "kind": "table", "draft": "rpr69_t02_kumulyativnye"}
+      ],
+      "status": "transcribed",
+      "notes": ["Only in RPR-69 Table 2. All penetration values are printed in мм, including the hole diameters."]
+    },
+    {
+      "id": "kz4",
+      "name": "КЗ-4",
+      "kind": "standard_charge",
+      "group": "cumulative_concentrated",
+      "shape": "cylinder",
+      "params": {"explosive": {"text": "ТГ-50"}, "aim_distances": {"text": "прицел на 3, 5, 7 и 10 м"}},
+      "rows": [
+        {
+          "material": "rc",
+          "label": "Железобетон",
+          "distance": {"v": 0.5, "unit": "м", "raw": "0,5"},
+          "thickness": {"max": 50, "unit": "см", "raw": "50"},
+          "hole": {"v": 350, "unit": "мм", "raw": "350"}
+        },
+        {
+          "material": "armour",
+          "label": "Броня",
+          "distance": {"v": 0.5, "unit": "м", "raw": "0,5"},
+          "thickness": {"max": 30, "unit": "см", "raw": "30"},
+          "hole": {"v": 110, "unit": "мм", "raw": "110"}
+        },
+        {
+          "material": "rc",
+          "label": "Железобетон",
+          "distance": {"min": 1, "max": 2.5, "unit": "м", "raw": "1 - 2,5"},
+          "thickness": {"max": 200, "unit": "см", "raw": "200"},
+          "hole": {"v": 300, "unit": "мм", "raw": "300"}
+        },
+        {
+          "material": "armour",
+          "label": "Броня",
+          "distance": {"min": 1, "max": 2.5, "unit": "м", "raw": "1 - 2,5"},
+          "thickness": {"max": 50, "unit": "см", "raw": "50"},
+          "hole": {"v": 80, "unit": "мм", "raw": "80"}
+        },
+        {
+          "material": "rc",
+          "label": "Железобетон",
+          "distance": {"min": 3, "max": 5, "unit": "м", "raw": "3-5"},
+          "thickness": {"max": 150, "unit": "см", "raw": "150"},
+          "hole": {"v": 300, "unit": "мм", "raw": "300"}
+        },
+        {
+          "material": "armour",
+          "label": "Броня",
+          "distance": {"min": 3, "max": 5, "unit": "м", "raw": "3-5"},
+          "thickness": {"max": 35, "unit": "см", "raw": "35"},
+          "hole": {"v": 60, "unit": "мм", "raw": "60"}
+        },
+        {
+          "material": "rc",
+          "label": "Железобетон",
+          "distance": {"v": 7, "unit": "м", "raw": "7"},
+          "thickness": {"max": 130, "unit": "см", "raw": "130"},
+          "hole": {"v": 200, "unit": "мм", "raw": "200"}
+        },
+        {
+          "material": "armour",
+          "label": "Броня",
+          "distance": {"v": 7, "unit": "м", "raw": "7"},
+          "thickness": {"max": 30, "unit": "см", "raw": "30"},
+          "hole": {"v": 60, "unit": "мм", "raw": "60"}
+        },
+        {
+          "material": "rc",
+          "label": "Железобетон",
+          "distance": {"v": 10, "unit": "м", "raw": "10"},
+          "thickness": {"max": 100, "unit": "см", "raw": "100"},
+          "hole": {"v": 300, "unit": "мм", "raw": "300"}
+        },
+        {
+          "material": "armour",
+          "label": "Броня",
+          "distance": {"v": 10, "unit": "м", "raw": "10"},
+          "thickness": {"max": 20, "unit": "см", "raw": "20"},
+          "hole": {"v": 80, "unit": "мм", "raw": "80"}
+        }
+      ],
+      "sources": [
+        {"book": "vzd2019", "sheet": 74, "table": "1.7", "kind": "table", "draft": "vzd2019_t1_7_kz4"},
+        {"book": "vzd2019", "sheet": 72, "kind": "text", "draft": "vzd2019_t1_7_kz4"}
+      ],
+      "status": "checked",
+      "notes": [
+        "Rows: effect by the distance from the charge to the target (Table 1.7). Mass and dimensions are not printed in the textbook; the layout draws it schematically."
+      ]
+    },
+    {
+      "id": "kz5",
+      "name": "КЗ-5",
+      "kind": "standard_charge",
+      "group": "cumulative_concentrated",
+      "shape": "cylinder",
+      "params": {
+        "mass": {"v": 12.5, "unit": "кг", "raw": "12,5"},
+        "explosive": {"text": "ТГ-50"},
+        "explosive_mass": {"v": 8.5, "unit": "кг", "raw": "8,5"},
+        "diameter": {"v": 215, "unit": "мм", "raw": "215"},
+        "height": {"v": 280, "unit": "мм", "raw": "со сложенными ножками 280"},
+        "height_legs_open": {"v": 618, "unit": "мм", "raw": "с раскрытыми ножками 618"}
+      },
+      "rows": [
+        {"material": "armour", "label": "Броня", "thickness": {"max": 45, "unit": "см", "raw": "45/25"}, "hole": {"v": 25, "unit": "мм", "raw": "45/25"}},
+        {
+          "material": "rc",
+          "label": "Железобетон",
+          "thickness": {"max": 140, "unit": "см", "raw": "140/45"},
+          "hole": {"v": 45, "unit": "мм", "raw": "140/45"}
+        },
+        {
+          "material": "frozen_soil",
+          "label": "Мерзлый грунт",
+          "thickness": {"max": 200, "unit": "см", "raw": "200/180"},
+          "hole": {"v": 180, "unit": "мм", "raw": "200/180"}
+        }
+      ],
+      "sources": [
+        {"book": "vzd2019", "sheet": 76, "table": "1.8", "kind": "table", "draft": "vzd2019_t1_8_kz5"}
+      ],
+      "status": "checked",
+      "notes": ["Installed on opened legs (sheet 76): the stand-off is set by the legs."]
+    },
+    {
+      "id": "kz6",
+      "name": "КЗ-6",
+      "kind": "standard_charge",
+      "group": "cumulative_concentrated",
+      "shape": "cylinder",
+      "params": {
+        "mass": {"v": 3, "unit": "кг", "raw": "3 (4,8 с утяжелителем)"},
+        "mass_weighted": {"v": 4.8, "unit": "кг", "raw": "3 (4,8 с утяжелителем)"},
+        "explosive": {"text": "ТГ-40"},
+        "explosive_mass": {"v": 1.8, "unit": "кг", "raw": "1,8"},
+        "diameter": {"v": 112, "unit": "мм", "raw": "112"},
+        "height": {"v": 292, "unit": "мм", "raw": "292"}
+      },
+      "rows": [
+        {
+          "material": "armour",
+          "label": "Броня",
+          "thickness": {"max": 21.5, "unit": "см", "raw": "21,5/20"},
+          "hole": {"v": 20, "unit": "мм", "raw": "21,5/20"}
+        },
+        {"material": "rc", "label": "Железобетон", "thickness": {"max": 55, "unit": "см", "raw": "55"}},
+        {
+          "material": "frozen_soil",
+          "label": "Мерзлый грунт",
+          "thickness": {"max": 80, "unit": "см", "raw": "80/50"},
+          "hole": {"v": 50, "unit": "мм", "raw": "80/50"}
+        }
+      ],
+      "sources": [
+        {"book": "vzd2019", "sheet": 79, "table": "1.9", "kind": "table", "draft": "vzd2019_t1_9_kz6"}
+      ],
+      "status": "checked",
+      "notes": ["The hole diameter in reinforced concrete is not printed."]
+    },
+    {
+      "id": "kz7",
+      "name": "КЗ-7",
+      "kind": "standard_charge",
+      "group": "cumulative_concentrated",
+      "shape": "cylinder",
+      "params": {
+        "mass": {"v": 6.5, "unit": "кг", "raw": "6,5"},
+        "explosive": {"text": "ТГ-40"},
+        "explosive_mass": {"v": 4, "unit": "кг", "raw": "4"},
+        "diameter": {"v": 162, "unit": "мм", "raw": "162"},
+        "height": {"v": 272, "unit": "мм", "raw": "со сложенными ножками 272"},
+        "height_legs_open": {"v": 670, "unit": "мм", "raw": "с раскрытыми ножками 670"}
+      },
+      "rows": [
+        {"material": "armour", "label": "Броня", "thickness": {"max": 28, "unit": "см", "raw": "28/35"}, "hole": {"v": 35, "unit": "мм", "raw": "28/35"}},
+        {"material": "rc", "label": "Железобетон", "thickness": {"max": 70, "unit": "см", "raw": "70/40"}, "hole": {"v": 40, "unit": "мм", "raw": "70/40"}},
+        {
+          "material": "frozen_soil",
+          "label": "Мерзлый грунт",
+          "thickness": {"max": 110, "unit": "см", "raw": "110/140"},
+          "hole": {"v": 140, "unit": "мм", "raw": "110/140"}
+        }
+      ],
+      "sources": [
+        {"book": "vzd2019", "sheet": 81, "table": "1.10", "kind": "table", "draft": "vzd2019_t1_10_kz7"}
+      ],
+      "status": "checked",
+      "notes": []
+    },
+    {
+      "id": "kzu",
+      "name": "КЗУ",
+      "kind": "standard_charge",
+      "group": "cumulative_elongated",
+      "shape": "box",
+      "params": {
+        "mass": {"v": 18, "unit": "кг", "raw": "18"},
+        "explosive": {"text": "ТГ-50"},
+        "explosive_mass": {"v": 12, "unit": "кг", "raw": "12"},
+        "length": {"v": 500, "unit": "мм", "raw": "500"},
+        "width": {"v": 225, "unit": "мм", "raw": "225"},
+        "height": {"v": 195, "unit": "мм", "raw": "195"}
+      },
+      "rows": [
+        {"material": "steel", "label": "Сталь", "thickness": {"max": 120, "unit": "мм", "raw": "120 мм"}},
+        {
+          "material": "rc",
+          "label": "Железобетон",
+          "thickness": {"max": 1000, "unit": "мм", "raw": "1000 мм*"},
+          "note": "Заряд выбивает бетон, арматура перебивается на глубине до 200 мм."
+        },
+        {"material": "masonry_concrete", "label": "Каменная кладка, бетон", "thickness": {"max": 1500, "unit": "мм", "raw": "1500 мм"}}
+      ],
+      "sources": [
+        {"book": "vzd2019", "sheet": 83, "table": "1.11", "kind": "table", "draft": "vzd2019_t1_11_kzu"},
+        {"book": "rpr69s", "sheet": 13, "locator": "левая половина, печатная стр. 24", "table": "2", "kind": "table", "draft": "rpr69_t02_kumulyativnye"}
+      ],
+      "status": "checked",
+      "notes": [
+        "Учебник Table 1.11 and RPR-69 Table 2 agree (RPR prints no value for masonry).",
+        "Two wooden rails set the charge at the focal distance from the element (sheet 83)."
+      ]
+    },
+    {
+      "id": "kzu2",
+      "name": "КЗУ-2",
+      "kind": "standard_charge",
+      "group": "cumulative_elongated",
+      "shape": "box",
+      "params": {
+        "mass": {"v": 0.9, "unit": "кг", "raw": "0,9 (с магнитами)"},
+        "explosive_mass": {"v": 0.32, "unit": "кг", "raw": "0,32"},
+        "length": {"v": 150, "unit": "мм", "raw": "150"},
+        "width": {"v": 105, "unit": "мм", "raw": "105 (с магнитами)"},
+        "height": {"v": 85, "unit": "мм", "raw": "85"}
+      },
+      "rows": [
+        {"material": "steel", "label": "Стальной лист", "thickness": {"max": 36, "unit": "мм", "raw": "36"}},
+        {"material": "steel_pack", "label": "Пакет из стальных листов", "thickness": {"max": 30, "unit": "мм", "raw": "30"}},
+        {"material": "rc", "label": "Железобетон (выбивание бетона)", "thickness": {"max": 30, "unit": "см", "raw": "До 30"}}
+      ],
+      "sources": [
+        {"book": "vzd2019", "sheet": 86, "table": "1.12", "kind": "table", "draft": "vzd2019_t1_12_kzu2"}
+      ],
+      "status": "checked",
+      "notes": ["In water the effect is 20-30 % lower (note to Table 1.12)."]
+    },
+    {
+      "id": "umkz",
+      "name": "УМКЗ",
+      "kind": "standard_charge",
+      "group": "cumulative_elongated",
+      "shape": "box",
+      "params": {
+        "mass": {"v": 0.33, "unit": "кг", "raw": "0,33 (заряда без магнитов и ЭНИ)"},
+        "explosive": {"text": "А-IX-1"},
+        "explosive_mass": {"v": 0.185, "unit": "кг", "raw": "0,185"},
+        "length": {"v": 150, "unit": "мм", "raw": "150"},
+        "width": {"v": 46, "unit": "мм", "raw": "ширина (без магнитов) 46"},
+        "height": {"v": 74, "unit": "мм", "raw": "высота (без магнитов) 74"},
+        "width_magnets": {"v": 70, "unit": "мм", "raw": "ширина (с магнитами) 70"},
+        "height_magnets": {"v": 76, "unit": "мм", "raw": "высота (с магнитами) 76"}
+      },
+      "rows": [
+        {"material": "steel", "label": "Стальной лист (сквозная пробоина)", "thickness": {"max": 30, "unit": "мм", "raw": "до 30 мм"}},
+        {"material": "steel_pack", "label": "Пакет стальных листов", "thickness": {"max": 36, "unit": "мм", "raw": "до 36 мм"}},
+        {"material": "armour", "label": "Броня", "thickness": {"max": 20, "unit": "мм", "raw": "20 мм"}},
+        {"material": "steel_cable", "label": "Стальной канат (диаметр)", "max_diameter": {"max": 35, "unit": "мм", "raw": "до 35 мм"}},
+        {"material": "wood", "label": "Деревянные столбы, сваи (диаметр)", "max_diameter": {"max": 250, "unit": "мм", "raw": "до 250 мм"}}
+      ],
+      "sources": [
+        {"book": "vzd2019", "sheet": 91, "table": "1.13", "kind": "table", "draft": "vzd2019_t1_13_umkz"},
+        {"book": "vzd2019", "sheet": 92, "kind": "text", "draft": "vzd2019_t1_13_umkz"}
+      ],
+      "status": "checked",
+      "notes": [
+        "Rows from the text under Table 1.13 (sheets 91-92). A 35 мм steel sheet is not pierced through (32-33 мм deep with a crack). The rail Р50 is also cut.",
+        "Only the charge itself is recorded; the anti-handling element is not part of the program."
+      ]
+    },
+    {
+      "id": "lkz80",
+      "name": "ЛКЗ-80",
+      "kind": "standard_charge",
+      "group": "cumulative_elongated",
+      "shape": "box",
+      "params": {
+        "mass": {"v": 2.5, "unit": "кг", "raw": "2,5"},
+        "explosive_mass": {"v": 1.5, "unit": "кг", "raw": "1,5"},
+        "length": {"v": 200, "unit": "мм", "raw": "200"},
+        "width": {"v": 120, "unit": "мм", "raw": "120"},
+        "height": {"v": 115, "unit": "мм", "raw": "115"}
+      },
+      "rows": [
+        {"material": "steel", "label": "Стальной лист", "thickness": {"max": 80, "unit": "мм", "raw": "80"}},
+        {"material": "rc", "label": "Железобетон (выбивание бетона)", "thickness": {"max": 50, "unit": "см", "raw": "до 50"}}
+      ],
+      "sources": [
+        {"book": "vzd2019", "sheet": 98, "table": "1.14", "kind": "table", "draft": "vzd2019_t1_14_lkz80"}
+      ],
+      "status": "checked",
+      "notes": ["In water the effect is 20-30 % lower (note to Table 1.14)."]
+    },
+    {
+      "id": "kzk",
+      "name": "КЗК",
+      "kind": "standard_charge",
+      "group": "cumulative_ring",
+      "shape": "ring",
+      "params": {
+        "mass": {"v": 1, "unit": "кг", "raw": "1"},
+        "explosive": {"text": "ТГ-50"},
+        "explosive_mass": {"v": 0.4, "unit": "кг", "raw": "0,4"},
+        "length": {"v": 200, "unit": "мм", "raw": "200"},
+        "width": {"v": 160, "unit": "мм", "raw": "160"},
+        "water_depth": {"max": 10, "unit": "м", "raw": "до 10 м"}
+      },
+      "rows": [
+        {"material": "steel_rod", "label": "Стальной стержень (диаметр)", "variant": "кольцевой", "max_diameter": {"max": 70, "unit": "мм", "raw": "70 мм"}},
+        {
+          "material": "steel_rod",
+          "label": "Стальной стержень (диаметр)",
+          "variant": "полукольцевой",
+          "max_diameter": {"max": 30, "unit": "мм", "raw": "30 мм"}
+        },
+        {"material": "steel_cable", "label": "Стальной трос (диаметр)", "variant": "кольцевой", "max_diameter": {"max": 65, "unit": "мм", "raw": "65 мм"}},
+        {
+          "material": "steel_cable",
+          "label": "Стальной трос (диаметр)",
+          "variant": "полукольцевой",
+          "max_diameter": {"max": 30, "unit": "мм", "raw": "30 мм"}
+        }
+      ],
+      "sources": [
+        {"book": "vzd2019", "sheet": 101, "table": "1.15", "kind": "table", "draft": "vzd2019_t1_15_kzk"}
+      ],
+      "status": "checked",
+      "notes": ["Two half-ring charges form a ring; elements thicker than 30 мм take the ring (sheet 101)."]
     }
   ]
 }

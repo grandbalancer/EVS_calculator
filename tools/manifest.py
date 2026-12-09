@@ -46,6 +46,9 @@ TABLES = [
     # Номер таблицы аккумуляторов не виден: печатные стр. 82-83 в PDF отсутствуют, лист задан вручную
     dict(id="rpr69_t_akkumulyatory", book="rpr69", num="??", kw="", page=84, sheet=81),
     dict(id="rpr69_t15_elstancii", book="rpr69", num="15", kw="станц", page=84),
+    # --- РПР-69, глава 2: стандартные и кумулятивные заряды (табл. 1, 2), скан оригинала, стр. 24, лист 13 ---
+    dict(id="rpr69_t01_standartnye_zaryady", book="rpr69s", num="1", kw="", page=24, sheet=13),
+    dict(id="rpr69_t02_kumulyativnye", book="rpr69s", num="2", kw="", page=24, sheet=13),
     # --- РПР-69, глава IV (вкладка «Конструкции»): скан оригинала, печатная стр. p на листе p/2 ---
     dict(id="rpr69_t17_k_drevesina", book="rpr69s", num="17", kw="", page=121, sheet=60),
     dict(id="rpr69_t18_niti_stal", book="rpr69s", num="18", kw="", page=131, sheet=65),

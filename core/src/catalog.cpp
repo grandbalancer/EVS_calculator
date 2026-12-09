@@ -97,9 +97,7 @@ double Wire::conductorOhmPerMeter() const {
     return cores == 2 && basis == WireBasis::Wire ? ohmPerMeter() / 2 : ohmPerMeter();
 }
 
-namespace {
-
-Quantity parseQuantity(const json::Value& j, const std::string& where) {
+Quantity quantityFromJson(const json::Value& j, const std::string& where) {
     Quantity q;
     if (!j.isObject()) throw CatalogError(where + ": quantity must be an object");
     if (j.has("text")) {
@@ -116,6 +114,12 @@ Quantity parseQuantity(const json::Value& j, const std::string& where) {
     if (const json::Value* x = j.find("tol")) q.hasTol = true, q.tol = x->asNumber() * q.siFactor;
     if (!q.hasV && !q.hasMin && !q.hasMax) throw CatalogError(where + ": quantity without a number");
     return q;
+}
+
+namespace {
+
+Quantity parseQuantity(const json::Value& j, const std::string& where) {
+    return quantityFromJson(j, where);
 }
 
 SourceRef parseSource(const json::Value& j) {

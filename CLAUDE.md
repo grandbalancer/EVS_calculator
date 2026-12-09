@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guidance for Claude (any model) continuing this project. State as of 2026-12-03: ЭВС data complete and verified; Qt-free C++ core built and tested on the Mac (46 tests green): data loader, ЭВС textbook solver, general circuit solver, `Network` graph, scheme recognition, «что исправить» advice, `.evs` files, reverse-mode layout; tab 2 (structures) data prepared, its method passport waits for the user; tab 3 not started; no Qt app yet (Qt not installed).
+Guidance for Claude (any model) continuing this project. State as of 2026-12-03: ЭВС data complete and verified; Qt-free C++ core built and tested on the Mac (58 tests green): data loader, ЭВС textbook solver, general circuit solver, `Network` graph, scheme recognition, «что исправить» advice, `.evs` files, reverse-mode layout, standard charges (17, with dimensions and effect tables) and their choice, tab 2 calculation (`pd/structures.h`, all 25 golden cases pass); tab 2 (structures) data prepared and its method passport approved 2026-12-10; tab 3 not started; no Qt app yet (Qt not installed).
 
 **Read order:** this file → `docs/data_digest.md` (all ЭВС data in one page, generated) → `docs/methods/evs.md` (method passport, approved) → `PLAN.md` (architecture, roadmap, proposals) only when needed. `README.md` describes the app for the user.
 
@@ -32,9 +32,17 @@ The domain is military demolition. Work at the software-engineering and referenc
 - ЭВС editor: free canvas, grid snapping, length and resistance above each wire. Reverse mode draws only with complete data. Charge layouts: 2D plan and section with dimensions.
 - v1 extras: save/open network files, PNG/PDF export, print, user-defined elements.
 - Order: ЭВС, then structures, then soils. Specs for tabs 2-3 received 2026-12-03: `docs/specs/konstruktsii.md`, `docs/specs/grunty.md` (originals in `docs/original/specs/`). Scope: RPR-69 printed pp. 120-155 and 156-197, Практикум sheets 18-43 and 61-83; buildings and bridges are out of scope.
-- Only Claude maintains the code: simple code, data in files, many tests. Light theme, Russian only.
-- Both source-machine sets are included (RPR-69 legacy and 2019 textbook): a default the user never explicitly confirmed; change only if the user says so.
-- Git: private GitHub repository `grandbalancer/EVS_calculator`, remote `origin` over SSH, branch `main` (2026-11-15). Commit and push only when the user asks. Never commit `tmp/`, `sources/` or the book PDFs (`.gitignore`).
+- Only Claude maintains the code: simple code, data in files, many tests. Light theme, Russian only. No mines.
+- Both source-machine sets are included (RPR-69 legacy and 2019 textbook), confirmed 2026-12-10.
+- Git: GitHub repository `grandbalancer/EVS_calculator` (public since the user switched it, confirmed 2026-12-10), remote `origin` over SSH, branch `main` (2026-11-15). Commit and push only when the user asks. Never commit `tmp/`, `sources/` or the book PDFs (`.gitignore`).
+
+User decisions 2026-12-10 (answers to the question list):
+- Tab 2: holes by contact charges always ×3; Table 22 thickness between rows → nearest smaller row; Table 22 row 0,90 kept as printed, flagged "спорное"; exact π; water-filled pipe ×4; stumps (art. 138) excluded; standard factory charges next, with their dimensions for the 2D layout and cumulative penetration vs stand-off.
+- Charges are calculated in TNT only, tabs 2 and 3: no ×0,75 / ×1,20 explosive power factors, and plastite charges are calculated as TNT too (plastite-only rules of RPR ch. IV are reference only; golden steps using them carry `not_in_program`).
+- Tab 3: all kinds of work in scope; safety zones may come from anywhere in RPR-69 and the Практикум (tell the user the page); spec formulas only after checking the book page.
+- Project: cloud Windows build via GitHub Actions; install Qt 5.15.2 with aqtinstall on the Mac; ЭД-8-Ж cold resistance shows both values flagged.
+- Mines are NOT in the program: only charges used for demolition work. If data on such charges is insufficient, the user will send a handbook.
+- Win7 check: left to Claude. Plan: a Windows 7 SP1 VM in UTM on the Mac at stage 8 (the user provides the installation image); not needed before then.
 
 User decisions on the ЭВС method (2026-11-15):
 - СПП-2 75 Ом/км is the loop of both cores (RPR Table 5 confirms 37,5 per core).
@@ -57,7 +65,7 @@ tests/golden/   evs_cases.json (8), source_sizing_cases.json (4), prakt2023_task
 docs/           data_digest.md (generated), methods/{evs,konstruktsii}.md, specs/ (tab 2-3 specs), errata.md, original/ (never edit)
 tools/          extract.py, manifest.py, pdfq.py, validate_data.py, digest.py, fix_reference_xlsx.py
 CMakeLists.txt  top level: core + tests (PD_BUILD_APP=OFF until Qt is installed)
-core/           Qt-free C++17 library pd_core: include/pd/{json,catalog,trace,source_sizing,evs,network,circuit,recognize,advise,evs_document,io}.h, src/
+core/           Qt-free C++17 library pd_core: include/pd/{json,catalog,trace,source_sizing,evs,network,circuit,recognize,advise,evs_document,charges,structures,io}.h, src/
 tests/core/     C++ tests (own tiny harness test.h, no third-party code): JSON, catalog, golden ЭВС and source sizing, Практикум 1.4 smoke, circuit vs textbook cross-check
 sources/        web/RPR-69_sappers_org.pdf (original scan), photos/ (user's photos p. 84-85)   [git-ignored]
 tmp/            page renders, review.html, cut PDFs, raw text, one-off scripts                 [git-ignored]
@@ -88,20 +96,19 @@ planned: app/ installer/   (build/ is the git-ignored CMake tree)
 
 Cite PDF sheets, never printed pages (except `rpr69s`/`rpr69p` locators). The mines handbook is not provided.
 
-Locations for tabs 2-3: see the source tables in `docs/specs/*.md`. RPR original scan: printed page p is on `rpr69s` sheet p/2 (even = left half, odd = right) in this range; sheets 72, 89, 96 have no page numbers (inserts or full-page figures). The retyped `rpr69` lacks printed pp. 159-163 and 174-175 (Tables 24, 25, 28). Textbook charge tables 1.5-1.17 (sheets 62-109, КЗ-6 is 1.9) give the standard charges; drafts in `data/draft/tables/vzd2019_t1_*.csv`, not in `data/builtin`. Spec formulas in `docs/original/specs/Grunty.md` are unverified until checked against the book page.
+Locations for tabs 2-3: see the source tables in `docs/specs/*.md`. RPR original scan: printed page p is on `rpr69s` sheet p/2 (even = left half, odd = right) in this range; sheets 72, 89, 96 have no page numbers (inserts or full-page figures). The retyped `rpr69` lacks printed pp. 159-163 and 174-175 (Tables 24, 25, 28). Standard charges are in `charges.json` (textbook tables 1.5-1.15 on sheets 62-101, RPR-69 Tables 1-2 on `rpr69s` sheet 13 left, printed p. 24, printed sideways); hand transcriptions in `data/draft/manual/` override the OCR drafts in `data/draft/tables/vzd2019_t1_*.csv`. Tables 1.16-1.17 (ЗЗ-1, ВЗЗ-2) are incendiary and left out. Spec formulas in `docs/original/specs/Grunty.md` are unverified until checked against the book page.
 
 Working economically: never read whole books; `pdfq.py find` to locate, read single page images; transcribe scans by hand into `data/draft/manual/*.csv`; do not trust RPR text-layer digits.
 
 ## Traps
 
-Full list in `docs/errata.md`. Wire resistance basis (per core vs per wire, single-core lines count both ways) is the main 2× error source; it is handled by `cores` + `r_basis`. Table 3.2 is titled КПМ-3 but is КПМ-1А. ЭД-8Э/ЭД-8Ж share one column; ЭД-8-Ж cold resistance is a `conflict` (unused in the calculation). ЭДЗД/ЭДКЗ have no electrical data. Decimal comma and point are mixed. For tab 2: Table 1.6 has "2,5…2,5".
+Full list in `docs/errata.md`. Wire resistance basis (per core vs per wire, single-core lines count both ways) is the main 2× error source; it is handled by `cores` + `r_basis`. Table 3.2 is titled КПМ-3 but is КПМ-1А. ЭД-8Э/ЭД-8Ж share one column; ЭД-8-Ж cold resistance is a `conflict` (unused in the calculation). ЭДЗД/ЭДКЗ have no electrical data. Decimal comma and point are mixed. For tab 2: Table 1.6 has "2,5…2,5" (kept, `conflict`; the choice takes the next row).
 
 ## Open items (waiting for the user)
 
-1. Proposals in PLAN.md section 7: cloud Windows build (needs a private GitHub repo), Qt via `aqtinstall` on the Mac.
-2. Answer the 7 questions in `docs/methods/konstruktsii.md` section 9 (holes ×2-3, Table 22 rows between/0,90, π, water-filled pipe ×4, standard factory charges, stumps). Confirm the default decisions at the end of `docs/specs/grunty.md`.
-4. Tab 2 follow-up: standard factory charges (textbook tables 1.5-1.17, RPR Table 2) into `charges.json`; then tab 3 data (RPR pp. 156-197, Практикум sheets 61-83).
-3. A Win7 SP1 machine or VM; the mines handbook if mines are needed.
+1. User check of the standard charges transcribed from the RPR scan only (СЗ-1, СЗ-3, СЗ-6м, КЗ-2: status `transcribed`); `docs/methods/konstruktsii.md` section 10.
+2. Tab 3 data (RPR pp. 156-197, Практикум sheets 61-83; safety zones anywhere in both books).
+3. A Windows 7 SP1 installation image for the UTM VM at stage 8.
 
 ## Next steps
 
@@ -110,7 +117,7 @@ Done (2026-12-03): CMake skeleton, `pd_core` (JSON reader, catalog loader with S
 Also done: `Network` (a drawn wire = ONE conductor), `buildStandardNetwork` (EvsInput → graph, reverse mode without layout), `solveCircuit` (dense nodal analysis, per-element current per 1 А, dead/short/open detection, no verdict), `recognizeScheme` (series-parallel reduction → EvsInput with resistances, or the reason it is outside the method). `adviseEvs` (other sources, schemes for the same detonator count, wires; each variant re-checked by `solveEvs`). `json::Value` builder + `dump()`; `EvsDocument` with `saveEvs`/`loadEvs` (format `evs-network/1`, grid coordinates) and `buildEvsDocument` (reverse mode with auto-layout). Interpretations are listed in `docs/methods/evs.md` section 9.
 
 1. Qt app (needs Qt 5.15: open item 1): 3-tab window, `app/` with `PD_BUILD_APP=ON`, ЭВС editor on `EvsDocument` (QGraphicsView, parallel elements between the same nodes drawn offset), result panel from `solveEvs`/`solveCircuit`/`adviseEvs`, Windows build with `windeployqt`, Inno Setup installer.
-2. Without Qt: tab 2 core once `docs/methods/konstruktsii.md` is approved; `Drawing` model (lines, dimensions, hatching) for charge layouts.
+2. Without Qt: `Drawing` model (lines, dimensions, hatching) for the tab 2 charge layouts (plan and section, standard charges to scale from `pd/charges.h`); then tab 3 data and core. Tab 2 calculation is done (`solveWood`/`solveSteel`/`solveMasonry`, interpretations in `docs/methods/konstruktsii.md` section 11).
 
 ## Conventions
 
