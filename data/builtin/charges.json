@@ -7,7 +7,7 @@
       "id": "tnt_400",
       "name": "Тротиловая шашка большая",
       "kind": "tnt_block",
-      "params": {"mass": {"v": 400, "unit": "г", "raw": "400"}, "size": {"text": "50×50×100 мм"}},
+      "params": {"mass": {"v": 400, "unit": "г", "raw": "400"}, "size": {"text": "50×50×100 мм"}, "length": {"v": 100, "unit": "мм", "raw": "50×50×100"}, "width": {"v": 50, "unit": "мм", "raw": "50×50×100"}, "height": {"v": 50, "unit": "мм", "raw": "50×50×100"}},
       "sources": [
         {"book": "rpr69", "sheet": 13, "kind": "text"},
         {"book": "vzd2019", "sheet": 37, "kind": "text"}
@@ -18,7 +18,7 @@
       "id": "tnt_200",
       "name": "Тротиловая шашка малая",
       "kind": "tnt_block",
-      "params": {"mass": {"v": 200, "unit": "г", "raw": "200"}, "size": {"text": "25×50×100 мм"}},
+      "params": {"mass": {"v": 200, "unit": "г", "raw": "200"}, "size": {"text": "25×50×100 мм"}, "length": {"v": 100, "unit": "мм", "raw": "25×50×100"}, "width": {"v": 50, "unit": "мм", "raw": "25×50×100"}, "height": {"v": 25, "unit": "мм", "raw": "25×50×100"}},
       "sources": [
         {"book": "rpr69", "sheet": 13, "kind": "text"},
         {"book": "vzd2019", "sheet": 37, "kind": "text"}
@@ -29,7 +29,7 @@
       "id": "tnt_75",
       "name": "Тротиловая шашка буровая (цилиндрическая)",
       "kind": "tnt_block",
-      "params": {"mass": {"v": 75, "unit": "г", "raw": "75"}},
+      "params": {"mass": {"v": 75, "unit": "г", "raw": "75"}, "length": {"v": 70, "unit": "мм", "raw": "70"}, "diameter": {"v": 30, "unit": "мм", "raw": "30"}},
       "sources": [
         {"book": "rpr69", "sheet": 14, "kind": "text"},
         {"book": "vzd2019", "sheet": 37, "kind": "text"}

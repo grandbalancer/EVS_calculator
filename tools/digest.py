@@ -286,17 +286,53 @@ def build():
             a(row(c["id"], steps))
         a("")
 
-    a("## 9. Что не входит в данные")
+    gr = load(B / "grunty.json") if (B / "grunty.json").exists() else None
+    if gr:
+        a("## 9. Вкладка «Грунты» (grunty.json)")
+        a("")
+        a("Порядок расчёта: `docs/methods/grunty.md` (черновик), вопросы: `docs/questions.md`. Все формулы для ВВ нормальной мощности, расчёт в тротиле.")
+        a("")
+        a(row("id", "вид", "формула / правило / значения", "ст.", "источник"))
+        a(row(*["---"] * 5))
+        for m in gr["items"]:
+            if m["kind"] in ("coef_table", "reference_table"):
+                cols = list(m.get("columns", {}))
+                vals = []
+                for r in m["rows"]:
+                    lab = r.get("label") or (q(r["H"]) if "H" in r else "")
+                    shown = [c for c in cols if c in r]
+                    flag = " ⚠" if r.get("status") == "conflict" else ""
+                    vals.append((f"{lab}: " if lab else "") + "/".join(q(r[c]).replace(" 1", "") for c in shown) + flag)
+                body = "; ".join(vals)
+            else:
+                body = (f"`{m['formula']}` " if m.get("formula") else "") + (m.get("rule") or "")
+                if m.get("units"):
+                    body += " [" + ", ".join(f"{k}: {v}" for k, v in m["units"].items()) + "]"
+                if m.get("params"):
+                    body += " {" + ", ".join(f"{k}: {q(v)}" for k, v in m["params"].items()) + "}"
+            a(row(m["id"], m["kind"], body, STATUS[m["status"]], cite(m["sources"][:2])))
+        a("")
+        gc = load(G / "grunty_cases.json")
+        a(row("эталон", "шаги: calc → expected (книга)"))
+        a(row("---", "---"))
+        for c in gc["cases"]:
+            steps = "; ".join(f"{s['name']}={s['expected']:g} {s['unit']}" + (f" ({s['book']:g})" if s.get("book") is not None and abs(s["book"] - s["expected"]) > 0.02 * abs(s["expected"]) else "") for s in c["steps"])
+            a(row(c["id"], steps))
+        a("")
+
+    a("## 10. Что не входит в данные")
     a("")
-    a("- Вкладка «Грунты»: данные не готовились.")
+    a("- Ядерные заряды (РПР-69 ст. 158, табл. 25, рис. 96): не переносились, расчёт только в тротиле.")
     a("- Зажигательные заряды ЗЗ-1 и ВЗЗ-2 (Учебник, табл. 1.16–1.17): не подрывные, не переносились.")
     a("- Мины: в программу не входят (решение пользователя 2026-12-10).")
     a("- ЭДЗД, ЭДКЗ: электрических параметров в книгах нет.")
     extra = [load(B / "konstruktsii.json")] if (B / "konstruktsii.json").exists() else []
+    if (B / "grunty.json").exists():
+        extra.append(load(B / "grunty.json"))
     if (B / "charges.json").exists():
         extra.append(load(B / "charges.json"))
     spor = [i["id"] for f in (det, wires, src, met, *extra) for i in f["items"] if i["status"] == "conflict"]
-    spor += [f"{i['id']} (строка {r.get('label') or q(r.get('H'))})" for f in extra for i in f["items"] for r in i.get("rows", []) if r.get("status") == "conflict"]
+    spor += [f"{i['id']} (строка {r.get('label') or (q(r['H']) if 'H' in r else r['key'])})" for f in extra for i in f["items"] for r in i.get("rows", []) if r.get("status") == "conflict"]
     a(f"- Спорные записи (⚠): {', '.join(spor) or 'нет'}; подробности в заметках JSON и `docs/errata.md`.")
     return "\n".join(L) + "\n"
 

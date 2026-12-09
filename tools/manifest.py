@@ -56,6 +56,13 @@ TABLES = [
     dict(id="rpr69_t20_b_zabivka", book="rpr69s", num="20", kw="", page=148, sheet=74),
     dict(id="rpr69_t21_niti_zhb", book="rpr69s", num="21", kw="", page=151, sheet=75),
     dict(id="rpr69_t22_k_shpur", book="rpr69s", num="22", kw="", page=152, sheet=76),
+    # --- РПР-69, глава V: грунты (оригинал; с печатной стр. 192 лист = стр./2 + 1, лист 96 вклейка) ---
+    dict(id="rpr69_t23_k_grunt", book="rpr69s", num="23", kw="", page=160, sheet=80),
+    dict(id="rpr69_t24_m_my", book="rpr69s", num="24", kw="", page=161, sheet=80),
+    dict(id="rpr69_t26_m_kamuflet", book="rpr69s", num="26", kw="", page=170, sheet=85),
+    dict(id="rpr69_t27_an", book="rpr69s", num="27", kw="", page=173, sheet=86),
+    dict(id="rpr69_t28_ptr", book="rpr69s", num="28", kw="", page=174, sheet=87),
+    dict(id="rpr69_t29_perebur", book="rpr69s", num="29", kw="", page=192, sheet=97),
     # --- Учебник по ВЗД (2019): электродетонаторы ---
     dict(id="vzd2019_t1_2_ed", book="vzd2019", num="1.2", kw="", page=49, pages=2),
     # --- Учебник по ВЗД (2019): заряды ---

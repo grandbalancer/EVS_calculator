@@ -1,0 +1,1069 @@
+{
+ "format": "evs-golden/1",
+ "description": "Tab 3 worked examples: RPR-69 chapter V (original scan) and Практикум chapter 3 problems 1-8. Each step: calc (see tools/validate_data.py SOIL_CALC), the book's own inputs, exact 'expected', printed 'book', book's rounded 'accepted'. Tests assert 'expected' (relative tolerance 1e-3).",
+ "cases": [
+  {
+   "id": "rpr69_art157",
+   "title": "РПР-69 ст. 157: воронка r = 3,5 м в суглинке, h = 1,75 м",
+   "source": {
+    "book": "rpr69s",
+    "sheet": 80,
+    "locator": "левая половина, печатная стр. 160",
+    "kind": "example",
+    "article": "157"
+   },
+   "steps": [
+    {
+     "name": "n",
+     "calc": "f30_n",
+     "in": {
+      "r": 3.5,
+      "h": 1.75
+     },
+     "expected": 2.0,
+     "unit": "1",
+     "book": 2.0
+    },
+    {
+     "name": "C",
+     "calc": "f31",
+     "in": {
+      "K": 1.08,
+      "M": 5.17,
+      "h": 1.75
+     },
+     "expected": 29.924606,
+     "unit": "кг",
+     "book": 30.0,
+     "table": {
+      "m_function": "n_2_00"
+     }
+    }
+   ],
+   "discrepancies": [
+    "Example starts on printed p. 160 and ends on p. 162 (sheet 81)."
+   ]
+  },
+  {
+   "id": "rpr69_art159",
+   "title": "РПР-69 ст. 159: Kрасч для двух слоёв (бетон 0,3 м на суглинке), h = 2,3 м",
+   "source": {
+    "book": "rpr69s",
+    "sheet": 82,
+    "locator": "правая половина, печатная стр. 165",
+    "kind": "example",
+    "article": "159"
+   },
+   "steps": [
+    {
+     "name": "z1",
+     "calc": "diff",
+     "in": {
+      "a": 2.3,
+      "b": 0.3
+     },
+     "expected": 2.0,
+     "unit": "м",
+     "book": 2.0
+    },
+    {
+     "name": "K_ras",
+     "calc": "f33",
+     "in": {
+      "K": [
+       1.15,
+       2.12
+      ],
+      "z": [
+       2.0,
+       0.3
+      ],
+      "h": 2.3
+     },
+     "expected": 1.386541,
+     "unit": "кг/м³",
+     "book": 1.38
+    }
+   ],
+   "discrepancies": [
+    "Book rounds 3,6674 / 2,645 as 3,67 / 2,65 = 1,38; exact 1,3865."
+   ]
+  },
+  {
+   "id": "rpr69_art161",
+   "title": "РПР-69 ст. 161: радиус воронки от заряда 25 кг на глубине 2,3 м",
+   "source": {
+    "book": "rpr69s",
+    "sheet": 83,
+    "locator": "левая половина, печатная стр. 166",
+    "kind": "example",
+    "article": "161"
+   },
+   "steps": [
+    {
+     "name": "M",
+     "calc": "m_inv",
+     "in": {
+      "C": 25,
+      "K": 1.38,
+      "h": 2.3
+     },
+     "expected": 1.488941,
+     "unit": "1",
+     "book": 1.49
+    },
+    {
+     "name": "r",
+     "calc": "f30_r",
+     "in": {
+      "n": 1.23,
+      "h": 2.3
+     },
+     "expected": 2.829,
+     "unit": "м",
+     "book": 2.8
+    }
+   ],
+   "discrepancies": [
+    "n = 1,23 is read from Table 24 for M = 1,49 (between 1,20 → 1,41 and 1,25 → 1,54: linear 1,230)."
+   ]
+  },
+  {
+   "id": "rpr69_art167",
+   "title": "РПР-69 ст. 167: авиабомба 500 кг на глубине 11 м в суглинке, фундамент в 15 м",
+   "source": {
+    "book": "rpr69s",
+    "sheet": 86,
+    "locator": "левая половина, печатная стр. 172",
+    "kind": "example",
+    "article": "167"
+   },
+   "steps": [
+    {
+     "name": "M",
+     "calc": "m_inv",
+     "in": {
+      "C": 500,
+      "K": 1.15,
+      "h": 11
+     },
+     "expected": 0.326659,
+     "unit": "1",
+     "book": 0.33
+    },
+    {
+     "name": "R_sotr",
+     "calc": "f45",
+     "in": {
+      "C": 500,
+      "K": 1.15
+     },
+     "mult": [
+      {
+       "rule": "seismic_zone",
+       "param": "masonry",
+       "v": 1.5
+      }
+     ],
+     "expected": 12.84085,
+     "unit": "м",
+     "book": 13.5
+    }
+   ],
+   "discrepancies": [
+    "Book error: R = 1,5·1,13·∛(500/1,15) = 12,84 м, printed 13,5 м (∛500 without K gives 13,45). The conclusion (less than 15 м) holds. docs/errata.md.",
+    "M = 0,33 → n = 0: no crater (largest camouflet)."
+   ]
+  },
+  {
+   "id": "rpr69_art171",
+   "title": "РПР-69 ст. 171: противотанковый ров 100 м в суглинке, p ≥ 1,75 м, ширина ≥ 6,5 м",
+   "source": {
+    "book": "rpr69s",
+    "sheet": 87,
+    "locator": "правая половина, печатная стр. 175",
+    "kind": "example",
+    "article": "171"
+   },
+   "steps": [
+    {
+     "name": "r",
+     "calc": "f36_r",
+     "in": {
+      "p": 1.75,
+      "a": 0.5
+     },
+     "expected": 3.5,
+     "unit": "м",
+     "book": 3.5
+    },
+    {
+     "name": "B",
+     "calc": "mul",
+     "in": {
+      "x": 3.5,
+      "k": 2
+     },
+     "expected": 7.0,
+     "unit": "м",
+     "book": 7.0
+    },
+    {
+     "name": "h",
+     "calc": "f36_h",
+     "in": {
+      "p": 1.75,
+      "a": 0.5,
+      "n": 2.0
+     },
+     "expected": 1.75,
+     "unit": "м",
+     "book": 1.75
+    },
+    {
+     "name": "an",
+     "calc": "f49",
+     "in": {
+      "h": 1.75,
+      "n": 2.0
+     },
+     "expected": 2.739183,
+     "unit": "м",
+     "book": 2.75
+    },
+    {
+     "name": "N",
+     "calc": "count",
+     "in": {
+      "L": 100,
+      "an": 2.75
+     },
+     "expected": 36.363636,
+     "unit": "шт",
+     "book": 36.3,
+     "accepted": 36
+    },
+    {
+     "name": "C",
+     "calc": "f31",
+     "in": {
+      "K": 1.0,
+      "M": 5.17,
+      "h": 1.75
+     },
+     "expected": 27.707969,
+     "unit": "кг",
+     "book": 28.0,
+     "table": {
+      "m_function": "n_2_00"
+     }
+    },
+    {
+     "name": "C_total",
+     "calc": "total",
+     "in": {
+      "C": 28,
+      "N": 36
+     },
+     "expected": 1008,
+     "unit": "кг",
+     "book": 1008
+    },
+    {
+     "name": "Cy",
+     "calc": "f32",
+     "in": {
+      "K": 1.0,
+      "My": 2.59,
+      "h": 1.75
+     },
+     "expected": 7.931875,
+     "unit": "кг/м",
+     "book": 7.95,
+     "table": {
+      "m_function": "n_2_00"
+     }
+    },
+    {
+     "name": "Cy_total",
+     "calc": "total",
+     "in": {
+      "C": 7.95,
+      "N": 100
+     },
+     "expected": 795.0,
+     "unit": "кг",
+     "book": 795
+    }
+   ],
+   "discrepancies": [
+    "an = 2,739 м printed 2,75; C = 27,7 кг printed 28; Cy = 7,93 printed 7,95 (rounding).",
+    "Number of charges: 100 / 2,75 = 36,3 taken as 36 (rounded down)."
+   ]
+  },
+  {
+   "id": "rpr69_art172_ex1",
+   "title": "РПР-69 ст. 172, пример 1: котлован 20 × 6 м, глубина 2,3 м, плотная карбоновая глина",
+   "source": {
+    "book": "rpr69s",
+    "sheet": 88,
+    "locator": "правая половина, печатная стр. 177",
+    "kind": "example",
+    "article": "172"
+   },
+   "steps": [
+    {
+     "name": "K",
+     "calc": "half",
+     "in": {
+      "x": 2.92
+     },
+     "expected": 1.46,
+     "unit": "кг/м³",
+     "book": 1.46
+    },
+    {
+     "name": "r",
+     "calc": "f36_r",
+     "in": {
+      "p": 2.3,
+      "a": 0.6
+     },
+     "expected": 3.833333,
+     "unit": "м",
+     "book": 3.8
+    },
+    {
+     "name": "h",
+     "calc": "f30_h",
+     "in": {
+      "r": 3.8,
+      "n": 2.5
+     },
+     "expected": 1.52,
+     "unit": "м",
+     "book": 1.52
+    },
+    {
+     "name": "an",
+     "calc": "f49",
+     "in": {
+      "h": 1.52,
+      "n": 2.5
+     },
+     "expected": 2.864908,
+     "unit": "м",
+     "book": 2.9
+    },
+    {
+     "name": "C_outer",
+     "calc": "f31",
+     "in": {
+      "K": 1.46,
+      "M": 10.4,
+      "h": 1.52
+     },
+     "expected": 53.323293,
+     "unit": "кг",
+     "book": 53.2,
+     "table": {
+      "m_function": "n_2_50"
+     }
+    },
+    {
+     "name": "C_middle",
+     "calc": "f31",
+     "in": {
+      "K": 1.46,
+      "M": 19.2,
+      "h": 1.52
+     },
+     "expected": 98.443002,
+     "unit": "кг",
+     "book": 98.3,
+     "table": {
+      "m_function": "n_3_00"
+     }
+    },
+    {
+     "name": "C_total",
+     "calc": "sum",
+     "in": {
+      "x": [
+       851.2,
+       786.4
+      ]
+     },
+     "expected": 1637.6,
+     "unit": "кг",
+     "book": 1637.6
+    }
+   ],
+   "discrepancies": [
+    "Book error: r = 2,30 / 0,60 = 3,833 м, printed 3,80 (then h = 1,52 instead of 1,533). docs/errata.md.",
+    "3 rows × 8 charges; the middle row with n = 3,0 (n + 0,5). Pages 177-178 (sheet 89 has no page numbers)."
+   ]
+  },
+  {
+   "id": "rpr69_art172_ex2",
+   "title": "РПР-69 ст. 172, пример 2: тот же котлован тремя удлинёнными зарядами",
+   "source": {
+    "book": "rpr69s",
+    "sheet": 89,
+    "locator": "левая половина, печатная стр. 178",
+    "kind": "example",
+    "article": "172"
+   },
+   "steps": [
+    {
+     "name": "Cy_outer",
+     "calc": "f32",
+     "in": {
+      "K": 1.46,
+      "My": 3.94,
+      "h": 1.52
+     },
+     "expected": 13.290345,
+     "unit": "кг/м",
+     "book": 13.3,
+     "table": {
+      "m_function": "n_2_50"
+     }
+    },
+    {
+     "name": "Cy_middle",
+     "calc": "f32",
+     "in": {
+      "K": 1.46,
+      "My": 5.65,
+      "h": 1.52
+     },
+     "expected": 19.05849,
+     "unit": "кг/м",
+     "book": 19.1,
+     "table": {
+      "m_function": "n_3_00"
+     }
+    },
+    {
+     "name": "C_total",
+     "calc": "sum",
+     "in": {
+      "x": [
+       532.0,
+       382.0
+      ]
+     },
+     "expected": 914.0,
+     "unit": "кг",
+     "book": 914
+    }
+   ]
+  },
+  {
+   "id": "prakt2023_g1",
+   "title": "Практикум, задача №1: воронка d = 8 м, p = 2 м, n = 1,5, суглинок",
+   "source": {
+    "book": "prakt2023",
+    "sheet": 66,
+    "kind": "example"
+   },
+   "steps": [
+    {
+     "name": "h",
+     "calc": "f36_h",
+     "in": {
+      "p": 2,
+      "a": 0.5,
+      "n": 1.5
+     },
+     "expected": 2.666667,
+     "unit": "м",
+     "book": 2.6
+    },
+    {
+     "name": "C",
+     "calc": "f31",
+     "in": {
+      "K": 1.0,
+      "M": 2.34,
+      "h": 2.6
+     },
+     "expected": 41.12784,
+     "unit": "кг",
+     "book": 41
+    },
+    {
+     "name": "l",
+     "calc": "f38",
+     "in": {
+      "k": 6,
+      "r": 4
+     },
+     "expected": 24,
+     "unit": "м",
+     "book": 24
+    },
+    {
+     "name": "t",
+     "calc": "f37",
+     "in": {
+      "r": 4
+     },
+     "expected": 0.6,
+     "unit": "м",
+     "book": 0.6
+    }
+   ],
+   "discrepancies": [
+    "Book error: h = 2 / (0,5·1,5) = 2,667 м, printed 2,6 (truncated); with 2,667 м C = 44,6 кг.",
+    "M = 2,34 for n = 1,5: RPR Table 24 gives 2,35, Практикум table 3.2 gives 2,346."
+   ]
+  },
+  {
+   "id": "prakt2023_g2",
+   "title": "Практикум, задача №2: заряд 50 кг на глубине 0,9 м, размеры воронки и разлёт",
+   "source": {
+    "book": "prakt2023",
+    "sheet": 67,
+    "kind": "example"
+   },
+   "steps": [
+    {
+     "name": "M",
+     "calc": "m_inv",
+     "in": {
+      "C": 50,
+      "K": 1.0,
+      "h": 0.9
+     },
+     "expected": 68.587106,
+     "unit": "1",
+     "book": 68
+    },
+    {
+     "name": "r",
+     "calc": "f30_r",
+     "in": {
+      "n": 4.3,
+      "h": 0.9
+     },
+     "expected": 3.87,
+     "unit": "м",
+     "book": 3.9
+    },
+    {
+     "name": "p",
+     "calc": "f36_p",
+     "in": {
+      "a": 0.5,
+      "r": 3.9
+     },
+     "expected": 1.95,
+     "unit": "м",
+     "book": 2
+    },
+    {
+     "name": "l",
+     "calc": "f38",
+     "in": {
+      "k": 6,
+      "r": 3.9
+     },
+     "expected": 23.4,
+     "unit": "м",
+     "book": 23.4
+    },
+    {
+     "name": "t",
+     "calc": "f37",
+     "in": {
+      "r": 3.9
+     },
+     "expected": 0.585,
+     "unit": "м",
+     "book": 0.6
+    },
+    {
+     "name": "L",
+     "calc": "f39",
+     "in": {
+      "n": 4.3,
+      "h": 0.9
+     },
+     "expected": 571.107345,
+     "unit": "м",
+     "book": 572
+    }
+   ],
+   "discrepancies": [
+    "M = 68,6 printed ≅ 68; n ≅ 4,3 read from table 3.2 (linear 4,28).",
+    "The substitution prints 140·3,9·√0,9 (r instead of n) but the result 572 м is for n = 4,3.",
+    "The condition says супесок, 'Дано' and K = 1 are for суглинок."
+   ]
+  },
+  {
+   "id": "prakt2023_g3",
+   "title": "Практикум, задача №3: высота навала для подрыва 100 кг на глубине 1,5 м без воронки",
+   "source": {
+    "book": "prakt2023",
+    "sheet": 68,
+    "kind": "example"
+   },
+   "steps": [
+    {
+     "name": "h1",
+     "calc": "f31_h1",
+     "in": {
+      "C": 100,
+      "K": 1.0,
+      "M": 0.33
+     },
+     "expected": 6.716794,
+     "unit": "м",
+     "book": 6.7
+    },
+    {
+     "name": "H",
+     "calc": "diff",
+     "in": {
+      "a": 6.7,
+      "b": 1.5
+     },
+     "expected": 5.2,
+     "unit": "м",
+     "book": 5.2
+    }
+   ]
+  },
+  {
+   "id": "prakt2023_g4",
+   "title": "Практикум, задача №4: удлинённый заряд для рва шириной 7 м, h = 1,4 м, суглинок",
+   "source": {
+    "book": "prakt2023",
+    "sheet": 69,
+    "kind": "example"
+   },
+   "steps": [
+    {
+     "name": "n",
+     "calc": "f30_n",
+     "in": {
+      "r": 3.5,
+      "h": 1.4
+     },
+     "expected": 2.5,
+     "unit": "1",
+     "book": 2.5
+    },
+    {
+     "name": "Cy",
+     "calc": "f32",
+     "in": {
+      "K": 0.97,
+      "My": 3.94,
+      "h": 1.4
+     },
+     "expected": 7.490728,
+     "unit": "кг/м",
+     "book": 74.9,
+     "table": {
+      "m_function": "n_2_50"
+     }
+    },
+    {
+     "name": "C",
+     "calc": "total",
+     "in": {
+      "C": 75,
+      "N": 100
+     },
+     "expected": 7500,
+     "unit": "кг",
+     "book": 7500
+    }
+   ],
+   "discrepancies": [
+    "Book error: Cy = 0,97·3,94·1,4² = 7,49 кг/м, printed 74,9 ≈ 75 кг/м (×10); the total is then 749 кг, not 7500 кг. docs/errata.md.",
+    "My = 3,94 is RPR Table 24 (with K); Практикум table 3.2 would give 4,270 with Ky = 0,92 K."
+   ]
+  },
+  {
+   "id": "prakt2023_g5",
+   "title": "Практикум, задача №5: ров 100 м, p ≥ 1,75 м, B ≥ 7 м, суглинок",
+   "source": {
+    "book": "prakt2023",
+    "sheet": 70,
+    "kind": "example"
+   },
+   "steps": [
+    {
+     "name": "h",
+     "calc": "f36_h",
+     "in": {
+      "p": 1.75,
+      "a": 0.5,
+      "n": 2.0
+     },
+     "expected": 1.75,
+     "unit": "м",
+     "book": 1.75
+    },
+    {
+     "name": "C",
+     "calc": "f31",
+     "in": {
+      "K": 1.0,
+      "M": 5.17,
+      "h": 1.75
+     },
+     "expected": 27.707969,
+     "unit": "кг",
+     "book": 28
+    },
+    {
+     "name": "an",
+     "calc": "f49",
+     "in": {
+      "h": 1.75,
+      "n": 2.0
+     },
+     "expected": 2.739183,
+     "unit": "м",
+     "book": 2.75
+    },
+    {
+     "name": "N",
+     "calc": "count",
+     "in": {
+      "L": 100,
+      "an": 2.75
+     },
+     "expected": 36.363636,
+     "unit": "шт",
+     "book": 36
+    },
+    {
+     "name": "C_total",
+     "calc": "total",
+     "in": {
+      "C": 28,
+      "N": 36
+     },
+     "expected": 1008,
+     "unit": "кг",
+     "book": 1008
+    }
+   ],
+   "discrepancies": [
+    "Same as RPR-69 art. 171. N = 36,4 taken as 36."
+   ]
+  },
+  {
+   "id": "prakt2023_g6",
+   "title": "Практикум, задача №6: котлован 16 × 3 м по дну, глубина 2 м, откосы 1:0,6, суглинок",
+   "source": {
+    "book": "prakt2023",
+    "sheet": 72,
+    "kind": "example"
+   },
+   "steps": [
+    {
+     "name": "n",
+     "calc": "f36_n",
+     "in": {
+      "p": 2,
+      "a": 0.5,
+      "h": 1.1
+     },
+     "expected": 3.636364,
+     "unit": "1",
+     "book": 3.63
+    },
+    {
+     "name": "C",
+     "calc": "f31",
+     "in": {
+      "K": 1.0,
+      "M": 37,
+      "h": 1.1
+     },
+     "expected": 49.247,
+     "unit": "кг",
+     "book": 50,
+     "accepted": 50
+    },
+    {
+     "name": "an",
+     "calc": "f49",
+     "in": {
+      "h": 1.1,
+      "n": 3.63
+     },
+     "expected": 2.899221,
+     "unit": "м",
+     "book": 3
+    },
+    {
+     "name": "Bv",
+     "calc": "slope_top",
+     "in": {
+      "Bdn": 3,
+      "p": 2,
+      "k": 0.6
+     },
+     "expected": 5.4,
+     "unit": "м",
+     "book": 5.4
+    },
+    {
+     "name": "r_single",
+     "calc": "f30_r",
+     "in": {
+      "n": 3.63,
+      "h": 1.1
+     },
+     "expected": 3.993,
+     "unit": "м",
+     "book": 3.36
+    },
+    {
+     "name": "N",
+     "calc": "count",
+     "in": {
+      "L": 16,
+      "an": 3
+     },
+     "expected": 5.333333,
+     "unit": "шт",
+     "book": 5
+    },
+    {
+     "name": "C_total",
+     "calc": "total",
+     "in": {
+      "C": 50,
+      "N": 5
+     },
+     "expected": 250,
+     "unit": "кг",
+     "book": 250
+    }
+   ],
+   "discrepancies": [
+    "M ≅ 37 for n = 3,63 (Table 24 linear: 37,9).",
+    "Book error: single crater r = 3,63·1,1 = 3,99 м, printed 3,36; the conclusion (more than 2,7 м, one row) holds.",
+    "N = 5,33 taken as 5. Means of initiation: ДШ 5·2,6 + 16 = 29 м, 'с учетом запаса' 50 м; ЗТП-300 1, with reserve 2 (no rule for the reserve)."
+   ]
+  },
+  {
+   "id": "prakt2023_g7",
+   "title": "Практикум, задача №7: котлован 12 × 6 м в суглинке, промерзание 0,5 м",
+   "source": {
+    "book": "prakt2023",
+    "sheet": 75,
+    "kind": "example"
+   },
+   "steps": [
+    {
+     "name": "K2",
+     "calc": "mul",
+     "in": {
+      "x": 1.1,
+      "k": 1.5
+     },
+     "expected": 1.65,
+     "unit": "кг/м³",
+     "book": 1.65
+    },
+    {
+     "name": "h",
+     "calc": "f36_h",
+     "in": {
+      "p": 1.8,
+      "a": 0.5,
+      "n": 2.0
+     },
+     "expected": 1.8,
+     "unit": "м",
+     "book": 1.8
+    },
+    {
+     "name": "K_ras",
+     "calc": "f33",
+     "in": {
+      "K": [
+       1.1,
+       1.65
+      ],
+      "z": [
+       1.3,
+       0.5
+      ],
+      "h": 1.8
+     },
+     "expected": 1.363117,
+     "unit": "кг/м³",
+     "book": 1.36
+    },
+    {
+     "name": "C",
+     "calc": "f31",
+     "in": {
+      "K": 1.36,
+      "M": 5.17,
+      "h": 1.8
+     },
+     "expected": 41.005958,
+     "unit": "кг",
+     "book": 41
+    },
+    {
+     "name": "an",
+     "calc": "f49",
+     "in": {
+      "h": 1.8,
+      "n": 2.0
+     },
+     "expected": 2.817446,
+     "unit": "м",
+     "book": 2.8
+    },
+    {
+     "name": "N",
+     "calc": "count",
+     "in": {
+      "L": 12,
+      "an": 2.8
+     },
+     "expected": 4.285714,
+     "unit": "шт",
+     "book": 4
+    },
+    {
+     "name": "C_total",
+     "calc": "total",
+     "in": {
+      "C": 41,
+      "N": 4
+     },
+     "expected": 164,
+     "unit": "кг",
+     "book": 164
+    }
+   ],
+   "discrepancies": [
+    "The condition says depth 2,4 м, 'Дано' takes p = 1,8 м.",
+    "The text says r = 3,6 м is 'less' than the required 3 м; it is larger (one row suffices).",
+    "N = 4,29 taken as 4."
+   ]
+  },
+  {
+   "id": "prakt2023_g8",
+   "title": "Практикум, задача №8: рыхление мёрзлого супеска 0,7 м шпурами под траншею 50 × 1,1 м",
+   "source": {
+    "book": "prakt2023",
+    "sheet": 77,
+    "kind": "example"
+   },
+   "steps": [
+    {
+     "name": "K_p",
+     "calc": "mul",
+     "in": {
+      "x": 1.1,
+      "k": 1.5
+     },
+     "expected": 1.65,
+     "unit": "кг/м³",
+     "book": 1.65
+    },
+    {
+     "name": "h",
+     "calc": "mul",
+     "in": {
+      "x": 0.7,
+      "k": 0.75
+     },
+     "expected": 0.525,
+     "unit": "м",
+     "book": 0.5
+    },
+    {
+     "name": "C",
+     "calc": "f31",
+     "in": {
+      "K": 1.65,
+      "M": 0.33,
+      "h": 0.5
+     },
+     "expected": 0.068062,
+     "unit": "кг",
+     "book": 0.068,
+     "accepted": 0.075
+    },
+    {
+     "name": "R_1",
+     "calc": "f45",
+     "in": {
+      "C": 0.075,
+      "K": 1.65
+     },
+     "expected": 0.403278,
+     "unit": "м",
+     "book": 0.4
+    },
+    {
+     "name": "R_2",
+     "calc": "f45",
+     "in": {
+      "C": 0.15,
+      "K": 1.65
+     },
+     "expected": 0.508098,
+     "unit": "м",
+     "book": 0.51
+    },
+    {
+     "name": "an",
+     "calc": "mul",
+     "in": {
+      "x": 0.5,
+      "k": 1.4
+     },
+     "expected": 0.7,
+     "unit": "м",
+     "book": 0.7
+    },
+    {
+     "name": "N",
+     "calc": "count",
+     "in": {
+      "L": 50,
+      "an": 0.7
+     },
+     "expected": 71.428571,
+     "unit": "шт",
+     "book": 71
+    },
+    {
+     "name": "C_total",
+     "calc": "total",
+     "in": {
+      "C": 0.15,
+      "N": 71
+     },
+     "expected": 10.65,
+     "unit": "кг",
+     "book": 10.65
+    }
+   ],
+   "discrepancies": [
+    "h = 0,525 м printed 0,5.",
+    "2R ≥ B check: one drill block gives 2R = 0,8 м < 1,1 м, two blocks 1,0 м ≈ 1,1 м (book: 1,1).",
+    "'Дано' says суглинок, the condition супесок; K = 1,1 fits both ranges.",
+    "N = 71,4 taken as 71."
+   ]
+  }
+ ]
+}

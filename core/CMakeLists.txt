@@ -12,6 +12,10 @@ add_library(pd_core STATIC
     src/evs_document.cpp
     src/charges.cpp
     src/structures.cpp
+    src/drawing.cpp
+    src/structure_drawing.cpp
+    src/soils.cpp
+    src/soil_drawing.cpp
     src/io.cpp
 )
 

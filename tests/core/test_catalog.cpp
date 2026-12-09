@@ -1,6 +1,9 @@
 #include "pd/catalog.h"
 #include "test.h"
 
+#include <algorithm>
+#include <cmath>
+
 #include <set>
 
 namespace {
@@ -98,4 +101,35 @@ TEST(catalog_rejects_unknown_unit) {
         threw = std::string(e.what()).find("bad.json") == 0;
     }
     CHECK(threw);
+}
+
+TEST(catalog_soils_tables_are_consistent) {
+    // Tab 3 data (grunty.json): Table 24 must grow with n (the n = 4,1 misprint is corrected),
+    // Table 23 ranges are ordered.
+    const pd::Catalog& c = builtin();
+    const pd::Record* m = c.soils().find("m_function");
+    CHECK(m != nullptr);
+    double prevN = -1, prevM = 0, prevMy = 0;
+    int rows = 0;
+    for (const pd::json::Value& row : m->json["rows"].items()) {
+        const double n = pd::quantityFromJson(row["n"], "n").value();
+        const double M = pd::quantityFromJson(row["M"], "M").value();
+        const double My = pd::quantityFromJson(row["My"], "My").value();
+        CHECK_MSG(n > prevN && M >= prevM && My >= prevMy, "Table 24 not increasing at n = " << n);
+        // Textbook 2019 formula (5.5), from which Table 24 was computed: equal to the printed digits.
+        const double f = 2 * (3 * n * n + 4) * (3 * n * n + 4) / (n + 97);
+        CHECK_MSG(std::fabs(f - M) <= 0.006 * std::max(1.0, M), "Table 24 M(" << n << ") = " << M << ", formula " << f);
+        if (n > 0.5) {  // smooth growth: each step at most 1,6 times the previous one
+            CHECK_MSG(M / prevM < 1.6, "Table 24 jump at n = " << n);
+        }
+        prevN = n, prevM = M, prevMy = My;
+        ++rows;
+    }
+    CHECK(rows == 100);
+    const pd::Record* k = c.soils().find("k_soil");
+    CHECK(k != nullptr);
+    for (const pd::json::Value& row : k->json["rows"].items()) {
+        const pd::Quantity q = pd::quantityFromJson(row["K"], "K");
+        CHECK(q.lower() > 0 && q.lower() <= q.upper());
+    }
 }

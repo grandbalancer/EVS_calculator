@@ -145,6 +145,7 @@ public:
     const Table<CurrentSource>& sources() const { return sources_; }
     const Table<MethodRule>& method() const { return method_; }
     const Table<Record>& structures() const { return structures_; }
+    const Table<Record>& soils() const { return soils_; }  // tab 3, grunty.json
     const Table<Record>& charges() const { return charges_; }
 
     const MethodRule& rule(const std::string& id) const;  // throws CatalogError
@@ -158,6 +159,7 @@ private:
     Table<CurrentSource> sources_;
     Table<MethodRule> method_;
     Table<Record> structures_;
+    Table<Record> soils_;
     Table<Record> charges_;
 };
 

@@ -1,0 +1,2245 @@
+{
+  "format": "evs-catalog/1",
+  "category": "soils",
+  "description": "Tab 3 «Подрывание грунтов и скальных пород»: RPR-69 chapter V (art. 153-197, original scan) and Практикум chapter 3. Calculation in TNT only.",
+  "items": [
+    {
+      "id": "soil_scope",
+      "kind": "rule",
+      "name": "Объём вкладки и ВВ",
+      "rule": "Chapter V of RPR-69 (art. 153-197) and chapter 3 of the Практикум. All formulas are for explosives of normal power; the program calculates in TNT only (decision 2026-12-10). Nuclear charges (art. 158, Table 25, fig. 96) are not in the program.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 78,
+          "locator": "левая половина, печатная стр. 156",
+          "article": "153",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 80,
+          "locator": "левая половина, печатная стр. 160",
+          "table": "23",
+          "kind": "table"
+        },
+        {"book": "prakt2023", "sheet": 61, "kind": "text"}
+      ],
+      "status": "checked",
+      "notes": [
+        "Footnotes giving other explosives (Table 23: ammonites ×1,2, ammonium nitrate and dynamites ×1,8; Table 26: −10 % / −15 %) are reference only."
+      ]
+    },
+    {
+      "id": "elongated_definition",
+      "kind": "rule",
+      "name": "Удлинённый заряд в грунте",
+      "rule": "In soils and rock a charge is elongated when its length is at least 30 times its smallest cross dimension. Elongated charges perpendicular or inclined to the free surface no longer than 30-40 cross dimensions are calculated as concentrated.",
+      "params": {
+        "min_ratio": {"v": 30, "unit": "1", "raw": "в 30 раз и более"},
+        "as_concentrated": {"min": 30, "max": 40, "unit": "1", "raw": "30÷40 поперечных размеров"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 78,
+          "locator": "правая половина, печатная стр. 157",
+          "article": "154",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 80,
+          "locator": "левая половина, печатная стр. 160",
+          "article": "157",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "soil_rounding_up",
+      "kind": "rule",
+      "name": "Округление расчётной массы",
+      "rule": "The computed mass is rounded UP to standard blocks (charges.json), as in tab 2. Shpur charges: 75 г drill blocks.",
+      "sources": [{"book": "prakt2023", "sheet": 77, "kind": "example"}],
+      "status": "checked",
+      "notes": [
+        "Same rule as konstruktsii.json rounding_up; the Практикум task 8 takes one drill block (0,075 кг) for 0,068 кг."
+      ]
+    },
+    {
+      "id": "k_soil",
+      "kind": "coef_table",
+      "name": "Удельный расход ВВ K (табл. 23, ВВ нормальной мощности)",
+      "columns": {"K": "K, кг/м³"},
+      "rows": [
+        {
+          "key": "fresh_fill",
+          "label": "Свеженасыпанная рыхлая земля",
+          "K": {"min": 0.37, "max": 0.47, "unit": "кг/м³", "raw": "0,37—0,47"}
+        },
+        {
+          "key": "topsoil",
+          "label": "Растительный грунт",
+          "K": {"min": 0.47, "max": 0.81, "unit": "кг/м³", "raw": "0,47—0,81"}
+        },
+        {
+          "key": "sandy_loam",
+          "label": "Супесок",
+          "K": {"min": 0.8, "max": 1.1, "unit": "кг/м³", "raw": "0,8—1,1"}
+        },
+        {
+          "key": "loam",
+          "label": "Суглинок",
+          "K": {"min": 0.97, "max": 1.19, "unit": "кг/м³", "raw": "0,97—1,19"}
+        },
+        {
+          "key": "sand_dense",
+          "label": "Песок плотный или влажный",
+          "K": {"min": 1.19, "max": 1.27, "unit": "кг/м³", "raw": "1,19—1,27"}
+        },
+        {
+          "key": "clay",
+          "label": "Глина",
+          "K": {"min": 1.17, "max": 1.28, "unit": "кг/м³", "raw": "1,17—1,28"}
+        },
+        {
+          "key": "sand_loose",
+          "label": "Сыпучий песок",
+          "K": {"min": 1.51, "max": 1.69, "unit": "кг/м³", "raw": "1,51—1,69"}
+        },
+        {
+          "key": "strong_clay_loess",
+          "label": "Крепкие глины, лёсс, мел, гипс, туфы трещиноватые, плотная тяжелая пемза, конгломерат и брекчии на известковом цементе",
+          "K": {"min": 1.28, "max": 1.5, "unit": "кг/м³", "raw": "1,28—1,5"}
+        },
+        {
+          "key": "sandstone_clay",
+          "label": "Песчаник на глинистом цементе, сланец глинистый, известняк, мергель, плотная карбоновая глина",
+          "K": {"min": 1.28, "max": 1.64, "unit": "кг/м³", "raw": "1,28—1,64"}
+        },
+        {
+          "key": "sandstone_lime",
+          "label": "Песчаник на известковом цементе, доломит, известняк, магнезит, крепкий мергель",
+          "K": {"min": 1.28, "max": 1.78, "unit": "кг/м³", "raw": "1,28—1,78"}
+        },
+        {
+          "key": "sandstone_strong",
+          "label": "Крепкие песчаники и известняки",
+          "K": {"min": 1.36, "max": 2.0, "unit": "кг/м³", "raw": "1,36—2"}
+        },
+        {
+          "key": "granite",
+          "label": "Гранит, гранодиорит",
+          "K": {"min": 1.78, "max": 2.28, "unit": "кг/м³", "raw": "1,78—2,28"}
+        },
+        {
+          "key": "quartzite",
+          "label": "Кварцит",
+          "K": {"min": 1.78, "max": 2.0, "unit": "кг/м³", "raw": "1,78—2"}
+        },
+        {
+          "key": "basalt",
+          "label": "Базальт, андезит",
+          "K": {"min": 1.78, "max": 2.28, "unit": "кг/м³", "raw": "1,78—2,28"}
+        },
+        {
+          "key": "porphyrite",
+          "label": "Порфирит",
+          "K": {"min": 2.0, "max": 2.15, "unit": "кг/м³", "raw": "2—2,15"}
+        },
+        {
+          "key": "concrete",
+          "label": "Бетон строительный",
+          "K": {"min": 2.0, "max": 2.6, "unit": "кг/м³", "raw": "2—2,6"}
+        },
+        {
+          "key": "rc",
+          "label": "Железобетон (выбивание бетона)",
+          "K": {"v": 6.8, "unit": "кг/м³", "raw": "6,8"}
+        }
+      ],
+      "rule": "K is chosen inside the printed range; the RPR-69 examples take the middle of the range (art. 157, 172).",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 80,
+          "locator": "левая половина, печатная стр. 160",
+          "table": "23",
+          "kind": "table",
+          "draft": "rpr69_t23_k_grunt"
+        },
+        {"book": "prakt2023", "sheet": 62, "table": "3.1", "kind": "table"},
+        {"book": "prakt2023", "sheet": 63, "table": "3.1", "kind": "table"}
+      ],
+      "status": "checked",
+      "notes": [
+        "Original scan and Практикум table 3.1 agree row by row.",
+        "Worked examples also use other values inside the range: суглинок 1,0 (art. 171, Практикум), 1,08 (art. 157), 1,15 (art. 159, 167), 1,1 (Практикум task 7)."
+      ]
+    },
+    {
+      "id": "f30_n",
+      "kind": "formula",
+      "name": "Показатель действия взрыва",
+      "formula": "n = r / h",
+      "units": {"r": "м (радиус воронки, половина ширины рва)", "h": "м (ЛНС)"},
+      "rule": "Throw charges n > 1; loosening charges n < 1; camouflets n = 0 and smaller charges. Economical values: concentrated n = 1,5-3,0 (best ≈ 2,0), elongated n = 2,0-3,5 (best ≈ 2,7).",
+      "params": {
+        "concentrated": {"min": 1.5, "max": 3.0, "unit": "1", "raw": "1,5—3"},
+        "concentrated_best": {"v": 2.0, "unit": "1", "raw": "≈ 2,0"},
+        "elongated": {"min": 2.0, "max": 3.5, "unit": "1", "raw": "2—3,5"},
+        "elongated_best": {"v": 2.7, "unit": "1", "raw": "≈ 2,7"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 79,
+          "locator": "левая половина, печатная стр. 158",
+          "article": "156",
+          "formula": "(30)",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 62, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "lns_definition",
+      "kind": "rule",
+      "name": "Линия наименьшего сопротивления",
+      "rule": "h is the distance from the charge centre to the nearest free surface; when the charge is placed from that surface, h is also the depth of the charge.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 78,
+          "locator": "правая половина, печатная стр. 157",
+          "article": "155",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 62, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f31_concentrated",
+      "kind": "formula",
+      "name": "Сосредоточенный заряд выброса",
+      "formula": "C = K * M * h^3;  if h > 25: C = C * 0.2 * sqrt(h)",
+      "units": {"C": "кг", "K": "кг/м³", "h": "м"},
+      "params": {
+        "deep_h": {"v": 25, "unit": "м", "raw": "h превышает 25 м"},
+        "deep_factor": {"v": 0.2, "unit": "1", "raw": "0,2·√h"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 79,
+          "locator": "левая половина, печатная стр. 158",
+          "article": "157",
+          "formula": "(31)",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 80,
+          "locator": "левая половина, печатная стр. 160",
+          "article": "157",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 61, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f32_elongated",
+      "kind": "formula",
+      "name": "Удлинённый заряд выброса (погонная масса)",
+      "formula": "Cy = C / l0 = K * My * h^2",
+      "units": {"Cy": "кг/м", "C": "кг", "l0": "м", "h": "м"},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 79,
+          "locator": "левая половина, печатная стр. 158",
+          "article": "157",
+          "formula": "(32)",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 64, "kind": "text"}
+      ],
+      "status": "checked",
+      "notes": [
+        "The Практикум writes Cy = Ky·My·h² with Ky = 0,92 K (Саламахин) or Ky ≈ K and its own My column; its My equals RPR My / 0,92, so both give the same charge. The program uses RPR-69 Table 24 with K."
+      ]
+    },
+    {
+      "id": "m_function",
+      "kind": "coef_table",
+      "name": "Функция показателя действия взрыва M и My (табл. 24)",
+      "columns": {"n": "n", "M": "M (сосредоточенные)", "My": "My (удлинённые)"},
+      "rows": [
+        {
+          "key": "n_0_00",
+          "n": {"v": 0.0, "unit": "1", "raw": "0,00"},
+          "M": {"v": 0.33, "unit": "1", "raw": "0,33"},
+          "My": {"v": 0.43, "unit": "1", "raw": "0,43"}
+        },
+        {
+          "key": "n_0_10",
+          "n": {"v": 0.1, "unit": "1", "raw": "0,10"},
+          "M": {"v": 0.33, "unit": "1", "raw": "0,33"},
+          "My": {"v": 0.43, "unit": "1", "raw": "0,43"}
+        },
+        {
+          "key": "n_0_15",
+          "n": {"v": 0.15, "unit": "1", "raw": "0,15"},
+          "M": {"v": 0.34, "unit": "1", "raw": "0,34"},
+          "My": {"v": 0.44, "unit": "1", "raw": "0,44"}
+        },
+        {
+          "key": "n_0_20",
+          "n": {"v": 0.2, "unit": "1", "raw": "0,20"},
+          "M": {"v": 0.35, "unit": "1", "raw": "0,35"},
+          "My": {"v": 0.45, "unit": "1", "raw": "0,45"}
+        },
+        {
+          "key": "n_0_25",
+          "n": {"v": 0.25, "unit": "1", "raw": "0,25"},
+          "M": {"v": 0.36, "unit": "1", "raw": "0,36"},
+          "My": {"v": 0.46, "unit": "1", "raw": "0,46"}
+        },
+        {
+          "key": "n_0_30",
+          "n": {"v": 0.3, "unit": "1", "raw": "0,30"},
+          "M": {"v": 0.37, "unit": "1", "raw": "0,37"},
+          "My": {"v": 0.47, "unit": "1", "raw": "0,47"}
+        },
+        {
+          "key": "n_0_35",
+          "n": {"v": 0.35, "unit": "1", "raw": "0,35"},
+          "M": {"v": 0.39, "unit": "1", "raw": "0,39"},
+          "My": {"v": 0.48, "unit": "1", "raw": "0,48"}
+        },
+        {
+          "key": "n_0_40",
+          "n": {"v": 0.4, "unit": "1", "raw": "0,40"},
+          "M": {"v": 0.41, "unit": "1", "raw": "0,41"},
+          "My": {"v": 0.5, "unit": "1", "raw": "0,50"}
+        },
+        {
+          "key": "n_0_45",
+          "n": {"v": 0.45, "unit": "1", "raw": "0,45"},
+          "M": {"v": 0.43, "unit": "1", "raw": "0,43"},
+          "My": {"v": 0.52, "unit": "1", "raw": "0,52"}
+        },
+        {
+          "key": "n_0_50",
+          "n": {"v": 0.5, "unit": "1", "raw": "0,50"},
+          "M": {"v": 0.46, "unit": "1", "raw": "0,46"},
+          "My": {"v": 0.54, "unit": "1", "raw": "0,54"}
+        },
+        {
+          "key": "n_0_55",
+          "n": {"v": 0.55, "unit": "1", "raw": "0,55"},
+          "M": {"v": 0.49, "unit": "1", "raw": "0,49"},
+          "My": {"v": 0.57, "unit": "1", "raw": "0,57"}
+        },
+        {
+          "key": "n_0_60",
+          "n": {"v": 0.6, "unit": "1", "raw": "0,60"},
+          "M": {"v": 0.53, "unit": "1", "raw": "0,53"},
+          "My": {"v": 0.6, "unit": "1", "raw": "0,60"}
+        },
+        {
+          "key": "n_0_65",
+          "n": {"v": 0.65, "unit": "1", "raw": "0,65"},
+          "M": {"v": 0.57, "unit": "1", "raw": "0,57"},
+          "My": {"v": 0.62, "unit": "1", "raw": "0,62"}
+        },
+        {
+          "key": "n_0_70",
+          "n": {"v": 0.7, "unit": "1", "raw": "0,70"},
+          "M": {"v": 0.61, "unit": "1", "raw": "0,61"},
+          "My": {"v": 0.66, "unit": "1", "raw": "0,66"}
+        },
+        {
+          "key": "n_0_75",
+          "n": {"v": 0.75, "unit": "1", "raw": "0,75"},
+          "M": {"v": 0.66, "unit": "1", "raw": "0,66"},
+          "My": {"v": 0.7, "unit": "1", "raw": "0,70"}
+        },
+        {
+          "key": "n_0_80",
+          "n": {"v": 0.8, "unit": "1", "raw": "0,80"},
+          "M": {"v": 0.72, "unit": "1", "raw": "0,72"},
+          "My": {"v": 0.73, "unit": "1", "raw": "0,73"}
+        },
+        {
+          "key": "n_0_85",
+          "n": {"v": 0.85, "unit": "1", "raw": "0,85"},
+          "M": {"v": 0.78, "unit": "1", "raw": "0,78"},
+          "My": {"v": 0.78, "unit": "1", "raw": "0,78"}
+        },
+        {
+          "key": "n_0_90",
+          "n": {"v": 0.9, "unit": "1", "raw": "0,90"},
+          "M": {"v": 0.84, "unit": "1", "raw": "0,84"},
+          "My": {"v": 0.82, "unit": "1", "raw": "0,82"}
+        },
+        {
+          "key": "n_0_95",
+          "n": {"v": 0.95, "unit": "1", "raw": "0,95"},
+          "M": {"v": 0.92, "unit": "1", "raw": "0,92"},
+          "My": {"v": 0.87, "unit": "1", "raw": "0,87"}
+        },
+        {
+          "key": "n_1_00",
+          "n": {"v": 1.0, "unit": "1", "raw": "1,00"},
+          "M": {"v": 1.0, "unit": "1", "raw": "1,00"},
+          "My": {"v": 0.92, "unit": "1", "raw": "0,92"}
+        },
+        {
+          "key": "n_1_05",
+          "n": {"v": 1.05, "unit": "1", "raw": "1,05"},
+          "M": {"v": 1.09, "unit": "1", "raw": "1,09"},
+          "My": {"v": 0.97, "unit": "1", "raw": "0,97"}
+        },
+        {
+          "key": "n_1_10",
+          "n": {"v": 1.1, "unit": "1", "raw": "1,10"},
+          "M": {"v": 1.19, "unit": "1", "raw": "1,19"},
+          "My": {"v": 1.03, "unit": "1", "raw": "1,03"}
+        },
+        {
+          "key": "n_1_15",
+          "n": {"v": 1.15, "unit": "1", "raw": "1,15"},
+          "M": {"v": 1.29, "unit": "1", "raw": "1,29"},
+          "My": {"v": 1.08, "unit": "1", "raw": "1,08"}
+        },
+        {
+          "key": "n_1_20",
+          "n": {"v": 1.2, "unit": "1", "raw": "1,20"},
+          "M": {"v": 1.41, "unit": "1", "raw": "1,41"},
+          "My": {"v": 1.15, "unit": "1", "raw": "1,15"}
+        },
+        {
+          "key": "n_1_25",
+          "n": {"v": 1.25, "unit": "1", "raw": "1,25"},
+          "M": {"v": 1.54, "unit": "1", "raw": "1,54"},
+          "My": {"v": 1.21, "unit": "1", "raw": "1,21"}
+        },
+        {
+          "key": "n_1_30",
+          "n": {"v": 1.3, "unit": "1", "raw": "1,30"},
+          "M": {"v": 1.67, "unit": "1", "raw": "1,67"},
+          "My": {"v": 1.29, "unit": "1", "raw": "1,29"}
+        },
+        {
+          "key": "n_1_35",
+          "n": {"v": 1.35, "unit": "1", "raw": "1,35"},
+          "M": {"v": 1.82, "unit": "1", "raw": "1,82"},
+          "My": {"v": 1.35, "unit": "1", "raw": "1,35"}
+        },
+        {
+          "key": "n_1_40",
+          "n": {"v": 1.4, "unit": "1", "raw": "1,40"},
+          "M": {"v": 1.98, "unit": "1", "raw": "1,98"},
+          "My": {"v": 1.43, "unit": "1", "raw": "1,43"}
+        },
+        {
+          "key": "n_1_45",
+          "n": {"v": 1.45, "unit": "1", "raw": "1,45"},
+          "M": {"v": 2.16, "unit": "1", "raw": "2,16"},
+          "My": {"v": 1.51, "unit": "1", "raw": "1,51"}
+        },
+        {
+          "key": "n_1_50",
+          "n": {"v": 1.5, "unit": "1", "raw": "1,50"},
+          "M": {"v": 2.35, "unit": "1", "raw": "2,35"},
+          "My": {"v": 1.59, "unit": "1", "raw": "1,59"}
+        },
+        {
+          "key": "n_1_55",
+          "n": {"v": 1.55, "unit": "1", "raw": "1,55"},
+          "M": {"v": 2.55, "unit": "1", "raw": "2,55"},
+          "My": {"v": 1.67, "unit": "1", "raw": "1,67"}
+        },
+        {
+          "key": "n_1_60",
+          "n": {"v": 1.6, "unit": "1", "raw": "1,60"},
+          "M": {"v": 2.77, "unit": "1", "raw": "2,77"},
+          "My": {"v": 1.76, "unit": "1", "raw": "1,76"}
+        },
+        {
+          "key": "n_1_65",
+          "n": {"v": 1.65, "unit": "1", "raw": "1,65"},
+          "M": {"v": 3.0, "unit": "1", "raw": "3,00"},
+          "My": {"v": 1.85, "unit": "1", "raw": "1,85"}
+        },
+        {
+          "key": "n_1_70",
+          "n": {"v": 1.7, "unit": "1", "raw": "1,70"},
+          "M": {"v": 3.25, "unit": "1", "raw": "3,25"},
+          "My": {"v": 1.95, "unit": "1", "raw": "1,95"}
+        },
+        {
+          "key": "n_1_75",
+          "n": {"v": 1.75, "unit": "1", "raw": "1,75"},
+          "M": {"v": 3.52, "unit": "1", "raw": "3,52"},
+          "My": {"v": 2.04, "unit": "1", "raw": "2,04"}
+        },
+        {
+          "key": "n_1_80",
+          "n": {"v": 1.8, "unit": "1", "raw": "1,80"},
+          "M": {"v": 3.81, "unit": "1", "raw": "3,81"},
+          "My": {"v": 2.14, "unit": "1", "raw": "2,14"}
+        },
+        {
+          "key": "n_1_85",
+          "n": {"v": 1.85, "unit": "1", "raw": "1,85"},
+          "M": {"v": 4.12, "unit": "1", "raw": "4,12"},
+          "My": {"v": 2.25, "unit": "1", "raw": "2,25"}
+        },
+        {
+          "key": "n_1_90",
+          "n": {"v": 1.9, "unit": "1", "raw": "1,90"},
+          "M": {"v": 4.45, "unit": "1", "raw": "4,45"},
+          "My": {"v": 2.35, "unit": "1", "raw": "2,35"}
+        },
+        {
+          "key": "n_1_95",
+          "n": {"v": 1.95, "unit": "1", "raw": "1,95"},
+          "M": {"v": 4.8, "unit": "1", "raw": "4,80"},
+          "My": {"v": 2.48, "unit": "1", "raw": "2,48"}
+        },
+        {
+          "key": "n_2_00",
+          "n": {"v": 2.0, "unit": "1", "raw": "2,00"},
+          "M": {"v": 5.17, "unit": "1", "raw": "5,17"},
+          "My": {"v": 2.59, "unit": "1", "raw": "2,59"}
+        },
+        {
+          "key": "n_2_05",
+          "n": {"v": 2.05, "unit": "1", "raw": "2,05"},
+          "M": {"v": 5.59, "unit": "1", "raw": "5,59"},
+          "My": {"v": 2.7, "unit": "1", "raw": "2,70"}
+        },
+        {
+          "key": "n_2_10",
+          "n": {"v": 2.1, "unit": "1", "raw": "2,10"},
+          "M": {"v": 5.99, "unit": "1", "raw": "5,99"},
+          "My": {"v": 2.82, "unit": "1", "raw": "2,82"}
+        },
+        {
+          "key": "n_2_15",
+          "n": {"v": 2.15, "unit": "1", "raw": "2,15"},
+          "M": {"v": 6.41, "unit": "1", "raw": "6,41"},
+          "My": {"v": 2.95, "unit": "1", "raw": "2,95"}
+        },
+        {
+          "key": "n_2_20",
+          "n": {"v": 2.2, "unit": "1", "raw": "2,20"},
+          "M": {"v": 6.91, "unit": "1", "raw": "6,91"},
+          "My": {"v": 3.08, "unit": "1", "raw": "3,08"}
+        },
+        {
+          "key": "n_2_25",
+          "n": {"v": 2.25, "unit": "1", "raw": "2,25"},
+          "M": {"v": 7.42, "unit": "1", "raw": "7,42"},
+          "My": {"v": 3.21, "unit": "1", "raw": "3,21"}
+        },
+        {
+          "key": "n_2_30",
+          "n": {"v": 2.3, "unit": "1", "raw": "2,30"},
+          "M": {"v": 7.95, "unit": "1", "raw": "7,95"},
+          "My": {"v": 3.35, "unit": "1", "raw": "3,35"}
+        },
+        {
+          "key": "n_2_35",
+          "n": {"v": 2.35, "unit": "1", "raw": "2,35"},
+          "M": {"v": 8.51, "unit": "1", "raw": "8,51"},
+          "My": {"v": 3.48, "unit": "1", "raw": "3,48"}
+        },
+        {
+          "key": "n_2_40",
+          "n": {"v": 2.4, "unit": "1", "raw": "2,40"},
+          "M": {"v": 9.11, "unit": "1", "raw": "9,11"},
+          "My": {"v": 3.63, "unit": "1", "raw": "3,63"}
+        },
+        {
+          "key": "n_2_45",
+          "n": {"v": 2.45, "unit": "1", "raw": "2,45"},
+          "M": {"v": 9.74, "unit": "1", "raw": "9,74"},
+          "My": {"v": 3.78, "unit": "1", "raw": "3,78"}
+        },
+        {
+          "key": "n_2_50",
+          "n": {"v": 2.5, "unit": "1", "raw": "2,50"},
+          "M": {"v": 10.4, "unit": "1", "raw": "10,4"},
+          "My": {"v": 3.94, "unit": "1", "raw": "3,94"}
+        },
+        {
+          "key": "n_2_55",
+          "n": {"v": 2.55, "unit": "1", "raw": "2,55"},
+          "M": {"v": 11.1, "unit": "1", "raw": "11,1"},
+          "My": {"v": 4.08, "unit": "1", "raw": "4,08"}
+        },
+        {
+          "key": "n_2_60",
+          "n": {"v": 2.6, "unit": "1", "raw": "2,60"},
+          "M": {"v": 11.8, "unit": "1", "raw": "11,8"},
+          "My": {"v": 4.25, "unit": "1", "raw": "4,25"}
+        },
+        {
+          "key": "n_2_65",
+          "n": {"v": 2.65, "unit": "1", "raw": "2,65"},
+          "M": {"v": 12.6, "unit": "1", "raw": "12,6"},
+          "My": {"v": 4.4, "unit": "1", "raw": "4,40"}
+        },
+        {
+          "key": "n_2_70",
+          "n": {"v": 2.7, "unit": "1", "raw": "2,70"},
+          "M": {"v": 13.4, "unit": "1", "raw": "13,4"},
+          "My": {"v": 4.57, "unit": "1", "raw": "4,57"}
+        },
+        {
+          "key": "n_2_75",
+          "n": {"v": 2.75, "unit": "1", "raw": "2,75"},
+          "M": {"v": 14.3, "unit": "1", "raw": "14,3"},
+          "My": {"v": 4.76, "unit": "1", "raw": "4,76"}
+        },
+        {
+          "key": "n_2_80",
+          "n": {"v": 2.8, "unit": "1", "raw": "2,80"},
+          "M": {"v": 15.2, "unit": "1", "raw": "15,2"},
+          "My": {"v": 4.92, "unit": "1", "raw": "4,92"}
+        },
+        {
+          "key": "n_2_85",
+          "n": {"v": 2.85, "unit": "1", "raw": "2,85"},
+          "M": {"v": 16.1, "unit": "1", "raw": "16,1"},
+          "My": {"v": 5.09, "unit": "1", "raw": "5,09"}
+        },
+        {
+          "key": "n_2_90",
+          "n": {"v": 2.9, "unit": "1", "raw": "2,90"},
+          "M": {"v": 17.1, "unit": "1", "raw": "17,1"},
+          "My": {"v": 5.28, "unit": "1", "raw": "5,28"}
+        },
+        {
+          "key": "n_2_95",
+          "n": {"v": 2.95, "unit": "1", "raw": "2,95"},
+          "M": {"v": 18.1, "unit": "1", "raw": "18,1"},
+          "My": {"v": 5.46, "unit": "1", "raw": "5,46"}
+        },
+        {
+          "key": "n_3_00",
+          "n": {"v": 3.0, "unit": "1", "raw": "3,00"},
+          "M": {"v": 19.2, "unit": "1", "raw": "19,2"},
+          "My": {"v": 5.65, "unit": "1", "raw": "5,65"}
+        },
+        {
+          "key": "n_3_1",
+          "n": {"v": 3.1, "unit": "1", "raw": "3,1"},
+          "M": {"v": 21.5, "unit": "1", "raw": "21,5"},
+          "My": {"v": 6.04, "unit": "1", "raw": "6,04"}
+        },
+        {
+          "key": "n_3_2",
+          "n": {"v": 3.2, "unit": "1", "raw": "3,2"},
+          "M": {"v": 24.1, "unit": "1", "raw": "24,1"},
+          "My": {"v": 6.45, "unit": "1", "raw": "6,45"}
+        },
+        {
+          "key": "n_3_3",
+          "n": {"v": 3.3, "unit": "1", "raw": "3,3"},
+          "M": {"v": 26.8, "unit": "1", "raw": "26,8"},
+          "My": {"v": 6.87, "unit": "1", "raw": "6,87"}
+        },
+        {
+          "key": "n_3_4",
+          "n": {"v": 3.4, "unit": "1", "raw": "3,4"},
+          "M": {"v": 29.8, "unit": "1", "raw": "29,8"},
+          "My": {"v": 7.32, "unit": "1", "raw": "7,32"}
+        },
+        {
+          "key": "n_3_5",
+          "n": {"v": 3.5, "unit": "1", "raw": "3,5"},
+          "M": {"v": 33.0, "unit": "1", "raw": "33,0"},
+          "My": {"v": 7.77, "unit": "1", "raw": "7,77"}
+        },
+        {
+          "key": "n_3_6",
+          "n": {"v": 3.6, "unit": "1", "raw": "3,6"},
+          "M": {"v": 36.5, "unit": "1", "raw": "36,5"},
+          "My": {"v": 8.25, "unit": "1", "raw": "8,25"}
+        },
+        {
+          "key": "n_3_7",
+          "n": {"v": 3.7, "unit": "1", "raw": "3,7"},
+          "M": {"v": 40.3, "unit": "1", "raw": "40,3"},
+          "My": {"v": 8.72, "unit": "1", "raw": "8,72"}
+        },
+        {
+          "key": "n_3_8",
+          "n": {"v": 3.8, "unit": "1", "raw": "3,8"},
+          "M": {"v": 44.4, "unit": "1", "raw": "44,4"},
+          "My": {"v": 9.2, "unit": "1", "raw": "9,20"}
+        },
+        {
+          "key": "n_3_9",
+          "n": {"v": 3.9, "unit": "1", "raw": "3,9"},
+          "M": {"v": 48.8, "unit": "1", "raw": "48,8"},
+          "My": {"v": 9.75, "unit": "1", "raw": "9,75"}
+        },
+        {
+          "key": "n_4_0",
+          "n": {"v": 4.0, "unit": "1", "raw": "4,0"},
+          "M": {"v": 53.5, "unit": "1", "raw": "53,5"},
+          "My": {"v": 10.3, "unit": "1", "raw": "10,30"}
+        },
+        {
+          "key": "n_4_1",
+          "n": {"v": 4.1, "unit": "1", "raw": "4,1"},
+          "M": {"v": 58.6, "unit": "1", "raw": "56,6 (опечатка, исправлено на 58,6)"},
+          "My": {"v": 10.85, "unit": "1", "raw": "10,85"},
+          "note": "Printed 56,6 breaks the smooth growth (53,5 → 56,6 → 64,0). Formula (5.5) of the 2019 textbook, from which Table 24 was computed, gives 58,61; the neighbours of Практикум table 3.2 agree. Misprint 5 for 8.",
+          "corrections": [
+            {
+              "field": "M",
+              "printed": "56,6",
+              "used": 58.6,
+              "why": "misprint; vzd2019 sheet 291 formula (5.5) gives 58,61"
+            }
+          ]
+        },
+        {
+          "key": "n_4_2",
+          "n": {"v": 4.2, "unit": "1", "raw": "4,2"},
+          "M": {"v": 64.0, "unit": "1", "raw": "64,0"},
+          "My": {"v": 11.42, "unit": "1", "raw": "11,42"}
+        },
+        {
+          "key": "n_4_3",
+          "n": {"v": 4.3, "unit": "1", "raw": "4,3"},
+          "M": {"v": 69.8, "unit": "1", "raw": "69,8"},
+          "My": {"v": 12.0, "unit": "1", "raw": "12,00"}
+        },
+        {
+          "key": "n_4_4",
+          "n": {"v": 4.4, "unit": "1", "raw": "4,4"},
+          "M": {"v": 76.0, "unit": "1", "raw": "76,0"},
+          "My": {"v": 12.6, "unit": "1", "raw": "12,6"}
+        },
+        {
+          "key": "n_4_5",
+          "n": {"v": 4.5, "unit": "1", "raw": "4,5"},
+          "M": {"v": 82.6, "unit": "1", "raw": "82,6"},
+          "My": {"v": 13.24, "unit": "1", "raw": "13,24"}
+        },
+        {
+          "key": "n_4_6",
+          "n": {"v": 4.6, "unit": "1", "raw": "4,6"},
+          "M": {"v": 89.6, "unit": "1", "raw": "89,6"},
+          "My": {"v": 13.9, "unit": "1", "raw": "13,9"}
+        },
+        {
+          "key": "n_4_7",
+          "n": {"v": 4.7, "unit": "1", "raw": "4,7"},
+          "M": {"v": 97.1, "unit": "1", "raw": "97,1"},
+          "My": {"v": 14.55, "unit": "1", "raw": "14,55"}
+        },
+        {
+          "key": "n_4_8",
+          "n": {"v": 4.8, "unit": "1", "raw": "4,8"},
+          "M": {"v": 105.0, "unit": "1", "raw": "105"},
+          "My": {"v": 15.18, "unit": "1", "raw": "15,18"}
+        },
+        {
+          "key": "n_4_9",
+          "n": {"v": 4.9, "unit": "1", "raw": "4,9"},
+          "M": {"v": 113.0, "unit": "1", "raw": "113"},
+          "My": {"v": 15.95, "unit": "1", "raw": "15,95"}
+        },
+        {
+          "key": "n_5_00",
+          "n": {"v": 5.0, "unit": "1", "raw": "5,00"},
+          "M": {"v": 122.0, "unit": "1", "raw": "122"},
+          "My": {"v": 16.65, "unit": "1", "raw": "16,65"}
+        },
+        {
+          "key": "n_5_5",
+          "n": {"v": 5.5, "unit": "1", "raw": "5,5"},
+          "M": {"v": 175.0, "unit": "1", "raw": "175"},
+          "My": {"v": 20.4, "unit": "1", "raw": "20,4"}
+        },
+        {
+          "key": "n_6_0",
+          "n": {"v": 6.0, "unit": "1", "raw": "6,0"},
+          "M": {"v": 243.0, "unit": "1", "raw": "243"},
+          "My": {"v": 24.8, "unit": "1", "raw": "24,8"}
+        },
+        {
+          "key": "n_6_5",
+          "n": {"v": 6.5, "unit": "1", "raw": "6,5"},
+          "M": {"v": 330.0, "unit": "1", "raw": "330"},
+          "My": {"v": 29.6, "unit": "1", "raw": "29,6"}
+        },
+        {
+          "key": "n_7_0",
+          "n": {"v": 7.0, "unit": "1", "raw": "7,0"},
+          "M": {"v": 438.0, "unit": "1", "raw": "438"},
+          "My": {"v": 34.8, "unit": "1", "raw": "34,8"}
+        },
+        {
+          "key": "n_7_5",
+          "n": {"v": 7.5, "unit": "1", "raw": "7,5"},
+          "M": {"v": 571.0, "unit": "1", "raw": "571"},
+          "My": {"v": 40.5, "unit": "1", "raw": "40,5"}
+        },
+        {
+          "key": "n_8_0",
+          "n": {"v": 8.0, "unit": "1", "raw": "8,0"},
+          "M": {"v": 732.0, "unit": "1", "raw": "732"},
+          "My": {"v": 46.7, "unit": "1", "raw": "46,7"}
+        },
+        {
+          "key": "n_8_5",
+          "n": {"v": 8.5, "unit": "1", "raw": "8,5"},
+          "M": {"v": 924.0, "unit": "1", "raw": "924"},
+          "My": {"v": 53.5, "unit": "1", "raw": "53,5"}
+        },
+        {
+          "key": "n_9_0",
+          "n": {"v": 9.0, "unit": "1", "raw": "9,0"},
+          "M": {"v": 1151.0, "unit": "1", "raw": "1151"},
+          "My": {"v": 60.64, "unit": "1", "raw": "60,64"}
+        },
+        {
+          "key": "n_9_5",
+          "n": {"v": 9.5, "unit": "1", "raw": "9,5"},
+          "M": {"v": 1418.0, "unit": "1", "raw": "1418"},
+          "My": {"v": 68.6, "unit": "1", "raw": "68,60"}
+        },
+        {
+          "key": "n_10_0",
+          "n": {"v": 10.0, "unit": "1", "raw": "10,0"},
+          "M": {"v": 1727.0, "unit": "1", "raw": "1727"},
+          "My": {"v": 76.69, "unit": "1", "raw": "76,69"}
+        },
+        {
+          "key": "n_11_0",
+          "n": {"v": 11.0, "unit": "1", "raw": "11,0"},
+          "M": {"v": 2494.0, "unit": "1", "raw": "2494"},
+          "My": {"v": 94.85, "unit": "1", "raw": "94,85"}
+        },
+        {
+          "key": "n_12_0",
+          "n": {"v": 12.0, "unit": "1", "raw": "12,0"},
+          "M": {"v": 3483.0, "unit": "1", "raw": "3483"},
+          "My": {"v": 115.2, "unit": "1", "raw": "115,2"}
+        },
+        {
+          "key": "n_13_0",
+          "n": {"v": 13.0, "unit": "1", "raw": "13,0"},
+          "M": {"v": 4747.0, "unit": "1", "raw": "4747"},
+          "My": {"v": 137.7, "unit": "1", "raw": "137,7"}
+        },
+        {
+          "key": "n_14_0",
+          "n": {"v": 14.0, "unit": "1", "raw": "14,0"},
+          "M": {"v": 6315.0, "unit": "1", "raw": "6315"},
+          "My": {"v": 162.6, "unit": "1", "raw": "162,6"}
+        },
+        {
+          "key": "n_15_0",
+          "n": {"v": 15.0, "unit": "1", "raw": "15,0"},
+          "M": {"v": 8233.0, "unit": "1", "raw": "8233"},
+          "My": {"v": 189.8, "unit": "1", "raw": "189,8"}
+        },
+        {
+          "key": "n_16_0",
+          "n": {"v": 16.0, "unit": "1", "raw": "16,0"},
+          "M": {"v": 10548.0, "unit": "1", "raw": "10548"},
+          "My": {"v": 219.1, "unit": "1", "raw": "219,1"}
+        },
+        {
+          "key": "n_17_0",
+          "n": {"v": 17.0, "unit": "1", "raw": "17,0"},
+          "M": {"v": 13309.0, "unit": "1", "raw": "13309"},
+          "My": {"v": 251.0, "unit": "1", "raw": "251,0"}
+        },
+        {
+          "key": "n_18_0",
+          "n": {"v": 18.0, "unit": "1", "raw": "18,0"},
+          "M": {"v": 16566.0, "unit": "1", "raw": "16566"},
+          "My": {"v": 285.3, "unit": "1", "raw": "285,3"}
+        },
+        {
+          "key": "n_19_0",
+          "n": {"v": 19.0, "unit": "1", "raw": "19,0"},
+          "M": {"v": 20372.0, "unit": "1", "raw": "20372"},
+          "My": {"v": 322.0, "unit": "1", "raw": "322,0"}
+        },
+        {
+          "key": "n_20_0",
+          "n": {"v": 20.0, "unit": "1", "raw": "20,0"},
+          "M": {"v": 24780.0, "unit": "1", "raw": "24780"},
+          "My": {"v": 361.2, "unit": "1", "raw": "361,2"}
+        }
+      ],
+      "rule": "Between rows M and My are interpolated linearly in n; the inverse (n from M) the same way.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 80,
+          "locator": "правая половина, печатная стр. 161",
+          "table": "24",
+          "kind": "table",
+          "draft": "rpr69_t24_m_my"
+        },
+        {"book": "prakt2023", "sheet": 63, "table": "3.2", "kind": "table"},
+        {"book": "prakt2023", "sheet": 64, "table": "3.2", "kind": "table"},
+        {"book": "vzd2019", "sheet": 294, "table": "5.2", "kind": "table"}
+      ],
+      "status": "checked",
+      "notes": [
+        "M agrees with Практикум table 3.2 (three digits) at every common n; Практикум My = RPR My / 0,92 (Ky = 0,92 K).",
+        "Printed sideways on the scan."
+      ]
+    },
+    {
+      "id": "m_formula",
+      "kind": "formula",
+      "name": "Формула функции M, по которой считалась табл. 24",
+      "formula": "M = 2 * (3*n^2 + 4)^2 / (n + 97)",
+      "units": {"M": "1", "n": "1"},
+      "rule": "The 2019 textbook states that the M values of RPR-69 Table 24 were computed by this formula. It reproduces every printed M to its digits (and gives 58,61 at n = 4,1, where the table has the misprint 56,6).",
+      "sources": [{"book": "vzd2019", "sheet": 291, "formula": "(5.5)", "kind": "text"}],
+      "status": "checked",
+      "notes": [
+        "The textbook's My formula (5.12) gives the Практикум column (with Ky = 0,92 K), not the RPR My column."
+      ]
+    },
+    {
+      "id": "f33_layers",
+      "kind": "formula",
+      "name": "Расчётный удельный расход в слоистом грунте",
+      "formula": "Kras = (K1*z1*z1/2 + K2*z2*(z1 + z2/2) + K3*z3*(z1 + z2 + z3/2) + ...) / (h * h/2)",
+      "units": {"K": "кг/м³", "z": "м", "h": "м"},
+      "rule": "Layers are numbered from the bottom up (from the charge); all thicknesses except the first are measured; z1 = h − (z2 + z3 + ...) (34).",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 82,
+          "locator": "левая половина, печатная стр. 164",
+          "article": "159",
+          "formula": "(33)",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 82,
+          "locator": "правая половина, печатная стр. 165",
+          "article": "159",
+          "formula": "(34)",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 74, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "frozen_soil",
+      "kind": "rule",
+      "name": "Мёрзлые грунты",
+      "rule": "Frozen cohesive soils (clay, loam, sandy loam etc.): K from Table 23 ×1,5. If the frozen layer is thinner than the charge depth, Kras by (33) as for two layers. Rock and dry non-cohesive soils (gravel, grit, crushed stone, sand) keep K from Table 23.",
+      "params": {"factor": {"v": 1.5, "unit": "1", "raw": "увеличивается в полтора раза (×1,5)"}},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 82,
+          "locator": "правая половина, печатная стр. 165",
+          "article": "160",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 83,
+          "locator": "левая половина, печатная стр. 166",
+          "article": "160",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 73, "kind": "text"},
+        {"book": "prakt2023", "sheet": 74, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "crater_from_charge",
+      "kind": "rule",
+      "name": "Радиус воронки по известному заряду",
+      "rule": "M = C / (K·h³) (or My = Cy / (K·h²)); n from Table 24; r = n·h. Ditch length on top L = l0 + B/2 with B = 2r (35).",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 83,
+          "locator": "левая половина, печатная стр. 166",
+          "article": "161",
+          "formula": "(35)",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 67, "kind": "example"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f36_visible_depth",
+      "kind": "formula",
+      "name": "Видимая глубина воронки",
+      "formula": "p = a * n * h = a * r",
+      "units": {"p": "м", "r": "м", "h": "м"},
+      "rule": "In rock and concrete with n ≥ 2 the visible depth equals h. External charges on concrete: a = 0,15-0,20.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 83,
+          "locator": "правая половина, печатная стр. 167",
+          "article": "162",
+          "formula": "(36)",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 84,
+          "locator": "левая половина, печатная стр. 168",
+          "article": "163",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 62, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "a_soil",
+      "kind": "coef_table",
+      "name": "Коэффициент a видимой глубины (ст. 162)",
+      "columns": {"a": "a"},
+      "rows": [
+        {
+          "key": "sand_dry",
+          "label": "Сухой песок",
+          "a": {"min": 0.4, "max": 0.45, "unit": "1", "raw": "0,40—0,45"}
+        },
+        {
+          "key": "sand_wet_loam",
+          "label": "Влажный песок, супесок и суглинок",
+          "a": {"min": 0.45, "max": 0.55, "unit": "1", "raw": "0,45—0,55"}
+        },
+        {"key": "clay", "label": "Глина", "a": {"min": 0.5, "max": 0.6, "unit": "1", "raw": "0,50—0,60"}},
+        {
+          "key": "rock_concrete",
+          "label": "Скальные породы и бетон",
+          "a": {"min": 0.6, "max": 0.7, "unit": "1", "raw": "0,6—0,7"}
+        },
+        {
+          "key": "concrete_external",
+          "label": "Бетон, наружный заряд (ст. 163)",
+          "a": {"min": 0.15, "max": 0.2, "unit": "1", "raw": "0,15—0,20"}
+        }
+      ],
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 83,
+          "locator": "правая половина, печатная стр. 167",
+          "article": "162",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 84,
+          "locator": "левая половина, печатная стр. 168",
+          "article": "163",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 62, "kind": "text"}
+      ],
+      "status": "checked",
+      "notes": ["The retyped edition prints 0,6—6,7 for rock; the original scan has 0,6—0,7."]
+    },
+    {
+      "id": "f37_bank_height",
+      "kind": "formula",
+      "name": "Наибольшая высота вала",
+      "formula": "t = 0.15 * r",
+      "units": {"t": "м", "r": "м"},
+      "params": {"k": {"v": 0.15, "unit": "1", "raw": "0,15"}},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 83,
+          "locator": "правая половина, печатная стр. 167",
+          "article": "162",
+          "formula": "(37)",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 63, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f38_bank_radius",
+      "kind": "formula",
+      "name": "Радиус внешней границы вала",
+      "formula": "l = k * r, k = 5...7",
+      "units": {"l": "м", "r": "м"},
+      "params": {"k": {"min": 5, "max": 7, "unit": "1", "raw": "5÷7"}},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 83,
+          "locator": "правая половина, печатная стр. 167",
+          "article": "162",
+          "formula": "(38)",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 63, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f39_throw",
+      "kind": "formula",
+      "name": "Наибольшая дальность разлёта отдельных кусков",
+      "formula": "L = 140 * n * sqrt(h)",
+      "units": {"L": "м", "h": "м"},
+      "rule": "With stones in the soil the distance may grow 1,5 times; with strong wind large pieces fly 25-50 % farther downwind.",
+      "params": {
+        "stones": {"v": 1.5, "unit": "1", "raw": "в полтора раза (×1,5)"},
+        "wind": {"min": 1.25, "max": 1.5, "unit": "1", "raw": "на 25—50 % (×1,25—1,5)"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 83,
+          "locator": "правая половина, печатная стр. 167",
+          "article": "162",
+          "formula": "(39)",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 64, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f40_external",
+      "kind": "formula",
+      "name": "Наружный сосредоточенный заряд (воронка)",
+      "formula": "C = 18 * K * r^3",
+      "units": {"C": "кг", "r": "м"},
+      "rule": "Crater shaped as a paraboloid. Also for soils with artificial coverings: K by the covering material (Table 19).",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 84,
+          "locator": "левая половина, печатная стр. 168",
+          "article": "163",
+          "formula": "(40)",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 65, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f41_external_elongated",
+      "kind": "formula",
+      "name": "Наружный удлинённый заряд (ров треугольного профиля)",
+      "formula": "Cy = 7 * K * r^2",
+      "units": {"Cy": "кг/м", "r": "м (половина ширины рва)"},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 84,
+          "locator": "левая половина, печатная стр. 168",
+          "article": "163",
+          "formula": "(41)",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 65, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "camouflet",
+      "kind": "rule",
+      "name": "Камуфлет и критическая глубина",
+      "rule": "The critical depth is the smallest depth at which no crater forms (n = 0); a charge there is the limit loosening charge (largest camouflet), calculated by (31)/(32) with n = 0 (M = 0,33, My = 0,43). Deeper charges are camouflets. Zones: displacement, destruction, dangerous shaking (spheres for concentrated, ellipsoids for elongated charges).",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 84,
+          "locator": "левая половина, печатная стр. 168",
+          "article": "164",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 84,
+          "locator": "правая половина, печатная стр. 169",
+          "article": "164",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 68, "kind": "example"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f42_displacement",
+      "kind": "formula",
+      "name": "Радиус зоны вытеснения",
+      "formula": "R_vyt = m * r0",
+      "units": {"R_vyt": "м", "r0": "м"},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 84,
+          "locator": "правая половина, печатная стр. 169",
+          "article": "165",
+          "formula": "(42)",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f43_charge_radius",
+      "kind": "formula",
+      "name": "Радиус сосредоточенного заряда",
+      "formula": "r0 = cbrt(C) / 18.7",
+      "units": {"r0": "м", "C": "кг"},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 84,
+          "locator": "правая половина, печатная стр. 169",
+          "article": "165",
+          "formula": "(43)",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f44_charge_radius_elongated",
+      "kind": "formula",
+      "name": "Радиус удлинённого заряда",
+      "formula": "r0 = sqrt(Cy) / 70",
+      "units": {"r0": "м", "Cy": "кг/м"},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 85,
+          "locator": "левая половина, печатная стр. 170",
+          "article": "165",
+          "formula": "(44)",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "m_camouflet",
+      "kind": "coef_table",
+      "name": "Коэффициент m (табл. 26, ВВ нормальной мощности)",
+      "columns": {"concentrated": "для сосредоточенных зарядов", "elongated": "для удлинённых зарядов"},
+      "rows": [
+        {
+          "key": "clay_plastic",
+          "label": "Глина пластичная",
+          "concentrated": {"min": 11.2, "max": 12.9, "unit": "1", "raw": "11,2—12,9"},
+          "elongated": {"min": 37.5, "max": 46.0, "unit": "1", "raw": "37,5—46"}
+        },
+        {
+          "key": "clay_common",
+          "label": "Глина обычная",
+          "concentrated": {"min": 6.4, "max": 9.8, "unit": "1", "raw": "6,4—9,8"},
+          "elongated": {"min": 16.3, "max": 30.8, "unit": "1", "raw": "16,3—30,8"}
+        },
+        {
+          "key": "marl_soft",
+          "label": "Мергель мягкий",
+          "concentrated": {"min": 5.4, "max": 7.6, "unit": "1", "raw": "5,4—7,6"},
+          "elongated": {"min": 12.5, "max": 20.6, "unit": "1", "raw": "12,5—20,6"}
+        },
+        {
+          "key": "clay_heavy",
+          "label": "Глина ломовая темно-синяя; песчаная глина; суглинок тяжелый",
+          "concentrated": {"min": 4.8, "max": 6.6, "unit": "1", "raw": "4,8—6,6"},
+          "elongated": {"min": 10.4, "max": 17.1, "unit": "1", "raw": "10,4—17,1"}
+        },
+        {
+          "key": "chalk_soft",
+          "label": "Мел мягкий; ракушечник",
+          "concentrated": {"min": 3.8, "max": 4.6, "unit": "1", "raw": "3,8—4,6"},
+          "elongated": {"min": 7.4, "max": 10.0, "unit": "1", "raw": "7,4—10"}
+        },
+        {
+          "key": "marl_medium",
+          "label": "Мергель средней крепости; доломит мергелистый; известняк мягкий, сильно трещиноватый",
+          "concentrated": {"min": 1.8, "max": 3.2, "unit": "1", "raw": "1,8—3,2"},
+          "elongated": {"min": 2.4, "max": 5.6, "unit": "1", "raw": "2,4—5,6"}
+        },
+        {
+          "key": "gypsum_fine",
+          "label": "Гипс мелкозернистый; сланцы крепкие; гранит сильно трещиноватый; известняк средней трещиноватости",
+          "concentrated": {"min": 1.8, "max": 2.9, "unit": "1", "raw": "1,8—2,9"},
+          "elongated": {"min": 2.4, "max": 4.9, "unit": "1", "raw": "2,4—4,9"}
+        },
+        {
+          "key": "granite_medium",
+          "label": "Гранит средней трещиноватости; кварциты плотные; известняк плотный; песчаник; доломит",
+          "concentrated": {"min": 1.6, "max": 2.5, "unit": "1", "raw": "1,6—2,5"},
+          "elongated": {"min": 2, "max": 4, "unit": "1", "raw": "2—4"}
+        },
+        {
+          "key": "marble",
+          "label": "Мрамор; известняки крепкие; гранит плотный; гипс крупнозернистый; доломит крепкий",
+          "concentrated": {"min": 1, "max": 2, "unit": "1", "raw": "1—2"},
+          "elongated": {"min": 1, "max": 3, "unit": "1", "raw": "1—3"}
+        }
+      ],
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 85,
+          "locator": "левая половина, печатная стр. 170",
+          "table": "26",
+          "kind": "table",
+          "draft": "rpr69_t26_m_kamuflet"
+        }
+      ],
+      "status": "checked",
+      "notes": [
+        "The retyped edition (sheet 151) agrees with the scan.",
+        "Soil names differ from Table 23: the user picks the row."
+      ]
+    },
+    {
+      "id": "f45_destruction_camouflet",
+      "kind": "formula",
+      "name": "Радиус зоны разрушения (камуфлет, сосредоточенный)",
+      "formula": "R = 1.13 * cbrt(C / K)",
+      "units": {"R": "м", "C": "кг", "K": "кг/м³"},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 85,
+          "locator": "левая половина, печатная стр. 170",
+          "article": "166",
+          "formula": "(45)",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 65, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f46_destruction_camouflet_elongated",
+      "kind": "formula",
+      "name": "Радиус зоны разрушения (камуфлет, удлинённый)",
+      "formula": "R = 1.2 * sqrt(Cy / K)",
+      "units": {"R": "м", "Cy": "кг/м"},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 85,
+          "locator": "правая половина, печатная стр. 171",
+          "article": "166",
+          "formula": "(46)",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 65, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f47_destruction",
+      "kind": "formula",
+      "name": "Радиус зоны разрушения (рыхление, выброс; сосредоточенный)",
+      "formula": "R = 1.13 * cbrt(C / K) * (1 - n / 18)",
+      "units": {"R": "м"},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 85,
+          "locator": "правая половина, печатная стр. 171",
+          "article": "166",
+          "formula": "(47)",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 65, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f48_destruction_elongated",
+      "kind": "formula",
+      "name": "Радиус зоны разрушения (рыхление, выброс; удлинённый)",
+      "formula": "R = 1.2 * sqrt(Cy / K) * (1 - cbrt(n) / 3)",
+      "units": {"R": "м"},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 85,
+          "locator": "правая половина, печатная стр. 171",
+          "article": "166",
+          "formula": "(48)",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 65, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "seismic_zone",
+      "kind": "rule",
+      "name": "Радиус зоны опасного сотрясения",
+      "rule": "Structures of wood, brick and rubble stone in ordinary soils: about 1,5 R (R: destruction radius). Reinforced concrete structures in soils: about R. A structure must be outside the zone.",
+      "params": {
+        "masonry": {"v": 1.5, "unit": "1", "raw": "примерно в полтора раза больше (×1,5)"},
+        "rc": {"v": 1.0, "unit": "1", "raw": "примерно равным (×1)"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 85,
+          "locator": "правая половина, печатная стр. 171",
+          "article": "167",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 86,
+          "locator": "левая половина, печатная стр. 172",
+          "article": "167",
+          "kind": "example"
+        },
+        {"book": "prakt2023", "sheet": 65, "kind": "text"}
+      ],
+      "status": "checked",
+      "notes": ["The Практикум writes Rсотр = 1,5 R for brick and R for concrete structures."]
+    },
+    {
+      "id": "f49_normal_spacing",
+      "kind": "formula",
+      "name": "Нормальное расстояние между сосредоточенными зарядами",
+      "formula": "an = 0.7 * h * sqrt(n^2 + 1)",
+      "units": {"an": "м", "h": "м"},
+      "rule": "With normal spacing the visible depth of the excavation equals that of one crater (36) and the top width equals the crater diameter.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 86,
+          "locator": "правая половина, печатная стр. 173",
+          "article": "170",
+          "formula": "(49)",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 87,
+          "locator": "левая половина, печатная стр. 174",
+          "article": "170",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 70, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "an_table",
+      "kind": "coef_table",
+      "name": "Нормальные расстояния между зарядами (табл. 27)",
+      "columns": {"n": "n", "an": "an / h"},
+      "rows": [
+        {
+          "key": "n_1_00",
+          "n": {"v": 1.0, "unit": "1", "raw": "1,00"},
+          "an": {"v": 1.0, "unit": "1", "raw": "1h"}
+        },
+        {
+          "key": "n_1_25",
+          "n": {"v": 1.25, "unit": "1", "raw": "1,25"},
+          "an": {"v": 1.12, "unit": "1", "raw": "1,12h"}
+        },
+        {
+          "key": "n_1_50",
+          "n": {"v": 1.5, "unit": "1", "raw": "1,50"},
+          "an": {"v": 1.27, "unit": "1", "raw": "1,27h"}
+        },
+        {
+          "key": "n_1_75",
+          "n": {"v": 1.75, "unit": "1", "raw": "1,75"},
+          "an": {"v": 1.41, "unit": "1", "raw": "1,41h"}
+        },
+        {
+          "key": "n_2_00",
+          "n": {"v": 2.0, "unit": "1", "raw": "2,00"},
+          "an": {"v": 1.56, "unit": "1", "raw": "1,56h"}
+        },
+        {
+          "key": "n_2_25",
+          "n": {"v": 2.25, "unit": "1", "raw": "2,25"},
+          "an": {"v": 1.74, "unit": "1", "raw": "1,74h"}
+        },
+        {
+          "key": "n_2_50",
+          "n": {"v": 2.5, "unit": "1", "raw": "2,50"},
+          "an": {"v": 1.9, "unit": "1", "raw": "1,90h"}
+        },
+        {
+          "key": "n_2_75",
+          "n": {"v": 2.75, "unit": "1", "raw": "2,75"},
+          "an": {"v": 2.07, "unit": "1", "raw": "2,07h"}
+        },
+        {
+          "key": "n_3_00",
+          "n": {"v": 3.0, "unit": "1", "raw": "3,00"},
+          "an": {"v": 2.24, "unit": "1", "raw": "2,24h"}
+        }
+      ],
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 86,
+          "locator": "правая половина, печатная стр. 173",
+          "table": "27",
+          "kind": "table",
+          "draft": "rpr69_t27_an"
+        }
+      ],
+      "status": "checked",
+      "notes": [
+        "Formula (49) gives 0,99; 1,12; 1,26; 1,41; 1,57; 1,72; 1,88; 2,05; 2,21. From n = 2,25 the table is 1-1,5 % larger. The program uses (49); the table is shown for reference (docs/questions.md)."
+      ]
+    },
+    {
+      "id": "group_rows",
+      "kind": "rule",
+      "name": "Ряды сосредоточенных и удлинённых зарядов",
+      "rule": "One row (art. 170): n = 1,5-2,0, spacing an. Anti-tank ditch (art. 171): n = 2,0-2,5. Two rows (art. 172): charges opposite each other, same n, rows an apart. Three rows: middle row staggered, its n 0,5 larger, fired 1-2 s later. Elongated charges: length equal to the bottom length, spacing an. More than three rows are not recommended.",
+      "params": {
+        "one_row_n": {"min": 1.5, "max": 2.0, "unit": "1", "raw": "1,5—2"},
+        "ditch_n": {"min": 2.0, "max": 2.5, "unit": "1", "raw": "2—2,5"},
+        "middle_row_dn": {"v": 0.5, "unit": "1", "raw": "на 0,5 больше"},
+        "max_rows": {"v": 3, "unit": "1", "raw": "более трех (3) рядов не рекомендуется"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 86,
+          "locator": "правая половина, печатная стр. 173",
+          "article": "170",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 87,
+          "locator": "левая половина, печатная стр. 174",
+          "article": "171",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 87,
+          "locator": "правая половина, печатная стр. 175",
+          "article": "172",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 88,
+          "locator": "правая половина, печатная стр. 177",
+          "article": "172",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "ditch_table",
+      "kind": "reference_table",
+      "name": "Показатели расхода ВВ для противотанковых рвов (табл. 28)",
+      "columns": {
+        "n": "n",
+        "h": "h, м (сосредоточенные)",
+        "C": "C одного заряда, кг",
+        "an": "an, м",
+        "per_m": "расход на 1 пог. м, кг/м",
+        "hy": "h, м (удлинённые)",
+        "Cy": "Cy, кг/м"
+      },
+      "rows": [
+        {
+          "key": "sandy_loam",
+          "label": "Супесок",
+          "n": {"v": 2, "unit": "1", "raw": "2"},
+          "h": {"v": 1.75, "unit": "м", "raw": "1,75"},
+          "C": {"v": 26.0, "unit": "кг", "raw": "26"},
+          "an": {"v": 2.75, "unit": "м", "raw": "2,75"},
+          "per_m": {"v": 9.4, "unit": "кг/м", "raw": "9,4"},
+          "hy": {"v": 1.75, "unit": "м", "raw": "1,75"},
+          "Cy": {"v": 7.6, "unit": "кг/м", "raw": "7,6"}
+        },
+        {
+          "key": "loam",
+          "label": "Суглинок",
+          "n": {"v": 2, "unit": "1", "raw": "2"},
+          "h": {"v": 1.75, "unit": "м", "raw": "1,75"},
+          "C": {"v": 28.0, "unit": "кг", "raw": "28"},
+          "an": {"v": 2.75, "unit": "м", "raw": "2,75"},
+          "per_m": {"v": 10.0, "unit": "кг/м", "raw": "10"},
+          "hy": {"v": 1.75, "unit": "м", "raw": "1,75"},
+          "Cy": {"v": 7.95, "unit": "кг/м", "raw": "7,95"}
+        },
+        {
+          "key": "clay_strong",
+          "label": "Крепкая глина",
+          "n": {"v": 2, "unit": "1", "raw": "2"},
+          "h": {"v": 1.6, "unit": "м", "raw": "1,6"},
+          "C": {"v": 32.0, "unit": "кг", "raw": "32"},
+          "an": {"v": 2.5, "unit": "м", "raw": "2,5"},
+          "per_m": {"v": 12.8, "unit": "кг/м", "raw": "12,8"},
+          "hy": {"v": 1.6, "unit": "м", "raw": "1,6"},
+          "Cy": {"v": 9.9, "unit": "кг/м", "raw": "9,9"}
+        },
+        {
+          "key": "loess",
+          "label": "Плотный отвердевший лёсс",
+          "n": {"v": 2.5, "unit": "1", "raw": "2,5"},
+          "h": {"v": 1.4, "unit": "м", "raw": "1,4"},
+          "C": {"v": 44.0, "unit": "кг", "raw": "44"},
+          "an": {"v": 2.65, "unit": "м", "raw": "2,65"},
+          "per_m": {"v": 16.7, "unit": "кг/м", "raw": "16,7"},
+          "hy": {"v": 1.4, "unit": "м", "raw": "1,4"},
+          "Cy": {"v": 12.2, "unit": "кг/м", "raw": "12,2"}
+        },
+        {
+          "key": "sandstone",
+          "label": "Песчаник",
+          "n": {"v": 2.5, "unit": "1", "raw": "2,5"},
+          "h": {"v": 1.4, "unit": "м", "raw": "1,4"},
+          "C": {"v": 51.0, "unit": "кг", "raw": "51"},
+          "an": {"v": 2.65, "unit": "м", "raw": "2,65"},
+          "per_m": {"v": 19.3, "unit": "кг/м", "raw": "19,3"},
+          "hy": {"v": 1.4, "unit": "м", "raw": "1,4"},
+          "Cy": {"v": 13.9, "unit": "кг/м", "raw": "13,9"}
+        }
+      ],
+      "rule": "Reference only: worked results for a ditch with visible depth 1,75 м and top width at least 6 м. Not used in the calculation.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 87,
+          "locator": "левая половина, печатная стр. 174",
+          "table": "28",
+          "kind": "table",
+          "draft": "rpr69_t28_ptr"
+        }
+      ],
+      "status": "transcribed",
+      "notes": [
+        "Missing in the retyped edition; transcribed from the scan only.",
+        "Супесок 26,0 / 2,75 = 9,45, printed 9,40."
+      ]
+    },
+    {
+      "id": "directed_throw",
+      "kind": "rule",
+      "name": "Направленный выброс",
+      "rule": "Simultaneous: 2-3 rows across the throw direction, each next row (away from the throw) with n 0,5 larger. Delayed: same n, each next row 2-4 s later; its h is the distance to the free surface made by the previous row and must not exceed the charge depth.",
+      "params": {
+        "dn": {"v": 0.5, "unit": "1", "raw": "на 0,5 больше"},
+        "delay": {"min": 2, "max": 4, "unit": "с", "raw": "2—4"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 91,
+          "locator": "правая половина, печатная стр. 183",
+          "article": "177",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 92,
+          "locator": "левая половина, печатная стр. 184",
+          "article": "177",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "ramp",
+      "kind": "rule",
+      "name": "Съезды к переправам",
+      "rule": "2-3 parallel rows of concentrated charges in wells of different depth; n = 2-3; depth of each charge from (36) for the slope line, spacing an by (49) at each point.",
+      "params": {"n": {"min": 2, "max": 3, "unit": "1", "raw": "2—3"}},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 89,
+          "locator": "левая половина, печатная стр. 178 (на листе нет номеров страниц)",
+          "article": "173",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 89,
+          "locator": "правая половина, печатная стр. 179 (на листе нет номеров страниц)",
+          "article": "173",
+          "kind": "text"
+        }
+      ],
+      "status": "checked",
+      "notes": ["Geometry by construction (fig. 102); the program may only check given points."]
+    },
+    {
+      "id": "wells",
+      "kind": "rule",
+      "name": "Колодцы и шурфы для сосредоточенных зарядов",
+      "rule": "Detonator covered by at least 5-10 cm of loose soil; after 0,5 m of soft soil the backfill is tamped; wells backfilled to the surface.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 89,
+          "locator": "правая половина, печатная стр. 179 (на листе нет номеров страниц)",
+          "article": "174",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 90,
+          "locator": "левая половина, печатная стр. 180",
+          "article": "174",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f50_chamber",
+      "kind": "formula",
+      "name": "Заряд для прострела зарядной камеры (котла)",
+      "formula": "Ck = 2 * C / m^3",
+      "units": {"Ck": "кг", "C": "кг (основной заряд)", "m": "табл. 26"},
+      "rule": "Fired without stemming at the bottom of the shpur. If Ck does not fit in a length of two shpur diameters, several shots: two shots: first 1/3; three shots: 20 %, 30 %, rest. Next loading not earlier than 30 min. Cumulative charge makes a shpur 1-1,5 cavity diameters wide and 10-15 deep; in frozen soil 3 times narrower and 1,2 times shallower.",
+      "params": {
+        "two_first": {"v": 0.3333, "unit": "1", "raw": "одна треть (0,3333)"},
+        "three_first": {"v": 0.2, "unit": "1", "raw": "20 % (0,2)"},
+        "three_second": {"v": 0.3, "unit": "1", "raw": "30 % (0,3)"},
+        "pause": {"v": 30, "unit": "мин", "raw": "30"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 90,
+          "locator": "правая половина, печатная стр. 181",
+          "article": "175",
+          "formula": "(50)",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 91,
+          "locator": "левая половина, печатная стр. 182",
+          "article": "175",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f51_boulder_throw",
+      "kind": "formula",
+      "name": "Отбрасывание камней подложенным зарядом",
+      "formula": "C = K1 * V",
+      "units": {"C": "кг", "V": "м³"},
+      "rule": "Charge under the stone on the side opposite to the throw; throws 5-10 m. K1 = 5,0 for normal power. Stones over 15 м³ are first broken (art. 186).",
+      "params": {"K1": {"v": 5.0, "unit": "кг/м³", "raw": "5,0"}, "max_volume": {"v": 15, "unit": "м³", "raw": "15"}},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 92,
+          "locator": "левая половина, печатная стр. 184",
+          "article": "178",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 92,
+          "locator": "правая половина, печатная стр. 185",
+          "article": "178",
+          "formula": "(51)",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "loosening_shpur",
+      "kind": "rule",
+      "name": "Шпуровой метод рыхления (уступ)",
+      "rule": "Shpur length = bench height H (weak rock 5-10 % less, very strong 10-15 % more). First-row h (from shpur axis to the face): (52) for H ≤ 3 м, 0,45 H for 3 < H ≤ 5 м. Rows h apart, staggered; spacing in a row 1,4h-2,0h (smaller for strong rock, fine breaking), 0,8h for very fine breaking. Charge by art. 164 (n = 0); only to split off: 1,5 times less. Charge not more than 2/3 of the shpur.",
+      "params": {
+        "spacing_h": {"min": 1.4, "max": 2.0, "unit": "1", "raw": "1,4h—2,0h"},
+        "spacing_fine_h": {"v": 0.8, "unit": "1", "raw": "0,8h"},
+        "split_factor": {"v": 0.6667, "unit": "1", "raw": "уменьшен в полтора раза (÷1,5 = 0,6667)"},
+        "charge_fill": {"v": 0.6667, "unit": "1", "raw": "не более двух третей (0,6667)"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 93,
+          "locator": "левая половина, печатная стр. 186",
+          "article": "181",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 93,
+          "locator": "правая половина, печатная стр. 187",
+          "article": "181",
+          "formula": "(52)",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 94,
+          "locator": "левая половина, печатная стр. 188",
+          "article": "183",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "f52_shpur_lns",
+      "kind": "formula",
+      "name": "ЛНС первого ряда шпуров",
+      "formula": "h = (1.125 - 0.225*H) * H  (H <= 3);  h = 0.45*H  (3 < H <= 5)",
+      "units": {"h": "м", "H": "м"},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 93,
+          "locator": "правая половина, печатная стр. 187",
+          "article": "181",
+          "formula": "(52)",
+          "kind": "text"
+        }
+      ],
+      "status": "checked",
+      "notes": ["The retyped edition prints 'А =' instead of 'h ='."]
+    },
+    {
+      "id": "two_rows_simultaneous",
+      "kind": "rule",
+      "name": "Одновременное взрывание двух рядов шпуров",
+      "rule": "Without delay detonators, two rows fired together: the distance between rows is reduced 1,5-2 times.",
+      "params": {"factor": {"min": 1.5, "max": 2.0, "unit": "1", "raw": "1,5—2"}},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 94,
+          "locator": "левая половина, печатная стр. 188",
+          "article": "184",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "frozen_trench",
+      "kind": "rule",
+      "name": "Траншеи в мёрзлых грунтах и скале",
+      "rule": "With a vertical face: rows parallel to the face; shpur length = trench depth in rock, 3/4 of the frozen layer in frozen soil; spacing and mass by art. 181. Without a face: rows along the trench axis, all fired together, shpur 40-60 mm, length = loosening depth.",
+      "params": {"frozen_length": {"v": 0.75, "unit": "1", "raw": "три четверти толщины мерзлого слоя (0,75)"}},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 94,
+          "locator": "левая половина, печатная стр. 188",
+          "article": "185",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 94,
+          "locator": "правая половина, печатная стр. 189",
+          "article": "185",
+          "kind": "text"
+        },
+        {"book": "prakt2023", "sheet": 74, "kind": "text"},
+        {"book": "prakt2023", "sheet": 75, "kind": "text"}
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "prakt_frozen_shpur",
+      "kind": "rule",
+      "name": "Шпуровые заряды в мёрзлом грунте (Практикум)",
+      "rule": "C = Kp·M·h³ with Kp = 1,5 K and 0 ≤ n ≤ 1; shpur depth h = 3/4 Hмг; spacing in a row (1-1,4)h; rows h apart; charge ≤ 2/3 of the shpur. Check 2R ≥ B (trench width) with R by (45).",
+      "params": {
+        "spacing_h": {"min": 1.0, "max": 1.4, "unit": "1", "raw": "(1—1,4)h"},
+        "n": {"min": 0, "max": 1, "unit": "1", "raw": "0—1"}
+      },
+      "sources": [
+        {"book": "prakt2023", "sheet": 74, "kind": "text"},
+        {"book": "prakt2023", "sheet": 75, "kind": "text"},
+        {"book": "prakt2023", "sheet": 77, "kind": "example"}
+      ],
+      "status": "checked",
+      "notes": ["RPR-69 art. 181 says n = 0 (art. 164); the Практикум allows 0-1. See docs/questions.md."]
+    },
+    {
+      "id": "f53_boulder",
+      "kind": "formula",
+      "name": "Дробление отдельных камней",
+      "formula": "C = q * V, q = (0.06 ... 0.3) * K",
+      "units": {"C": "кг", "V": "м³", "K": "табл. 23"},
+      "rule": "Shpurs 25-35 mm, length 0,5-0,75 of the stone height, 1-2 shpur lengths apart; the charge is shared equally; each charge not more than half of its shpur; all fired together. Smaller q for large stones, larger for small ones (under 0,5 м³).",
+      "params": {
+        "q_min_K": {"v": 0.06, "unit": "1", "raw": "0,06 K"},
+        "q_max_K": {"v": 0.3, "unit": "1", "raw": "0,3 K"},
+        "small": {"v": 0.5, "unit": "м³", "raw": "0,5"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 94,
+          "locator": "правая половина, печатная стр. 189",
+          "article": "186",
+          "formula": "(53)",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 95,
+          "locator": "левая половина, печатная стр. 190",
+          "article": "186",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "galleries",
+      "kind": "rule",
+      "name": "Проходка колодцев и галерей",
+      "rule": "Cut and breaking shpurs: breaking shpurs 35-40 mm, usually 2,0 м long; cut shpurs 15-20 cm longer; 0,4-0,8 м apart; charge ≤ 2/3, stemming ≥ 1/3; mass from the filled volume. Cut shpurs first.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 95,
+          "locator": "левая половина, печатная стр. 190",
+          "article": "187",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "pot_charges",
+      "kind": "rule",
+      "name": "Котловые заряды",
+      "rule": "Concentrated charges in pots made by shooting shpurs (art. 175); charges by art. 164; centres (0,8-1,4)h apart. Strong rock: stemming to the mouth.",
+      "params": {"spacing_h": {"min": 0.8, "max": 1.4, "unit": "1", "raw": "(0,8—1,4)h"}},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 95,
+          "locator": "левая половина, печатная стр. 190",
+          "article": "188",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 95,
+          "locator": "правая половина, печатная стр. 191",
+          "article": "188",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "sleeve_charges",
+      "kind": "rule",
+      "name": "Заряды в рукавах",
+      "rule": "Sleeves up to 0,5×0,5 м, length 0,5-0,8 of the bench height (centre to surface), not more than 5 м; 0,8-1,4 lengths apart. Charge by (31) with h = sleeve length, n = 0,75-1,0.",
+      "params": {
+        "length_H": {"min": 0.5, "max": 0.8, "unit": "1", "raw": "0,5—0,8 высоты уступа"},
+        "max_length": {"v": 5, "unit": "м", "raw": "5"},
+        "spacing": {"min": 0.8, "max": 1.4, "unit": "1", "raw": "0,8—1,4"},
+        "n": {"min": 0.75, "max": 1.0, "unit": "1", "raw": "0,75—1"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 95,
+          "locator": "правая половина, печатная стр. 191",
+          "article": "189",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "boreholes",
+      "kind": "rule",
+      "name": "Скважинные заряды",
+      "rule": "Boreholes over 75 mm (usually 75-300, mostly 200 mm), 10-30 м long, with overdrilling by Table 29. N = a/h = 0,9-1,4 (lower for strong rock). Rows 0,85h apart; charges of later rows equal to the first. Continuous charge: stemming at least 3/4 h; at most two primers.",
+      "params": {
+        "N": {"min": 0.9, "max": 1.4, "unit": "1", "raw": "0,9—1,4"},
+        "row_spacing_h": {"v": 0.85, "unit": "1", "raw": "0,85h"},
+        "stemming_h": {"v": 0.75, "unit": "1", "raw": "не менее трех четвертей (0,75)"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 95,
+          "locator": "правая половина, печатная стр. 191",
+          "article": "190",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 97,
+          "locator": "левая половина, печатная стр. 192",
+          "article": "190",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 97,
+          "locator": "правая половина, печатная стр. 193",
+          "article": "191",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 97,
+          "locator": "правая половина, печатная стр. 193",
+          "article": "192",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "overdrill",
+      "kind": "coef_table",
+      "name": "Длина перебура скважин, м (табл. 29)",
+      "columns": {"cat_5_7": "V—VII", "cat_8_9": "VIII—IX", "cat_10_11": "X—XI", "cat_12_16": "XII—XVI"},
+      "rows": [
+        {
+          "key": "H_7",
+          "H": {"v": 7, "unit": "м", "raw": "7,0"},
+          "cat_5_7": {"v": 0.6, "unit": "м", "raw": "0,60"},
+          "cat_8_9": {"v": 0.7, "unit": "м", "raw": "0,70"},
+          "cat_10_11": {"v": 0.85, "unit": "м", "raw": "0,85"},
+          "cat_12_16": {"v": 1.0, "unit": "м", "raw": "1,00"}
+        },
+        {
+          "key": "H_10",
+          "H": {"v": 10, "unit": "м", "raw": "10,0"},
+          "cat_5_7": {"v": 0.7, "unit": "м", "raw": "0,70"},
+          "cat_8_9": {"v": 0.85, "unit": "м", "raw": "0,85"},
+          "cat_10_11": {"v": 1.0, "unit": "м", "raw": "1,00"},
+          "cat_12_16": {"v": 1.25, "unit": "м", "raw": "1,25"}
+        },
+        {
+          "key": "H_15",
+          "H": {"v": 15, "unit": "м", "raw": "15,0"},
+          "cat_5_7": {"v": 0.85, "unit": "м", "raw": "0,85"},
+          "cat_8_9": {"v": 1.0, "unit": "м", "raw": "1,00"},
+          "cat_10_11": {"v": 1.25, "unit": "м", "raw": "1,25"},
+          "cat_12_16": {"v": 1.5, "unit": "м", "raw": "1,50"}
+        },
+        {
+          "key": "H_20",
+          "H": {"v": 20, "unit": "м", "raw": "20,0"},
+          "cat_5_7": {"v": 1.0, "unit": "м", "raw": "1,00"},
+          "cat_8_9": {"v": 1.25, "unit": "м", "raw": "1,25"},
+          "cat_10_11": {"v": 1.5, "unit": "м", "raw": "1,50"},
+          "cat_12_16": {"v": 1.75, "unit": "м", "raw": "1,75"}
+        },
+        {
+          "key": "H_25",
+          "H": {"v": 25, "unit": "м", "raw": "25,0"},
+          "cat_5_7": {"v": 1.25, "unit": "м", "raw": "1,25"},
+          "cat_8_9": {"v": 1.5, "unit": "м", "raw": "1,50"},
+          "cat_10_11": {"v": 1.75, "unit": "м", "raw": "1,75"},
+          "cat_12_16": {"v": 2.0, "unit": "м", "raw": "2,00"}
+        }
+      ],
+      "rule": "Rock strength category by the scale 'Н и Р 1955'.",
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 97,
+          "locator": "левая половина, печатная стр. 192",
+          "table": "29",
+          "kind": "table",
+          "draft": "rpr69_t29_perebur"
+        }
+      ],
+      "status": "transcribed",
+      "notes": [
+        "The retyped edition (sheet 172) prints six values per column, the scan five rows; the scan is used.",
+        "Neither book maps Table 23 soils to the categories V-XVI; see docs/questions.md."
+      ]
+    },
+    {
+      "id": "f54_borehole",
+      "kind": "formula",
+      "name": "Скважинный заряд",
+      "formula": "C = 0.3 * K * N * h^2 * H",
+      "units": {"C": "кг", "K": "кг/м³", "h": "м (линия сопротивления по подошве)", "H": "м (высота уступа)"},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 97,
+          "locator": "левая половина, печатная стр. 192",
+          "article": "191",
+          "formula": "(54)",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "chamber_charges",
+      "kind": "rule",
+      "name": "Камерные заряды",
+      "rule": "Wells for faces 5-12 м high, galleries above 12 м; h (shortest distance to the face) ≤ 0,6 H; spacing h-1,5h; charges by art. 164; chamber volume 20-40 % larger than the charge volume (mass / density). Stemming length = gallery length or well depth.",
+      "params": {
+        "max_h_H": {"v": 0.6, "unit": "1", "raw": "0,6 H"},
+        "spacing_h": {"min": 1.0, "max": 1.5, "unit": "1", "raw": "от h (1) до 1,5h"},
+        "chamber_extra": {"min": 1.2, "max": 1.4, "unit": "1", "raw": "на 20—40 % (×1,2—1,4)"}
+      },
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 98,
+          "locator": "левая половина, печатная стр. 194",
+          "article": "193",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 98,
+          "locator": "правая половина, печатная стр. 195",
+          "article": "194",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 99,
+          "locator": "левая половина, печатная стр. 196",
+          "article": "194",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "tnt_density",
+      "kind": "rule",
+      "name": "Плотность тротила",
+      "rule": "Pressed (flaked) TNT 1,6 г/см³; cast TNT 1,55-1,60 г/см³. Used where the books take the charge mass from a volume (art. 187, 193, 196).",
+      "params": {
+        "pressed": {"v": 1.6, "unit": "г/см³", "raw": "1,6"},
+        "cast": {"min": 1.55, "max": 1.6, "unit": "г/см³", "raw": "1,55—1,6"}
+      },
+      "sources": [{"book": "rpr69", "sheet": 12, "kind": "text"}],
+      "status": "checked",
+      "notes": [
+        "Same as the large block 400 г / (5×5×10 см) = 1,6 г/см³ (charges.json). Bulk (loose) density of powdered explosives is not given; see docs/questions.md."
+      ]
+    },
+    {
+      "id": "f55_cavity",
+      "kind": "formula",
+      "name": "Устройство полостей (колодцев) взрывом",
+      "formula": "H = h + D;  d = 1.25 * D / m + 0.01",
+      "units": {
+        "H": "м",
+        "d": "м",
+        "D": "м (диаметр полости)",
+        "h": "м (глубина полости)",
+        "m": "табл. 26, удлинённый заряд"
+      },
+      "rule": "The borehole is filled with explosive to the mouth; the charge is in a cloth bag 1 см narrower than the borehole; mass from the borehole volume. Borehole depth 100-120 diameters. To avoid a crater at the top, a head of the cavity diameter and depth is dug first (art. 197).",
+      "params": {"depth_ratio": {"min": 100, "max": 120, "unit": "1", "raw": "100—120"}},
+      "sources": [
+        {
+          "book": "rpr69s",
+          "sheet": 99,
+          "locator": "левая половина, печатная стр. 196",
+          "article": "196",
+          "formula": "(55)",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 99,
+          "locator": "левая половина, печатная стр. 196",
+          "article": "196",
+          "formula": "(56)",
+          "kind": "text"
+        },
+        {
+          "book": "rpr69s",
+          "sheet": 99,
+          "locator": "правая половина, печатная стр. 197",
+          "article": "197",
+          "kind": "text"
+        }
+      ],
+      "status": "checked"
+    },
+    {
+      "id": "prakt_camouflet_cover",
+      "kind": "formula",
+      "name": "Высота навала грунта для подрыва на месте без воронки",
+      "formula": "h1 = cbrt(C / (K * M0));  H = h1 - h",
+      "units": {"h1": "м (критическая глубина, n = 0)", "H": "м (высота навала)", "h": "м (глубина предмета)"},
+      "sources": [
+        {"book": "prakt2023", "sheet": 68, "kind": "example"},
+        {"book": "prakt2023", "sheet": 69, "kind": "example"}
+      ],
+      "status": "checked",
+      "notes": ["Практикум task 3; follows from art. 164 (n = 0, M = 0,33)."]
+    },
+    {
+      "id": "prakt_slope",
+      "kind": "formula",
+      "name": "Ширина котлована поверху при откосе",
+      "formula": "Bv = Bdn + 2*m,  m = p * k (откос 1:k)",
+      "units": {"Bv": "м", "Bdn": "м", "p": "м"},
+      "sources": [
+        {"book": "prakt2023", "sheet": 71, "kind": "text"},
+        {"book": "prakt2023", "sheet": 72, "kind": "example"}
+      ],
+      "status": "checked",
+      "notes": ["Практикум only; the excavation with slopes is approximate (Практикум)."]
+    }
+  ]
+}

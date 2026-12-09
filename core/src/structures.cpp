@@ -155,6 +155,7 @@ void finish(Ctx& c, double chargeKg, int perElement, int elements, bool drill) {
     StructResult& r = c.res;
     r.charge = chargeKg;
     r.chargesPerElement = perElement;
+    if (r.rows <= 1) r.perRow = perElement;
     r.elements = elements;
     r.total = chargeKg * perElement * elements;
     r.accepted = roundUpToBlocks(c.cat, chargeKg, drill);
@@ -419,9 +420,11 @@ StructResult solveMasonry(const Catalog& catalog, const MasonryInput& in) {
                 else if (in.hole)
                     kg = c.mult(kg, "кг", "holes_contact", "factor", "Пробивание отверстия", "решение 2026-12-10: всегда ×3");
                 if (in.underwater && rc) kg = c.mult(kg, "кг", "masonry_underwater", "rc_contact", "Железобетон под водой");
+                c.res.radius = R;
                 if (in.length > 0) {
                     const double a = 2 * R;
                     perElement = formula::countAlong(in.length, a);
+                    c.res.spacing = a;
                     c.step("group_charges", "Число зарядов вдоль стены", "N = L / (2R)", f(in.length) + " / " + f(a), perElement, "шт",
                            "округление вверх; от торца до заряда ≈ R");
                 }
@@ -437,6 +440,7 @@ StructResult solveMasonry(const Catalog& catalog, const MasonryInput& in) {
                 const double cy = formula::f27Elongated(A, B, R, 1.0);
                 c.step("f27_elongated", "Погонная масса заряда", "Cу = 0,5 · A · B · R²", "0,5 · " + f(A) + " · " + f(B) + " · " + f(R) + "²",
                        cy, "кг/м");
+                c.res.radius = R;
                 kg = formula::f27Elongated(A, B, R, in.length);
                 c.step("f27_elongated", "Удлинённый заряд", "C = Cу · l", f(cy) + " · " + f(in.length), kg, "кг");
                 if (in.underwater && rc) kg = c.mult(kg, "кг", "masonry_underwater", "rc_contact", "Железобетон под водой");
@@ -486,6 +490,10 @@ StructResult solveMasonry(const Catalog& catalog, const MasonryInput& in) {
                 if (in.length > 0)
                     c.step("group_charges", "Число шпуров в ряду", "N = L / h", f(in.length) + " / " + f(h), n, "шт");
                 perElement = n * in.shpurRows;
+                c.res.shpurDepth = h;
+                c.res.spacing = h;
+                c.res.perRow = n;
+                c.res.rows = in.shpurRows;
                 drill = true;
                 break;
             }
@@ -504,7 +512,7 @@ StructResult solveMasonry(const Catalog& catalog, const MasonryInput& in) {
                     if (in.depth + 1e-9 >= need)
                         kg = c.mult(kg, "кг", "masonry_underwater", "noncontact", "Под водой", "глубина ≥ r/2");
                     else
-                        c.warn("Глубина меньше r/2: заряд как в воздухе (ст. 151)");
+                        c.warn("Глубина меньше r/2: заряд как в воздухе (ст. 152)");
                 }
                 break;
             }

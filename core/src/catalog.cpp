@@ -49,7 +49,7 @@ double siFactorOf(const std::string& u) {
         {"кВт", 1e3},   {"А·ч", 3600},   {"кг/км", 1e-3}, {"см", 1e-2}, {"см²", 1e-4},
         {"г", 1e-3},    {"кг/м", 1},     {"кг/м³", 1},   {"шт", 1},    {"пар", 1},
         {"раз", 1},     {"1", 1},        {"мес", 1},     {"лет", 1},   {"°C", 1},
-        {"Гц", 1},
+        {"Гц", 1},      {"м³", 1},       {"с", 1},       {"мин", 60},  {"г/см³", 1e3},
     };
     auto it = f.find(u);
     if (it == f.end()) throw CatalogError("unknown unit \"" + u + "\"");
@@ -213,6 +213,8 @@ void Catalog::addFile(const std::string& name, const std::string& text, bool use
                 addUnique(structures_, std::move(r), name);
             } else if (category == "charges") {
                 addUnique(charges_, std::move(r), name);
+            } else if (category == "soils") {
+                addUnique(soils_, std::move(r), name);
             } else {
                 throw CatalogError("unknown category \"" + category + "\"");
             }
@@ -229,7 +231,7 @@ void Catalog::addFile(const std::string& name, const std::string& text, bool use
 const std::vector<std::string>& Catalog::builtinFiles() {
     static const std::vector<std::string> files = {
         "books.json",  "detonators.json",   "wires.json",  "sources.json",
-        "evs_method.json", "konstruktsii.json", "charges.json",
+        "evs_method.json", "konstruktsii.json", "charges.json", "grunty.json",
     };
     return files;
 }

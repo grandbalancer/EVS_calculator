@@ -55,6 +55,11 @@ struct StructResult {
     double total = 0;        // computed total, kg
     BlockSet accepted;       // one charge, rounded up
     double acceptedTotal = 0;  // kg
+    // Geometry for the layout drawing (m); 0 when it does not apply.
+    double radius = 0;      // masonry: design breach radius R
+    double spacing = 0;     // distance between charges along the element (2R; shpurs: h)
+    double shpurDepth = 0;  // depth h of a shpur
+    int perRow = 1, rows = 1;  // charges along the element and rows of them
     CalcTrace trace;
 };
 
@@ -84,9 +89,11 @@ StructResult solveWood(const Catalog& catalog, const WoodInput& in);
 
 // ---- Steel (art. 139-145) ---------------------------------------------------------------------
 struct SteelPart {
+    enum class Role { Other, TopFlange, TopAngles, Web, BottomAngles, BottomFlange };
     std::string name;
     double thickness = 0;  // design thickness h (with gaps, rivet heads, welds)
     double area = 0;       // cross-section F in the cutting plane, m²
+    Role role = Role::Other;  // for the layout drawing only: an I-beam is drawn from its flanges and web
 };
 struct SteelInput {
     enum class Kind { Sheet, Figured, Pipe, Rod, Cable } kind = Kind::Sheet;

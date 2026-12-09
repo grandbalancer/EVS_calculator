@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guidance for Claude (any model) continuing this project. State as of 2026-12-03: ЭВС data complete and verified; Qt-free C++ core built and tested on the Mac (58 tests green): data loader, ЭВС textbook solver, general circuit solver, `Network` graph, scheme recognition, «что исправить» advice, `.evs` files, reverse-mode layout, standard charges (17, with dimensions and effect tables) and their choice, tab 2 calculation (`pd/structures.h`, all 25 golden cases pass); tab 2 (structures) data prepared and its method passport approved 2026-12-10; tab 3 not started; no Qt app yet (Qt not installed).
+Guidance for Claude (any model) continuing this project. State as of 2026-12-03: ЭВС data complete and verified; Qt-free C++ core built and tested on the Mac (85 tests green): data loader, ЭВС textbook solver, general circuit solver, `Network` graph, scheme recognition, «что исправить» advice, `.evs` files, reverse-mode layout, standard charges (17, with dimensions and effect tables) and their choice, tab 2 calculation (`pd/structures.h`, all 25 golden cases pass) and its charge layouts (`pd/drawing.h` model + SVG, `pd/structure_drawing.h`); tab 2 (structures) data prepared and its method passport approved 2026-12-10; tab 3 (soils) data, 15 golden cases and a draft passport prepared 2026-12-10 (`grunty.json`, `docs/methods/grunty.md`, open questions in `docs/questions.md`); tab 3 core part 1 done (`pd/soils.h`: formulas (30)-(56), Table 24, single throw charges, external charges, camouflet, safety zones; `pd/soil_drawing.h`), groups of charges, loosening and means of initiation wait for the answers; no Qt app yet (Qt not installed).
 
 **Read order:** this file → `docs/data_digest.md` (all ЭВС data in one page, generated) → `docs/methods/evs.md` (method passport, approved) → `PLAN.md` (architecture, roadmap, proposals) only when needed. `README.md` describes the app for the user.
 
@@ -22,6 +22,7 @@ The domain is military demolition. Work at the software-engineering and referenc
 - Book errors are fixed and the correct value is used; keep the printed value (`corrections` in data, `book` in golden cases) and log it in `docs/errata.md`.
 - Every record has `sources` and a `status` (`verified` by the user, `checked`, `transcribed`, `conflict`, `derived`). The UI shows everything that is not `verified` as unverified, and `conflict` distinctly. Only the user's confirmation sets `verified`.
 - Nothing beyond the sources (new weapons data, optimising effects): ask the user. Do not pass CAPTCHAs or bot checks, do not download from file-sharing aggregators; ask the user.
+- Anything missing from the books or looking wrong: write a question to `docs/questions.md` with full context (where, what is printed, why it is a question, what other sources say, options, current default) and search open textbooks online (user request 2026-12-10). Nuclear charges (RPR art. 158, Table 25) are out of scope.
 - An earlier session's first answer was cut off by a safety classifier. If it happens, continue with the non-sensitive layers (architecture, UI, data pipeline), keep outputs short and source-traceable.
 
 ## Decisions (do not re-ask)
@@ -58,14 +59,14 @@ UI (Qt Widgets) → application (projects, undo/redo, export, user elements) →
 ## Repository map
 
 ```
-data/builtin/   books, detonators, wires, sources, evs_method, konstruktsii, charges (.json): SOURCE OF TRUTH, loaded by the app
+data/builtin/   books, detonators, wires, sources, evs_method, konstruktsii, charges, grunty (.json): SOURCE OF TRUTH, loaded by the app
 data/schema/    catalog.schema.json
 data/draft/     manual/*.csv (hand transcriptions), tables/*.csv (extracted): cross-check input for the validator
-tests/golden/   evs_cases.json (8), source_sizing_cases.json (4), prakt2023_tasks_1_4.json (20 variants), konstruktsii_cases.json (25 cases, 52 steps)
-docs/           data_digest.md (generated), methods/{evs,konstruktsii}.md, specs/ (tab 2-3 specs), errata.md, original/ (never edit)
+tests/golden/   evs_cases.json (8), source_sizing_cases.json (4), prakt2023_tasks_1_4.json (20 variants), konstruktsii_cases.json (25 cases, 52 steps), grunty_cases.json (15 cases, 69 steps)
+docs/           data_digest.md (generated), methods/{evs,konstruktsii,grunty}.md, specs/ (tab 2-3 specs), errata.md, questions.md (open questions with context), original/ (never edit)
 tools/          extract.py, manifest.py, pdfq.py, validate_data.py, digest.py, fix_reference_xlsx.py
 CMakeLists.txt  top level: core + tests (PD_BUILD_APP=OFF until Qt is installed)
-core/           Qt-free C++17 library pd_core: include/pd/{json,catalog,trace,source_sizing,evs,network,circuit,recognize,advise,evs_document,charges,structures,io}.h, src/
+core/           Qt-free C++17 library pd_core: include/pd/{json,catalog,trace,source_sizing,evs,network,circuit,recognize,advise,evs_document,charges,structures,drawing,structure_drawing,soils,soil_drawing,io}.h, src/
 tests/core/     C++ tests (own tiny harness test.h, no third-party code): JSON, catalog, golden ЭВС and source sizing, Практикум 1.4 smoke, circuit vs textbook cross-check
 sources/        web/RPR-69_sappers_org.pdf (original scan), photos/ (user's photos p. 84-85)   [git-ignored]
 tmp/            page renders, review.html, cut PDFs, raw text, one-off scripts                 [git-ignored]
@@ -107,7 +108,7 @@ Full list in `docs/errata.md`. Wire resistance basis (per core vs per wire, sing
 ## Open items (waiting for the user)
 
 1. User check of the standard charges transcribed from the RPR scan only (СЗ-1, СЗ-3, СЗ-6м, КЗ-2: status `transcribed`); `docs/methods/konstruktsii.md` section 10.
-2. Tab 3 data (RPR pp. 156-197, Практикум sheets 61-83; safety zones anywhere in both books).
+2. Answers to `docs/questions.md` Г-1…Г-13 (tab 3) and approval of `docs/methods/grunty.md`.
 3. A Windows 7 SP1 installation image for the UTM VM at stage 8.
 
 ## Next steps
@@ -117,7 +118,7 @@ Done (2026-12-03): CMake skeleton, `pd_core` (JSON reader, catalog loader with S
 Also done: `Network` (a drawn wire = ONE conductor), `buildStandardNetwork` (EvsInput → graph, reverse mode without layout), `solveCircuit` (dense nodal analysis, per-element current per 1 А, dead/short/open detection, no verdict), `recognizeScheme` (series-parallel reduction → EvsInput with resistances, or the reason it is outside the method). `adviseEvs` (other sources, schemes for the same detonator count, wires; each variant re-checked by `solveEvs`). `json::Value` builder + `dump()`; `EvsDocument` with `saveEvs`/`loadEvs` (format `evs-network/1`, grid coordinates) and `buildEvsDocument` (reverse mode with auto-layout). Interpretations are listed in `docs/methods/evs.md` section 9.
 
 1. Qt app (needs Qt 5.15: open item 1): 3-tab window, `app/` with `PD_BUILD_APP=ON`, ЭВС editor on `EvsDocument` (QGraphicsView, parallel elements between the same nodes drawn offset), result panel from `solveEvs`/`solveCircuit`/`adviseEvs`, Windows build with `windeployqt`, Inno Setup installer.
-2. Without Qt: `Drawing` model (lines, dimensions, hatching) for the tab 2 charge layouts (plan and section, standard charges to scale from `pd/charges.h`); then tab 3 data and core. Tab 2 calculation is done (`solveWood`/`solveSteel`/`solveMasonry`, interpretations in `docs/methods/konstruktsii.md` section 11).
+2. Without Qt: tab 3 part 2 after the answers (rows of charges and their count, loosening methods, boreholes, means of initiation, ramps); interpretations of part 1 in `docs/methods/grunty.md` section 10. Tab 2 is done in the core: calculation (`solveWood`/`solveSteel`/`solveMasonry`, interpretations in `docs/methods/konstruktsii.md` section 11) and layouts (`drawWood`/`drawSteel`/`drawMasonry`/`drawStandardCharge`, placement rules and conventions in section 12; `PD_SVG_DIR=tmp/svg ./build/tests/core/pd_core_tests drawing` writes every test drawing as SVG). The Qt app renders a `Drawing` on a QGraphicsScene (annulus polygons need `Qt::WindingFill`).
 
 ## Conventions
 

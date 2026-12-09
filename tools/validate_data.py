@@ -31,7 +31,7 @@ GOLDEN = ROOT / "tests" / "golden"
 STATUSES = {"verified", "checked", "transcribed", "conflict", "derived"}
 KINDS = {"table", "text", "example", "figure"}
 UNITS = {"Ом", "Ом/км", "А", "В", "м", "мм", "мм²", "кг", "кг/км", "мкФ", "мДж", "кВт", "Гц",
-         "А·ч", "мес", "лет", "°C", "шт", "пар", "раз", "1", "см", "см²", "г", "кг/м", "кг/м³"}
+         "А·ч", "мес", "лет", "°C", "шт", "пар", "раз", "1", "см", "см²", "г", "кг/м", "кг/м³", "м³", "с", "мин", "г/см³"}
 QKEYS = [{"v"}, {"min", "max"}, {"max"}, {"min"}, {"v", "tol"}]
 SCHEMES = {"series", "parallel", "pairs"}
 
@@ -176,6 +176,7 @@ def main():
     tasks(sources, wires, books)
     source_sizing(books)
     structures_golden({s["id"]: s for s in by_cat.get("structures", [])}, books)
+    soils_golden({s["id"]: s for s in by_cat.get("soils", [])}, books)
     infos.append("статусы записей: " + ", ".join(f"{k} {v}" for k, v in sorted(statuses.items())))
     import subprocess
     chk = subprocess.run([sys.executable, str(ROOT / "tools" / "digest.py"), "--check"], capture_output=True, text=True)
@@ -371,6 +372,84 @@ def structures_golden(structs, books):
                 infos.append(f"книга расходится {c['id']}.{stp['name']}: в книге {bk}, точно {v:.4g}")
             n += 1
     infos.append(f"эталоны вкладки «Конструкции»: задач {len(doc['cases'])}, шагов {n}")
+
+
+SOIL_CALC = {
+    "f30_n": lambda i: i["r"] / i["h"],
+    "f30_r": lambda i: i["n"] * i["h"],
+    "f30_h": lambda i: i["r"] / i["n"],
+    "f31": lambda i: i["K"] * i["M"] * i["h"] ** 3,
+    "f32": lambda i: i["K"] * i["My"] * i["h"] ** 2,
+    "m_inv": lambda i: i["C"] / (i["K"] * i["h"] ** 3),
+    "f33": lambda i: sum(K * z * (sum(i["z"][:k]) + z / 2) for k, (K, z) in enumerate(zip(i["K"], i["z"]))) / (i["h"] * i["h"] / 2),
+    "f36_p": lambda i: i["a"] * i["r"],
+    "f36_r": lambda i: i["p"] / i["a"],
+    "f36_h": lambda i: i["p"] / (i["a"] * i["n"]),
+    "f36_n": lambda i: i["p"] / (i["a"] * i["h"]),
+    "f37": lambda i: 0.15 * i["r"],
+    "f38": lambda i: i["k"] * i["r"],
+    "f39": lambda i: 140 * i["n"] * math.sqrt(i["h"]),
+    "f45": lambda i: 1.13 * (i["C"] / i["K"]) ** (1 / 3),
+    "f49": lambda i: 0.7 * i["h"] * math.sqrt(i["n"] ** 2 + 1),
+    "f31_h1": lambda i: (i["C"] / (i["K"] * i["M"])) ** (1 / 3),
+    "count": lambda i: i["L"] / i["an"],
+    "total": lambda i: i["C"] * i["N"],
+    "sum": lambda i: sum(i["x"]),
+    "mul": lambda i: i["x"] * i["k"],
+    "diff": lambda i: i["a"] - i["b"],
+    "half": lambda i: i["x"] / 2,
+    "slope_top": lambda i: i["Bdn"] + 2 * i["p"] * i["k"],
+}
+# Formula record each calc id stands for (grunty.json); generic arithmetic has none.
+SOIL_FORMULA = {"f30_n": "f30_n", "f30_r": "f30_n", "f30_h": "f30_n", "f31": "f31_concentrated", "f32": "f32_elongated",
+                "m_inv": "crater_from_charge", "f33": "f33_layers", "f36_p": "f36_visible_depth", "f36_r": "f36_visible_depth",
+                "f36_h": "f36_visible_depth", "f36_n": "f36_visible_depth", "f37": "f37_bank_height", "f38": "f38_bank_radius",
+                "f39": "f39_throw", "f45": "f45_destruction_camouflet", "f49": "f49_normal_spacing", "f31_h1": "prakt_camouflet_cover"}
+
+
+def soils_golden(soils, books):
+    """Tab 3 golden cases: recompute every step; table lookups must match grunty.json."""
+    path = GOLDEN / "grunty_cases.json"
+    doc = load(path) if path.exists() else None
+    if not doc:
+        return
+    n = 0
+    for c in doc["cases"]:
+        w = f"grunty:{c['id']}"
+        check_source(w, c["source"], books)
+        for stp in c["steps"]:
+            ws = f"{w}.{stp['name']}"
+            fn = SOIL_CALC.get(stp["calc"])
+            if not fn:
+                err(ws, f"неизвестный calc {stp['calc']!r}")
+                continue
+            rid = SOIL_FORMULA.get(stp["calc"])
+            if rid and rid not in soils:
+                err(ws, f"нет записи {rid} в grunty.json")
+            v = fn(stp["in"])
+            for m in stp.get("mult", []):
+                q = soils.get(m["rule"], {}).get("params", {}).get(m["param"])
+                if not q:
+                    err(ws, f"нет параметра {m['rule']}.{m['param']}")
+                elif "v" in q and abs(q["v"] - m["v"]) > 1e-3:
+                    err(ws, f"множитель {m['v']} не равен {m['rule']}.{m['param']} = {q['v']}")
+                v *= m["v"]
+            for tid, key in stp.get("table", {}).items():
+                row = next((r for r in soils.get(tid, {}).get("rows", []) if r["key"] == key), None)
+                if row is None:
+                    err(ws, f"нет строки {tid}.{key}")
+                    continue
+                for col in ("M", "My"):
+                    if col in stp["in"] and abs(row[col]["v"] - stp["in"][col]) > 1e-9:
+                        err(ws, f"{col} = {stp['in'][col]}, в {tid}.{key} {row[col]['v']}")
+            exp = stp["expected"]
+            if abs(v - exp) > max(1e-3 * abs(exp), 1e-4):
+                err(ws, f"пересчёт {v:.5g}, в expected {exp}")
+            bk = stp.get("book")
+            if bk is not None and abs(bk - v) > 0.02 * abs(v):
+                infos.append(f"книга расходится {c['id']}.{stp['name']}: в книге {bk}, точно {v:.4g}")
+            n += 1
+    infos.append(f"эталоны вкладки «Грунты»: задач {len(doc['cases'])}, шагов {n}")
 
 
 def lim_val(q):

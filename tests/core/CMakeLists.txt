@@ -9,6 +9,8 @@ add_executable(pd_core_tests
     test_document.cpp
     test_charges.cpp
     test_structures.cpp
+    test_drawing.cpp
+    test_soils.cpp
 )
 
 target_link_libraries(pd_core_tests PRIVATE pd_core)
