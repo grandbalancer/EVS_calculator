@@ -1,0 +1,57 @@
+# Builds the Qt-free core and runs its tests:
+# - on Windows with MinGW 8.1 32-bit, the toolchain of the release (Qt 5.15.2, Windows 7 SP1);
+# - on macOS with the default clang, as on the development machine;
+# and checks the data (schema, citations, golden cases, digest freshness).
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate data
+        run: python3 tools/validate_data.py
+
+  core-windows-mingw81:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install MinGW 8.1.0 32-bit (the Qt 5.15.2 toolchain)
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade aqtinstall
+          python -m aqt install-tool windows desktop tools_mingw qt.tools.win32_mingw810 --outputdir C:\Qt
+          $bin = "C:\Qt\Tools\mingw810_32\bin"
+          if (-not (Test-Path "$bin\g++.exe")) { Get-ChildItem C:\Qt\Tools; throw "MinGW 8.1 not found in $bin" }
+          "$bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Compiler version
+        run: g++ --version
+      - name: Configure
+        run: cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DPD_BUILD_APP=OFF
+      - name: Build
+        run: cmake --build build -j 4
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+  core-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build -j 4
+      - name: Test
+        run: ctest --test-dir build --output-on-failure

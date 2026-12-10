@@ -361,3 +361,78 @@ TEST(soils_ditch_external_camouflet_drawings) {
     d = pd::drawCrater(builtin(), in, r);
     CHECK(d.views.empty());
 }
+
+// ---- special works -------------------------------------------------------------------------------
+
+TEST(soils_stone_throw_and_boulder) {
+    pd::WorkResult r = pd::solveStoneThrow(builtin(), 2.0);  // (51): C = 5,0 · V
+    CHECK(r.ok);
+    CHECK(near(r.charge, 10.0));
+    CHECK(r.accepted.mass >= 10.0 - 1e-9 && r.warnings.empty());
+    r = pd::solveStoneThrow(builtin(), 16);  // over 15 м³: break it first
+    CHECK(r.ok && !r.warnings.empty());
+
+    pd::BoulderInput b;  // (53): q = 0,06…0,3 K
+    b.rock.soil = "granite";
+    b.volume = 1.0;
+    b.height = 1.2;
+    r = pd::solveBoulder(builtin(), b);
+    CHECK(r.ok);
+    const double K = (1.78 + 2.28) / 2;
+    CHECK(near(r.chargeMin, 0.06 * K) && near(r.chargeMax, 0.3 * K));
+    CHECK(near(r.length, 0.6) && near(r.lengthMax, 0.9));
+    CHECK(r.accepted.mass == 0);  // no value chosen inside the range
+    b.q = 0.3;
+    r = pd::solveBoulder(builtin(), b);
+    CHECK(near(r.charge, 0.3) && r.accepted.mass >= 0.3);
+}
+
+TEST(soils_pot_shot_portions) {
+    pd::PotShotInput in;  // (50): Ck = 2C/m³, loam heavy m = 4,8…6,6
+    in.charge = 100;
+    in.mRow = "clay_heavy";
+    pd::WorkResult r = pd::solvePotShot(builtin(), in);
+    CHECK(r.ok);
+    CHECK(near(r.chargeMin, 200 / std::pow(6.6, 3)) && near(r.chargeMax, 200 / std::pow(4.8, 3)));
+    CHECK(r.portions.size() == 1);
+    in.m = 5.0;
+    in.shots = 3;  // 20 %, 30 %, rest
+    r = pd::solvePotShot(builtin(), in);
+    const double Ck = 200 / 125.0;
+    CHECK(near(r.charge, Ck));
+    CHECK(r.portions.size() == 3 && near(r.portions[0], 0.2 * Ck) && near(r.portions[1], 0.3 * Ck) && near(r.portions[2], 0.5 * Ck));
+    in.shots = 2;  // one third first
+    r = pd::solvePotShot(builtin(), in);
+    CHECK(near(r.portions[0], Ck * 0.3333) && near(r.portions[0] + r.portions[1], Ck));
+    in.mRow.clear();
+    CHECK(!pd::solvePotShot(builtin(), in).ok);
+}
+
+TEST(soils_borehole_charge) {
+    pd::BoreholeInput in;  // (54): C = 0,3·K·N·h²·H
+    in.rock.soil = "granite";
+    in.rock.K = 2.0;
+    in.benchHeight = 12;
+    in.toeBurden = 4;
+    pd::WorkResult r = pd::solveBorehole(builtin(), in);
+    CHECK(r.ok);
+    CHECK(near(r.chargeMin, 0.3 * 2.0 * 0.9 * 16 * 12) && near(r.chargeMax, 0.3 * 2.0 * 1.4 * 16 * 12));
+    CHECK(near(r.spacingMax, 0.85 * 4) && near(r.stemming, 3.0));
+    in.N = 1.0;
+    in.category = "cat_8_9";  // H = 12 м between 10 and 15: the 10 м row (0,85 м)
+    r = pd::solveBorehole(builtin(), in);
+    CHECK(near(r.charge, 0.3 * 2.0 * 1.0 * 16 * 12) && near(r.spacing, 4.0));
+    CHECK(near(r.overdrill, 0.85) && near(r.length, 12.85));
+}
+
+TEST(soils_cavity_borehole) {
+    pd::CavityInput in;  // (55), (56): H = h + D; d = 1,25·D/m + 0,01, m for elongated charges
+    in.depth = 3.0;
+    in.diameter = 0.8;
+    in.mRow = "clay_plastic";  // 37,5…46,0
+    pd::WorkResult r = pd::solveCavity(builtin(), in);
+    CHECK(r.ok);
+    CHECK(near(r.length, 3.8));
+    CHECK(near(r.diameter, 1.25 * 0.8 / 46.0 + 0.01) && near(r.diameterMax, 1.25 * 0.8 / 37.5 + 0.01));
+    CHECK(!r.warnings.empty());  // the mass by volume waits for question Г-6
+}

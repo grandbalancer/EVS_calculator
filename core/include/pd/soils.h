@@ -152,4 +152,63 @@ struct CamoufletInput {
 };
 SoilResult solveCamouflet(const Catalog& catalog, const CamoufletInput& in);
 
+// ---- Special works that do not depend on the open questions ---------------------------------
+// Results with ranges: the books give coefficients as ranges here (q, m, N), and the program shows
+// both ends unless the user enters a value.
+struct WorkResult {
+    bool ok = false;
+    std::vector<std::string> errors;
+    std::vector<std::string> warnings;
+    double charge = 0;                     // the main charge, кг (for a user value or a single formula)
+    double chargeMin = 0, chargeMax = 0;   // when the coefficient is a printed range
+    BlockSet accepted;                     // charge (or chargeMax) rounded up to blocks
+    std::vector<double> portions;          // pot shooting: charges of the successive shots, кг
+    double length = 0, lengthMax = 0;      // shpur or borehole length (range), м
+    double spacing = 0, spacingMax = 0;    // distance between shpurs, boreholes or rows, м
+    double diameter = 0, diameterMax = 0;  // borehole diameter (range), м
+    double overdrill = 0;                  // Table 29, м
+    double stemming = 0;                   // minimum stemming length, м
+    CalcTrace trace;
+};
+
+// Throwing a partly buried stone 5-10 м aside, charge under it (art. 178, (51)).
+WorkResult solveStoneThrow(const Catalog& catalog, double volume);
+
+// Breaking a boulder by shpur charges (art. 186, (53)): q = 0,06…0,3 K of Table 23.
+struct BoulderInput {
+    SoilInput rock;       // Table 23 row of the stone
+    double volume = 0;    // м³
+    double height = 0;    // height of the stone, м
+    double q = 0;         // user's specific charge, кг/м³ (0: show the printed range)
+};
+WorkResult solveBoulder(const Catalog& catalog, const BoulderInput& in);
+
+// Pot (chamber) shot at the bottom of a shpur (art. 175, (50)): Ck = 2C/m³, in 1-3 shots.
+struct PotShotInput {
+    double charge = 0;   // main charge C for which the pot is made, кг
+    std::string mRow;    // Table 26 row
+    double m = 0;        // user's m (0: the printed range)
+    int shots = 1;       // 1, 2 or 3 successive shots
+};
+WorkResult solvePotShot(const Catalog& catalog, const PotShotInput& in);
+
+// Borehole charges on a bench (art. 190-192, (54)): C = 0,3·K·N·h²·H.
+struct BoreholeInput {
+    SoilInput rock;
+    double benchHeight = 0;  // H, м
+    double toeBurden = 0;    // h, line of resistance at the toe, м
+    double N = 0;            // a / h (0: the printed range 0,9-1,4)
+    std::string category;    // Table 29 column (cat_5_7, cat_8_9, cat_10_11, cat_12_16); empty: no overdrill
+};
+WorkResult solveBorehole(const Catalog& catalog, const BoreholeInput& in);
+
+// Cavity (well) made by an elongated charge in a borehole (art. 196-197, (55), (56)): the
+// borehole depth and diameter. The charge mass from the borehole volume waits for question Г-6.
+struct CavityInput {
+    double depth = 0;     // h, depth of the cavity, м
+    double diameter = 0;  // D, diameter of the cavity, м
+    std::string mRow;     // Table 26 row (elongated column)
+};
+WorkResult solveCavity(const Catalog& catalog, const CavityInput& in);
+
 }  // namespace pd

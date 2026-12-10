@@ -21,7 +21,9 @@ double f21WoodNoncontact(double K, double D, double r) { return 30 * K * D * r *
 double noncontactRadius(double B, double H) { return std::sqrt((B / 2) * (B / 2) + (H / 2) * (H / 2)); }
 double f22SteelThin(double F) { return 20 * F; }
 double f23SteelThick(double h, double F) { return 10 * h * F; }
-double pipeArea(double D, double a) { return M_PI * D * a; }
+// Own constant: M_PI is not defined by MinGW in strict C++17 mode.
+const double kPi = 3.14159265358979323846;
+double pipeArea(double D, double a) { return kPi * D * a; }
 double f25SteelRod(double D, double small) { return D <= 2 ? small : 10 * D * D * D; }
 double f26Concentrated(double A, double B, double R) { return A * B * R * R * R; }
 double f27Elongated(double A, double B, double R, double l) { return 0.5 * A * B * R * R * l; }

@@ -103,11 +103,12 @@ void require(bool ok, const string& msg) {
     if (!ok) throw std::invalid_argument(msg);
 }
 
-class Ctx {
+template <class R>
+class CtxT {
 public:
-    Ctx(const Catalog& c, SoilResult& r) : cat(c), res(r) {}
+    CtxT(const Catalog& c, R& r) : cat(c), res(r) {}
     const Catalog& cat;
-    SoilResult& res;
+    R& res;
 
     const Record& rec(const string& id) const {
         const Record* r = cat.soils().find(id);
@@ -155,10 +156,13 @@ public:
     }
 };
 
-template <class Fn>
-SoilResult run(const Catalog& catalog, Fn fn) {
-    SoilResult r;
-    Ctx c(catalog, r);
+using Ctx = CtxT<SoilResult>;
+using WCtx = CtxT<WorkResult>;
+
+template <class R, class Fn>
+R runT(const Catalog& catalog, Fn fn) {
+    R r;
+    CtxT<R> c(catalog, r);
     try {
         fn(c);
     } catch (const CatalogError& e) {
@@ -168,6 +172,11 @@ SoilResult run(const Catalog& catalog, Fn fn) {
     }
     r.ok = r.errors.empty();
     return r;
+}
+
+template <class Fn>
+SoilResult run(const Catalog& catalog, Fn fn) {
+    return runT<SoilResult>(catalog, fn);
 }
 
 // Art. 160: frozen cohesive soils ×1,5; rock and dry non-cohesive soils keep K. Rows of Table 23
@@ -505,6 +514,177 @@ SoilResult solveCamouflet(const Catalog& catalog, const CamoufletInput& in) {
                r.seismicMasonry, "м");
         c.step("seismic_zone", "Зона опасного сотрясения: железобетон", "Rсотр = R", "", r.seismicRc, "м");
         displacementZone(c, in.mRow, false, in.charge);
+    });
+}
+
+// ---- special works ---------------------------------------------------------------------------
+
+namespace {
+
+void acceptBlocks(WCtx& c, double kg) {
+    c.res.accepted = roundUpToBlocks(c.cat, kg, false);
+    c.step("soil_rounding_up", "Принятый заряд", "округление вверх до шашек", c.res.accepted.text(), c.res.accepted.mass, "кг",
+           "расчёт в тротиле");
+}
+
+// Value of a Table 26 cell: the user's m, or the printed range.
+Quantity mCell(WCtx& c, const string& row, const string& column, string& label) {
+    require(!row.empty(), "Выберите строку табл. 26 (грунт или порода)");
+    const json::Value& r = c.row("m_camouflet", row);
+    label = r.str("label");
+    return c.cell("m_camouflet", r, column);
+}
+
+}  // namespace
+
+WorkResult solveStoneThrow(const Catalog& catalog, double volume) {
+    return runT<WorkResult>(catalog, [&](WCtx& c) {
+        require(volume > 0, "Задайте объём камня");
+        const double K1 = c.param("f51_boulder_throw", "K1").value();
+        const double vmax = c.param("f51_boulder_throw", "max_volume").value();
+        if (volume > vmax + 1e-9)
+            c.warn("Камень больше " + f(vmax) + " м³: сначала его раскалывают взрывами на части (ст. 178, 186)");
+        c.res.charge = soil::f51(K1, volume);
+        c.step("f51_boulder_throw", "Заряд под камень", "C = K₁ · V", f(K1) + " · " + f(volume), c.res.charge, "кг",
+               "заряд подкладывается с противоположной выбросу стороны");
+        acceptBlocks(c, c.res.charge);
+    });
+}
+
+WorkResult solveBoulder(const Catalog& catalog, const BoulderInput& in) {
+    return runT<WorkResult>(catalog, [&](WCtx& c) {
+        require(in.volume > 0, "Задайте объём камня");
+        const json::Value& row = c.row("k_soil", in.rock.soil);
+        const Quantity Kq = c.cell("k_soil", row, "K");
+        const double K = c.pick(Kq, in.rock.K, "K");
+        c.step("k_soil", "Удельный расход по табл. 23", "K (" + row.str("label") + ")", in.rock.K > 0 ? "задан" : "середина диапазона " + Kq.raw,
+               K, "кг/м³");
+        const double qa = c.param("f53_boulder", "q_min_K").value(), qb = c.param("f53_boulder", "q_max_K").value();
+        const double small = c.param("f53_boulder", "small").value();
+        c.res.chargeMin = soil::f53(qa * K, in.volume);
+        c.res.chargeMax = soil::f53(qb * K, in.volume);
+        c.step("f53_boulder", "Общий заряд, нижняя граница", "C = 0,06 K · V", f(qa) + " · " + f(K) + " · " + f(in.volume), c.res.chargeMin, "кг");
+        c.step("f53_boulder", "Общий заряд, верхняя граница", "C = 0,3 K · V", f(qb) + " · " + f(K) + " · " + f(in.volume), c.res.chargeMax, "кг",
+               in.volume < small ? "камень меньше 0,5 м³: берутся бо́льшие значения" : "крупный камень: берутся меньшие значения");
+        if (in.q > 0) {
+            if (in.q < qa * K - 1e-9 || in.q > qb * K + 1e-9) c.warn("q вне диапазона 0,06K…0,3K");
+            c.res.charge = soil::f53(in.q, in.volume);
+            c.step("f53_boulder", "Общий заряд", "C = q · V", f(in.q) + " · " + f(in.volume), c.res.charge, "кг");
+            acceptBlocks(c, c.res.charge);
+        }
+        if (in.height > 0) {
+            c.res.length = 0.5 * in.height;
+            c.res.lengthMax = 0.75 * in.height;
+            c.step("f53_boulder", "Длина шпуров", "l = (0,5…0,75) · высоты камня", "(0,5…0,75) · " + f(in.height), c.res.lengthMax, "м",
+                   "от " + f(c.res.length) + " до " + f(c.res.lengthMax) + " м; диаметр 25–35 мм");
+            c.res.spacing = c.res.length;
+            c.res.spacingMax = 2 * c.res.lengthMax;
+            c.step("f53_boulder", "Расстояние между шпурами", "1–2 длины шпура", "", c.res.spacingMax, "м",
+                   "от " + f(c.res.spacing) + " до " + f(c.res.spacingMax) + " м; заряд делится поровну, не более половины шпура");
+        }
+    });
+}
+
+WorkResult solvePotShot(const Catalog& catalog, const PotShotInput& in) {
+    return runT<WorkResult>(catalog, [&](WCtx& c) {
+        require(in.charge > 0, "Задайте основной заряд");
+        require(in.shots >= 1 && in.shots <= 3, "Число прострелов: 1, 2 или 3");
+        string label;
+        const Quantity m = mCell(c, in.mRow, "concentrated", label);
+        c.res.chargeMin = soil::f50(in.charge, m.upper());
+        c.res.chargeMax = soil::f50(in.charge, m.lower());
+        c.step("f50_chamber", "Заряд для прострела котла", "Cк = 2C / m³", "2 · " + f(in.charge) + " / (" + m.raw + ")³", c.res.chargeMax, "кг",
+               "m по табл. 26 (" + label + "): от " + f(c.res.chargeMin) + " до " + f(c.res.chargeMax) + " кг");
+        double Ck = c.res.chargeMax;
+        if (in.m > 0) {
+            if (in.m < m.lower() - 1e-9 || in.m > m.upper() + 1e-9) c.warn("m вне диапазона табл. 26");
+            Ck = soil::f50(in.charge, in.m);
+            c.step("f50_chamber", "Заряд для прострела котла", "Cк = 2C / m³", "2 · " + f(in.charge) + " / " + f(in.m) + "³", Ck, "кг");
+        }
+        c.res.charge = Ck;
+        if (in.shots == 1) {
+            c.res.portions = {Ck};
+        } else if (in.shots == 2) {
+            const double a = c.param("f50_chamber", "two_first").value();
+            c.res.portions = {Ck * a, Ck * (1 - a)};
+        } else {
+            const double a = c.param("f50_chamber", "three_first").value(), b = c.param("f50_chamber", "three_second").value();
+            c.res.portions = {Ck * a, Ck * b, Ck * (1 - a - b)};
+        }
+        for (std::size_t i = 0; i < c.res.portions.size(); ++i)
+            c.step("f50_chamber", "Прострел " + std::to_string(i + 1), "доля общего заряда", "", c.res.portions[i], "кг",
+                   i + 1 < c.res.portions.size() ? "следующий не раньше чем через 30 мин" : "");
+        if (in.shots > 1) c.warn("Число прострелов выбирают, если весь заряд не помещается на участке шпура длиной в два его диаметра (ст. 175)");
+    });
+}
+
+WorkResult solveBorehole(const Catalog& catalog, const BoreholeInput& in) {
+    return runT<WorkResult>(catalog, [&](WCtx& c) {
+        require(in.benchHeight > 0 && in.toeBurden > 0, "Задайте высоту уступа и линию сопротивления по подошве");
+        const json::Value& row = c.row("k_soil", in.rock.soil);
+        const Quantity Kq = c.cell("k_soil", row, "K");
+        const double K = c.pick(Kq, in.rock.K, "K");
+        c.step("k_soil", "Удельный расход по табл. 23", "K (" + row.str("label") + ")", in.rock.K > 0 ? "задан" : "середина диапазона " + Kq.raw,
+               K, "кг/м³");
+        const Quantity& Nq = c.param("boreholes", "N");
+        const double H = in.benchHeight, h = in.toeBurden;
+        c.res.chargeMin = soil::f54(K, Nq.lower(), h, H);
+        c.res.chargeMax = soil::f54(K, Nq.upper(), h, H);
+        c.step("f54_borehole", "Скважинный заряд", "C = 0,3 · K · N · h² · H", "0,3 · " + f(K) + " · " + Nq.raw + " · " + f(h) + "² · " + f(H),
+               c.res.chargeMax, "кг", "N = 0,9 для крепких пород … 1,4 для слабых: от " + f(c.res.chargeMin) + " до " + f(c.res.chargeMax) + " кг");
+        double N = 0;
+        if (in.N > 0) {
+            N = in.N;
+            if (N < Nq.lower() - 1e-9 || N > Nq.upper() + 1e-9) c.warn("N вне диапазона 0,9–1,4");
+            c.res.charge = soil::f54(K, N, h, H);
+            c.step("f54_borehole", "Скважинный заряд", "C = 0,3 · K · N · h² · H", "0,3 · " + f(K) + " · " + f(N) + " · " + f(h) + "² · " + f(H),
+                   c.res.charge, "кг");
+            acceptBlocks(c, c.res.charge);
+            c.res.spacing = N * h;
+            c.step("boreholes", "Расстояние между скважинами", "a = N · h", f(N) + " · " + f(h), c.res.spacing, "м");
+        }
+        const double rowK = c.param("boreholes", "row_spacing_h").value();
+        c.res.spacingMax = rowK * h;
+        c.step("boreholes", "Расстояние между рядами", "b = 0,85 · h", f(rowK) + " · " + f(h), c.res.spacingMax, "м",
+               "заряды второго и следующих рядов равны зарядам первого");
+        c.res.stemming = c.param("boreholes", "stemming_h").value() * h;
+        c.step("boreholes", "Забойка сплошного заряда", "не менее 3/4 · h", "", c.res.stemming, "м");
+        if (!in.category.empty()) {
+            // Table 29: H between rows -> the nearest smaller row, as decided for Table 22 (2026-12-10).
+            const Record& t = c.rec("overdrill");
+            const json::Value* chosen = nullptr;
+            for (const json::Value& r : t.json["rows"].items())
+                if (H + 1e-9 >= c.cell("overdrill", r, "H").value()) chosen = &r;
+            if (!chosen) {
+                c.warn("Уступ ниже 7 м: в табл. 29 перебура нет");
+            } else {
+                c.res.overdrill = c.cell("overdrill", *chosen, in.category).value();
+                c.step("overdrill", "Перебур скважины", "табл. 29", "H = " + c.cell("overdrill", *chosen, "H").raw + " м, " +
+                       t.json["columns"].str(in.category), c.res.overdrill, "м", "между строками — ближайшая меньшая (как для табл. 22)");
+                if (H > 25 + 1e-9) c.warn("Уступ выше 25 м: взята последняя строка табл. 29");
+            }
+            c.res.length = H + c.res.overdrill;
+            c.step("boreholes", "Длина вертикальной скважины", "l = H + перебур", f(H) + " + " + f(c.res.overdrill), c.res.length, "м");
+        }
+    });
+}
+
+WorkResult solveCavity(const Catalog& catalog, const CavityInput& in) {
+    return runT<WorkResult>(catalog, [&](WCtx& c) {
+        require(in.depth > 0 && in.diameter > 0, "Задайте глубину и диаметр полости");
+        string label;
+        const Quantity m = mCell(c, in.mRow, "elongated", label);
+        c.res.length = soil::f55(in.depth, in.diameter);
+        c.step("f55_cavity", "Глубина скважины", "H = h + D", f(in.depth) + " + " + f(in.diameter), c.res.length, "м");
+        c.res.diameter = soil::f56(in.diameter, m.upper());
+        c.res.diameterMax = soil::f56(in.diameter, m.lower());
+        c.step("f55_cavity", "Диаметр скважины", "d = 1,25 · D / m + 0,01", "1,25 · " + f(in.diameter) + " / (" + m.raw + ") + 0,01",
+               c.res.diameterMax, "м", "m по табл. 26 для удлинённого заряда (" + label + "): от " + f(c.res.diameter) + " до " + f(c.res.diameterMax) + " м");
+        const Quantity& ratio = c.param("f55_cavity", "depth_ratio");
+        const double r1 = c.res.length / c.res.diameterMax;
+        if (r1 < ratio.lower() - 1e-9)
+            c.warn("Глубина скважины меньше " + f(ratio.lower()) + " её диаметров (сноска к ст. 196): H/d = " + f(r1, 1));
+        c.warn("Масса заряда по объёму скважины — после ответа на вопрос Г-6 (плотность ВВ)");
     });
 }
 
