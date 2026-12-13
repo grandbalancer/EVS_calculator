@@ -16,6 +16,10 @@ add_library(pd_core STATIC
     src/structure_drawing.cpp
     src/soils.cpp
     src/soil_drawing.cpp
+    src/report.cpp
+    src/project.cpp
+    src/choices.cpp
+    src/user_layer.cpp
     src/io.cpp
 )
 

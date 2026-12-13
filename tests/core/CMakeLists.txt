@@ -11,6 +11,9 @@ add_executable(pd_core_tests
     test_structures.cpp
     test_drawing.cpp
     test_soils.cpp
+    test_report.cpp
+    test_project.cpp
+    test_user_layer.cpp
 )
 
 target_link_libraries(pd_core_tests PRIVATE pd_core)

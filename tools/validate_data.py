@@ -131,7 +131,11 @@ def main():
             err(f"books:{b['id']}", "нужен pdf_sheets (PDF), url (веб-источник) или photos (фото страниц)")
         for ph in b.get("photos", []):
             if not (ROOT / ph).exists():
-                err(f"books:{b['id']}", f"нет файла {ph}")
+                # sources/ is git-ignored: a clean checkout (CI) has no photos at all.
+                if (ROOT / "sources").exists():
+                    err(f"books:{b['id']}", f"нет файла {ph}")
+                else:
+                    infos.append(f"книга {b['id']}: папки sources/ нет (чистая копия), фото {ph} не проверено")
 
     ids, by_cat, statuses = {}, {}, Counter()
     for name, doc in files.items():

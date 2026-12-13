@@ -133,3 +133,27 @@ TEST(catalog_soils_tables_are_consistent) {
         CHECK(q.lower() > 0 && q.lower() <= q.upper());
     }
 }
+
+#include "pd/choices.h"
+
+TEST(choices_for_forms) {
+    const pd::Catalog& c = builtin();
+    const auto soils = pd::soils(c);
+    CHECK(soils.size() == 17);
+    CHECK(soils[3].key == "loam" && soils[3].label == "Суглинок" && soils[3].hint == "0,97—1,19 кг/м³");
+    const auto wood = pd::woodSpecies(c);
+    CHECK(wood.size() == 3 && wood[1].key == "medium");
+    const auto mat = pd::masonryMaterials(c);
+    CHECK(!mat.empty() && mat[0].hint.find("кг/м³") != std::string::npos);
+    CHECK(pd::chargePlacements(c).size() == 6);
+    CHECK(pd::visibleDepthRows(c).size() == 5);
+    CHECK(pd::camoufletRows(c).size() == 9);
+    const auto cats = pd::rockCategories(c);
+    CHECK(cats.size() == 4 && cats[0].key == "cat_5_7" && cats[3].label == "XII—XVI");
+    CHECK(pd::sourceChoices(c).size() == 59 && !pd::wireChoices(c).empty() && !pd::detonatorChoices(c).empty());
+    // A conflict row keeps its own status (Table 22, H = 0,90 м).
+    bool conflict = false;
+    for (const pd::Choice& ch : pd::tableChoices(c.structures(), "k_shpur", ""))
+        if (ch.status == pd::Status::Conflict) conflict = true;
+    CHECK(conflict);
+}
