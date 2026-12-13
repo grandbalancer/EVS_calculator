@@ -7,6 +7,7 @@ add_executable(pd_core_tests
     test_circuit.cpp
     test_advise.cpp
     test_document.cpp
+    test_evs_drawing.cpp
     test_charges.cpp
     test_structures.cpp
     test_drawing.cpp

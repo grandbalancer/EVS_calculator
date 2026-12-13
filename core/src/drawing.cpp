@@ -258,7 +258,8 @@ void drawLabel(Writer& w, const Frame& f, const Label& l) {
     if (l.leader)
         os << "<line x1=\"" << w.num(x) << "\" y1=\"" << w.num(y) << "\" x2=\"" << w.num(f.px(l.to.x)) << "\" y2=\"" << w.num(f.py(l.to.y))
            << "\" stroke=\"#444\" stroke-width=\"0.6\"/>\n";
-    os << "<text x=\"" << w.num(x + 3) << "\" y=\"" << w.num(y - 3) << "\" font-size=\"11\" fill=\"#222\">" << esc(l.text) << "</text>\n";
+    os << "<text x=\"" << w.num(l.centred ? x : x + 3) << "\" y=\"" << w.num(y - 3) << "\" font-size=\"11\" fill=\"#222\""
+       << (l.centred ? " text-anchor=\"middle\"" : "") << ">" << esc(l.text) << "</text>\n";
 }
 
 }  // namespace
@@ -267,6 +268,14 @@ std::string toSvg(const Drawing& d, double cellW, double cellH) {
     Writer w;
     const double margin = 70, titleH = 28;
     const std::size_t n = std::max<std::size_t>(1, d.views.size());
+    if (d.unitPx > 0) {
+        cellW = cellH = 0;
+        for (const View& v : d.views) {
+            const Bounds b = v.bounds();
+            cellW = std::max(cellW, b.width() * d.unitPx + 2 * margin);
+            cellH = std::max(cellH, b.height() * d.unitPx + 2 * margin + 10);
+        }
+    }
     // Wide enough for the longest note (about 6 px per character at 11 px).
     std::size_t longest = d.title.size();
     for (const std::string& note : d.notes) longest = std::max(longest, note.size());
@@ -288,7 +297,7 @@ std::string toSvg(const Drawing& d, double cellW, double cellH) {
         f.b = v.bounds();
         if (f.b.empty) continue;
         const double bw = std::max(f.b.width(), 1e-6), bh = std::max(f.b.height(), 1e-6);
-        f.scale = std::min((cellW - 2 * margin) / bw, (cellH - 2 * margin - 10) / bh);
+        f.scale = d.unitPx > 0 ? d.unitPx : std::min((cellW - 2 * margin) / bw, (cellH - 2 * margin - 10) / bh);
         f.ox = cx + (cellW - bw * f.scale) / 2;
         f.oy = cy + 10 + (cellH - bh * f.scale) / 2;
         for (const Shape& s : v.shapes) drawShape(w, f, s);

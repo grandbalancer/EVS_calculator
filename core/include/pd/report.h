@@ -50,7 +50,8 @@ const char* statusText(Status s);
 std::string recordName(const Catalog& catalog, const std::string& id);
 
 // ---- Builders: input description in the book units, result, trace ------------------------------
-Report reportEvs(const Catalog& catalog, const EvsInput& in, const EvsResult& r);
+// 'scheme': drawEvs of the network (reverse mode or the editor), shown under the result.
+Report reportEvs(const Catalog& catalog, const EvsInput& in, const EvsResult& r, const Drawing* scheme = nullptr);
 Report reportWood(const Catalog& catalog, const WoodInput& in, const StructResult& r, const Drawing& d);
 Report reportSteel(const Catalog& catalog, const SteelInput& in, const StructResult& r, const Drawing& d);
 Report reportMasonry(const Catalog& catalog, const MasonryInput& in, const StructResult& r, const Drawing& d);

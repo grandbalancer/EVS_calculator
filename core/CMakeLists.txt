@@ -10,6 +10,7 @@ add_library(pd_core STATIC
     src/recognize.cpp
     src/advise.cpp
     src/evs_document.cpp
+    src/evs_drawing.cpp
     src/charges.cpp
     src/structures.cpp
     src/drawing.cpp

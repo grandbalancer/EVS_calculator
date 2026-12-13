@@ -58,6 +58,7 @@ struct Label {
     std::string text;
     bool leader = false;
     Pt to;              // leader end (model) when 'leader'
+    bool centred = false;  // text centred on 'at' (otherwise it starts there)
 };
 
 struct View {
@@ -76,6 +77,9 @@ struct Drawing {
     std::string title;
     std::vector<View> views;
     std::vector<std::string> notes;  // shown under the views: conventions, what is not to scale
+    // Fixed paper scale in pixels per model unit: the cells grow with the views (schemes with
+    // text on every element). 0: every view is fitted into the cell size given to toSvg.
+    double unitPx = 0;
     const View* view(const std::string& title) const;
 };
 

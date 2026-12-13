@@ -208,7 +208,7 @@ std::string toHtml(const Catalog& catalog, const Report& rep, ReportImages image
 
 // ---- builders --------------------------------------------------------------------------------
 
-Report reportEvs(const Catalog& c, const EvsInput& in, const EvsResult& r) {
+Report reportEvs(const Catalog& c, const EvsInput& in, const EvsResult& r, const Drawing* scheme) {
     Report rep;
     rep.title = "Расчёт электровзрывной сети";
     rep.inputs.push_back({"Схема", schemeName(in.scheme)});
@@ -253,6 +253,7 @@ Report reportEvs(const Catalog& c, const EvsInput& in, const EvsResult& r) {
             for (const string& n : s.notes) rep.notes.push_back(n);
         }
     }
+    if (scheme) rep.drawings.push_back(*scheme);
     common(rep, r.errors, r.warnings, r.trace);
     return rep;
 }
