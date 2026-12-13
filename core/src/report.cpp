@@ -1,5 +1,9 @@
 #include "pd/report.h"
 
+#include "pd/circuit.h"
+#include "pd/evs_drawing.h"
+#include "pd/recognize.h"
+
 #include <cmath>
 #include <sstream>
 
@@ -412,6 +416,71 @@ Report reportWork(const std::string& title, std::vector<ReportItem> inputs, cons
     }
     rep.notes.push_back("Расчёт в тротиле (ВВ нормальной мощности).");
     common(rep, r.errors, r.warnings, r.trace);
+    return rep;
+}
+
+Report reportNetwork(const Catalog& c, const EvsDocument& doc) {
+    const Drawing scheme = drawEvs(c, doc);
+    const Recognition rec = recognizeScheme(c, doc.network, doc.options);
+    Report rep;
+    double needed = 0;  // Iпотр of the textbook method, А
+    if (rec.standard) {
+        EvsInput in = rec.input;
+        in.source = doc.source;
+        in.current = doc.current;
+        const EvsResult er = solveEvs(c, in);
+        if (er.ok) needed = er.I;
+        rep = reportEvs(c, in, er, &scheme);
+        rep.title = "Расчёт нарисованной сети";
+        rep.notes.insert(rep.notes.begin(), string("Сеть распознана как схема методики: ") + schemeName(in.scheme) +
+                                                 "; сопротивления проводов просуммированы по рисунку.");
+        for (const string& n : rec.notes) rep.notes.push_back(n);
+    } else {
+        rep.title = "Расчёт нарисованной сети (вне методики)";
+        rep.inputs.push_back({"Схема", "вне методики"});
+        if (!doc.source.empty()) {
+            const CurrentSource* s = c.sources().find(doc.source);
+            rep.inputs.push_back({"Источник тока", s ? s->name : doc.source});
+        }
+        rep.warnings.push_back("Сеть не относится к схемам методики" + (rec.why.empty() ? string() : ": " + rec.why) +
+                               ". По книгам вывод о безотказном взрыве для неё дать нельзя; ниже только расчёт цепи.");
+        rep.drawings.push_back(scheme);
+    }
+
+    // The general circuit calculation, for every network.
+    const CircuitResult cr = solveCircuit(c, doc.network, doc.options);
+    for (const string& e : cr.errors) rep.errors.push_back("Расчёт цепи: " + e);
+    for (const string& w : cr.warnings) rep.warnings.push_back("Расчёт цепи: " + w);
+    if (cr.ok) {
+        rep.results.push_back({"Сопротивление сети по расчёту цепи", num(cr.R) + " Ом"});
+        rep.results.push_back({"ЭД в сети", std::to_string(cr.detonatorCount)});
+        if (cr.weakestDetonator >= 0) {
+            rep.results.push_back({"Наименьшая доля тока сети через один ЭД", num(cr.weakestShare * 100, 2) + " %"});
+            if (needed > 0)
+                rep.results.push_back({"Ток через этот ЭД при потребном токе сети", num(needed * cr.weakestShare) + " А"});
+        }
+        // Every detonator when there are not too many of them.
+        constexpr int kListMax = 30;
+        if (cr.detonatorCount > 1 && cr.detonatorCount <= kListMax) {
+            int k = 0;
+            for (std::size_t i = 0; i < doc.network.elements.size() && i < cr.flows.size(); ++i) {
+                if (doc.network.elements[i].kind != ElementKind::Detonator) continue;
+                const ElementFlow& f = cr.flows[i];
+                rep.results.push_back({"ЭД № " + std::to_string(++k), f.connected ? num(std::fabs(f.currentPerAmp) * 100, 2) + " % тока сети"
+                                                                                  : "не подключён к источнику"});
+            }
+        }
+        rep.notes.push_back("Расчёт цепи — общий расчёт по законам Ома и Кирхгофа; доля тока показывает, какая часть тока сети "
+                            "проходит через ЭД. ЭД пронумерованы в порядке их добавления в сеть.");
+    }
+    // Statuses of the data records the drawn elements use.
+    for (const NetElement& e : doc.network.elements) {
+        if (e.kind == ElementKind::Detonator) {
+            if (const Detonator* d = c.detonators().find(e.ref)) rep.records.emplace(d->id, d->status);
+        } else if (e.kind == ElementKind::Wire) {
+            if (const Wire* w = c.wires().find(e.ref)) rep.records.emplace(w->id, w->status);
+        }
+    }
     return rep;
 }
 

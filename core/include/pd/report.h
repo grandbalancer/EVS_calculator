@@ -8,6 +8,7 @@
 #include "pd/catalog.h"
 #include "pd/drawing.h"
 #include "pd/evs.h"
+#include "pd/evs_document.h"
 #include "pd/soils.h"
 #include "pd/structures.h"
 #include "pd/trace.h"
@@ -52,6 +53,11 @@ std::string recordName(const Catalog& catalog, const std::string& id);
 // ---- Builders: input description in the book units, result, trace ------------------------------
 // 'scheme': drawEvs of the network (reverse mode or the editor), shown under the result.
 Report reportEvs(const Catalog& catalog, const EvsInput& in, const EvsResult& r, const Drawing* scheme = nullptr);
+// Network drawn in the editor (or opened from a .evs file). A standard scheme of the method is
+// recognised and calculated by the textbook method (with the verdict); any network also gets the
+// general circuit calculation: total resistance and the share of the network current through
+// every detonator. A network outside the method is labelled "вне методики", with no verdict.
+Report reportNetwork(const Catalog& catalog, const EvsDocument& doc);
 Report reportWood(const Catalog& catalog, const WoodInput& in, const StructResult& r, const Drawing& d);
 Report reportSteel(const Catalog& catalog, const SteelInput& in, const StructResult& r, const Drawing& d);
 Report reportMasonry(const Catalog& catalog, const MasonryInput& in, const StructResult& r, const Drawing& d);

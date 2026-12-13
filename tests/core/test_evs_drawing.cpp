@@ -116,3 +116,37 @@ TEST(evs_report_with_scheme) {
     CHECK(html.find("<svg") != std::string::npos && html.find("Схема сети") != std::string::npos);
     if (const char* dir = std::getenv("PD_SVG_DIR")) std::ofstream(std::string(dir) + "/report_evs_scheme.html") << html;
 }
+
+TEST(evs_report_of_drawn_network) {
+    const pd::Catalog& c = builtin();
+    // A standard scheme drawn by the reverse mode: textbook verdict plus the circuit check.
+    pd::EvsInput in = series();
+    const pd::EvsResult er = pd::solveEvs(c, in);
+    pd::EvsDocument doc = pd::buildEvsDocument(c, in);
+    pd::Report rep = pd::reportNetwork(c, doc);
+    auto value = [&](const std::string& label) {
+        for (const pd::ReportItem& i : rep.results)
+            if (i.label == label) return i.value;
+        return std::string();
+    };
+    CHECK(rep.title == "Расчёт нарисованной сети");
+    CHECK(!value("Общее сопротивление сети Rобщ").empty());
+    CHECK(value("Общее сопротивление сети Rобщ") == value("Сопротивление сети по расчёту цепи"));
+    CHECK(value("ЭД в сети") == "12" && value("ЭД № 12") == "100 % тока сети");
+    CHECK(value("Ток через этот ЭД при потребном токе сети") == pd::formatNumber(er.I) + " А");
+    CHECK(rep.drawings.size() == 1 && rep.records.count("edp") == 1);
+
+    // Outside the method: a detonator bridging two points of a series chain.
+    pd::NetElement extra;
+    extra.kind = pd::ElementKind::Detonator;
+    extra.ref = "edp";
+    extra.a = doc.network.elements.back().a;
+    extra.b = 2;
+    doc.network.add(extra);
+    rep = pd::reportNetwork(c, doc);
+    CHECK(rep.title.find("вне методики") != std::string::npos);
+    CHECK(!rep.warnings.empty() && rep.warnings[0].find("вывод о безотказном взрыве") != std::string::npos);
+    CHECK(value("ЭД в сети") == "13" && value("Ток через этот ЭД при потребном токе сети").empty());
+    const std::string html = pd::toHtml(c, rep);
+    if (const char* dir = std::getenv("PD_SVG_DIR")) std::ofstream(std::string(dir) + "/report_network_outside.html") << html;
+}
